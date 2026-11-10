@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every screen in the app and the moves between them. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/launchFragment">
+
+    <fragment
+        android:id="@+id/launchFragment"
+        android:name="com.shayanalejandra.nouri.ui.launch.LaunchFragment"
+        tools:layout="@layout/fragment_launch">
+        <!-- popUpTo + inclusive removes the launch screen from the back stack,
+             so pressing Back on login exits the app instead of returning here. -->
+        <action
+            android:id="@+id/action_launch_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/launchFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.shayanalejandra.nouri.ui.auth.LoginFragment"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.shayanalejandra.nouri.ui.auth.RegisterFragment"
+        tools:layout="@layout/fragment_register" />
+</navigation>
