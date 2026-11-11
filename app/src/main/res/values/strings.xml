@@ -4,13 +4,21 @@
     <!-- Auth -->
     <string name="login_title">Sign in</string>
     <string name="login_subtitle">Welcome back. Sign in to see what\'s available near you.</string>
-    <string name="register_title">Create an account</string>
+    <string name="register_title">Join Nouri</string>
+    <string name="action_sign_up_client">Sign up as a client</string>
+    <string name="action_sign_up_restaurant">Sign up as a restaurant</string>
     <string name="field_email">Email</string>
     <string name="field_password">Password</string>
     <string name="action_sign_in">Sign in</string>
     <string name="action_go_to_register">New here? Create an account</string>
-    <string name="action_go_to_login">Already have an account? Sign in</string>
+    <string name="action_go_to_login">I already have an account</string>
     <string name="login_success">Signed in</string>
+
+    <!-- Client onboarding -->
+    <string name="client_sign_up_title">Create your client account</string>
+
+    <!-- Restaurant onboarding -->
+    <string name="restaurant_sign_up_title">Create your restaurant account</string>
 
     <!-- Form errors -->
     <string name="error_required">Required</string>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restaurant onboarding: everything a new restaurant does before using the app.
+     For now only the account form; restaurant-specific profile steps get added here later. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_restaurant_onboarding"
+    app:startDestination="@id/restaurantSignUpFragment">
+
+    <fragment
+        android:id="@+id/restaurantSignUpFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.onboarding.RestaurantSignUpFragment"
+        tools:layout="@layout/fragment_restaurant_sign_up" />
+</navigation>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Every screen in the app and the moves between them. -->
+<!-- The app's top-level screens and how they connect. Role-specific flows live in their own
+     graph files and are included at the bottom. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -31,5 +32,16 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.shayanalejandra.nouri.ui.auth.RegisterFragment"
-        tools:layout="@layout/fragment_register" />
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_register_to_client_onboarding"
+            app:destination="@id/nav_client_onboarding" />
+        <action
+            android:id="@+id/action_register_to_restaurant_onboarding"
+            app:destination="@id/nav_restaurant_onboarding" />
+    </fragment>
+
+    <!-- Each role has its own flow, defined in its own file. -->
+    <include app:graph="@navigation/nav_client_onboarding" />
+    <include app:graph="@navigation/nav_restaurant_onboarding" />
 </navigation>
