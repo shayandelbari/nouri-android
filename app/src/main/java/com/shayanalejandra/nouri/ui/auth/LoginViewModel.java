@@ -10,18 +10,13 @@ import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.auth.AuthCallback;
 import com.shayanalejandra.nouri.data.auth.AuthError;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
-
-import java.util.regex.Pattern;
+import com.shayanalejandra.nouri.ui.common.FormValidation;
 
 /**
  * The login screen's logic and state. It survives screen rotation (the fragment does not),
  * so a sign-in in progress isn't lost. It has no Android views and no Firebase code.
  */
 public class LoginViewModel extends ViewModel {
-
-    // Plain Java instead of android.util.Patterns, so this class can be unit tested
-    // without an Android device.
-    private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final AuthRepository authRepository;
     private final MutableLiveData<LoginUiState> state = new MutableLiveData<>(LoginUiState.idle());
@@ -43,7 +38,7 @@ public class LoginViewModel extends ViewModel {
         // 1. Check the form locally first: no point calling Firebase with an empty field.
         Integer emailError = null;
         if (email.isEmpty()) emailError = R.string.error_required;
-        else if (!EMAIL.matcher(email).matches()) emailError = R.string.error_email_invalid;
+        else if (!FormValidation.isValidEmail(email)) emailError = R.string.error_email_invalid;
         Integer passwordError = password.isEmpty() ? R.string.error_required : null;
 
         if (emailError != null || passwordError != null) {
