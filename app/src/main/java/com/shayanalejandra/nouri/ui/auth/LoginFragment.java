@@ -14,23 +14,23 @@ import com.google.android.material.snackbar.Snackbar;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
-import com.shayanalejandra.nouri.databinding.FragmentLoginBinding;
+import com.shayanalejandra.nouri.databinding.FragmentAuthLoginBinding;
 
 /**
  * Draws LoginUiState and forwards user actions to LoginViewModel. No logic lives here.
  */
 public class LoginFragment extends Fragment {
 
-    private FragmentLoginBinding binding;
+    private FragmentAuthLoginBinding binding;
     private LoginViewModel viewModel;
 
     public LoginFragment() {
-        super(R.layout.fragment_login);
+        super(R.layout.fragment_auth_login);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        binding = FragmentLoginBinding.bind(view);
+        binding = FragmentAuthLoginBinding.bind(view);
 
         AuthRepository authRepository = ((NouriApplication) requireActivity().getApplication())
                 .getContainer().getAuthRepository();

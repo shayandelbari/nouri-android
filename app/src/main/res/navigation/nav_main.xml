@@ -23,7 +23,7 @@
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.shayanalejandra.nouri.ui.auth.LoginFragment"
-        tools:layout="@layout/fragment_login">
+        tools:layout="@layout/fragment_auth_login">
         <action
             android:id="@+id/action_login_to_register"
             app:destination="@id/registerFragment" />
@@ -32,7 +32,7 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.shayanalejandra.nouri.ui.auth.RegisterFragment"
-        tools:layout="@layout/fragment_register">
+        tools:layout="@layout/fragment_auth_register">
         <action
             android:id="@+id/action_register_to_client_onboarding"
             app:destination="@id/nav_client_onboarding" />

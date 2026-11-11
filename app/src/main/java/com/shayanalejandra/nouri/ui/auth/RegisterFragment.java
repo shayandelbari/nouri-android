@@ -10,7 +10,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.shayanalejandra.nouri.R;
-import com.shayanalejandra.nouri.databinding.FragmentRegisterBinding;
+import com.shayanalejandra.nouri.databinding.FragmentAuthRegisterBinding;
 
 /**
  * First sign-up screen: the user picks client or restaurant, which starts that role's
@@ -18,15 +18,15 @@ import com.shayanalejandra.nouri.databinding.FragmentRegisterBinding;
  */
 public class RegisterFragment extends Fragment {
 
-    private FragmentRegisterBinding binding;
+    private FragmentAuthRegisterBinding binding;
 
     public RegisterFragment() {
-        super(R.layout.fragment_register);
+        super(R.layout.fragment_auth_register);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        binding = FragmentRegisterBinding.bind(view);
+        binding = FragmentAuthRegisterBinding.bind(view);
         NavController nav = NavHostFragment.findNavController(this);
 
         binding.clientButton.setOnClickListener(v ->
