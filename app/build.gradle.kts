@@ -42,6 +42,8 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation(libs.navigation.fragment)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
 
     // Firebase: the BoM picks compatible versions for every Firebase library below
     implementation(platform(libs.firebase.bom))
