@@ -1,35 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-wide strings. Feature strings live in strings_<feature>.xml next to this file;
+     Android merges every file in values/, so the split is only for organization. -->
 <resources>
     <string name="app_name">Nouri</string>
 
-    <!-- Auth -->
-    <string name="login_title">Sign in</string>
-    <string name="login_subtitle">Welcome back. Sign in to see what\'s available near you.</string>
-    <string name="register_title">Join Nouri</string>
-    <string name="action_sign_up_client">Sign up as a client</string>
-    <string name="action_sign_up_restaurant">Sign up as a restaurant</string>
-    <string name="field_email">Email</string>
-    <string name="field_password">Password</string>
-    <string name="action_sign_in">Sign in</string>
-    <string name="action_go_to_register">New here? Create an account</string>
-    <string name="action_go_to_login">I already have an account</string>
-    <string name="login_success">Signed in</string>
-
-    <!-- Client onboarding -->
-    <string name="client_sign_up_title">Create your client account</string>
-
-    <!-- Restaurant onboarding -->
-    <string name="restaurant_sign_up_title">Create your restaurant account</string>
-
-    <!-- Form errors -->
+    <!-- Common form errors -->
     <string name="error_required">Required</string>
     <string name="error_email_invalid">Enter a valid email</string>
 
-    <!-- Auth errors (see AuthErrorMessages) -->
-    <string name="error_invalid_credentials">Wrong email or password</string>
-    <string name="error_email_in_use">An account with this email already exists</string>
-    <string name="error_weak_password">Choose a stronger password</string>
-    <string name="error_account_disabled">This account has been disabled</string>
-    <string name="error_too_many_attempts">Too many attempts. Try again in a few minutes.</string>
+    <!-- Common request errors -->
     <string name="error_network">Check your internet connection and try again</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
 </resources>
