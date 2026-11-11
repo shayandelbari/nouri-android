@@ -3,7 +3,11 @@
 
     <!-- Auth -->
     <string name="login_title">Sign in</string>
+    <string name="login_subtitle">Welcome back. Sign in to see what\'s available near you.</string>
     <string name="register_title">Create an account</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="action_sign_in">Sign in</string>
     <string name="action_go_to_register">New here? Create an account</string>
     <string name="action_go_to_login">Already have an account? Sign in</string>
     <string name="login_success">Signed in</string>

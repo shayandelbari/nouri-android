@@ -2,18 +2,27 @@ package com.shayanalejandra.nouri.ui.auth;
 
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.snackbar.Snackbar;
+import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
+import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.databinding.FragmentLoginBinding;
 
+/**
+ * Draws LoginUiState and forwards user actions to LoginViewModel. No logic lives here.
+ */
 public class LoginFragment extends Fragment {
 
     private FragmentLoginBinding binding;
+    private LoginViewModel viewModel;
 
     public LoginFragment() {
         super(R.layout.fragment_login);
@@ -23,8 +32,45 @@ public class LoginFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         binding = FragmentLoginBinding.bind(view);
 
+        AuthRepository authRepository = ((NouriApplication) requireActivity().getApplication())
+                .getContainer().getAuthRepository();
+        viewModel = new ViewModelProvider(this, new LoginViewModel.Factory(authRepository))
+                .get(LoginViewModel.class);
+
+        // User actions → ViewModel
+        binding.signInButton.setOnClickListener(v -> submit());
+        binding.passwordInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                submit();
+                return true;
+            }
+            return false;
+        });
         binding.goToRegisterButton.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_login_to_register));
+
+        // State → screen. Called now with the current state, then on every change.
+        viewModel.getState().observe(getViewLifecycleOwner(), this::render);
+    }
+
+    private void submit() {
+        viewModel.signIn(textOf(binding.emailInput.getText()), textOf(binding.passwordInput.getText()));
+    }
+
+    private void render(LoginUiState state) {
+        binding.progress.setVisibility(state.loading ? View.VISIBLE : View.INVISIBLE);
+        binding.signInButton.setEnabled(!state.loading);
+        binding.emailLayout.setError(state.emailError == null ? null : getString(state.emailError));
+        binding.passwordLayout.setError(state.passwordError == null ? null : getString(state.passwordError));
+
+        if (state.message != null) {
+            Snackbar.make(binding.getRoot(), state.message, Snackbar.LENGTH_LONG).show();
+            viewModel.onMessageShown();
+        }
+    }
+
+    private static String textOf(@Nullable CharSequence text) {
+        return text == null ? "" : text.toString().trim();
     }
 
     @Override
