@@ -14,6 +14,9 @@
     <string name="action_sign_up_restaurant">Sign up as a restaurant</string>
     <string name="action_go_to_login">I already have an account</string>
 
+    <!-- Sign-up (account form, shared by both roles) -->
+    <string name="sign_up_success">Account created</string>
+
     <!-- Account fields -->
     <string name="field_email">Email</string>
     <string name="field_password">Password</string>

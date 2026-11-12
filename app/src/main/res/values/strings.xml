@@ -7,6 +7,9 @@
     <!-- Common form errors -->
     <string name="error_required">Required</string>
     <string name="error_email_invalid">Enter a valid email</string>
+    <!-- Keep the number in sync with FormValidation.MIN_PASSWORD_LENGTH. -->
+    <string name="error_password_too_short">At least 8 characters</string>
+    <string name="error_passwords_mismatch">Passwords don\'t match</string>
 
     <!-- Common request errors -->
     <string name="error_network">Check your internet connection and try again</string>
