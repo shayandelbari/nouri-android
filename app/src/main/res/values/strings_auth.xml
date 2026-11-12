@@ -15,11 +15,13 @@
     <string name="action_go_to_login">I already have an account</string>
 
     <!-- Sign-up (account form, shared by both roles) -->
+    <string name="action_create_account">Create account</string>
     <string name="sign_up_success">Account created</string>
 
     <!-- Account fields -->
     <string name="field_email">Email</string>
     <string name="field_password">Password</string>
+    <string name="field_confirm_password">Confirm password</string>
 
     <!-- Auth errors (see AuthErrorMessages) -->
     <string name="error_invalid_credentials">Wrong email or password</string>
