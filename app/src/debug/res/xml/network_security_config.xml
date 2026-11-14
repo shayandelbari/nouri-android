@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: allow plain HTTP to the backend running on your computer.
+     Everything else stays HTTPS only. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- the emulator's address for the host computer -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- a physical phone after `adb reverse tcp:8080 tcp:8080` -->
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

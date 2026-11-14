@@ -20,7 +20,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // 10.0.2.2 is how the emulator reaches the computer it runs on (your Mac's localhost).
+            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/\"")
+        }
         release {
+            // TODO: the deployed backend's address. .invalid is a reserved domain that never resolves.
+            buildConfigField("String", "API_BASE_URL", "\"https://api.nouri.invalid/\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -33,6 +39,8 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        // Generates BuildConfig.java, which holds the API_BASE_URL fields above.
+        buildConfig = true
     }
 }
 
@@ -44,6 +52,10 @@ dependencies {
     implementation(libs.navigation.fragment)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
+
+    // Calling our backend: Retrofit turns a Java interface into HTTP calls, Gson converts JSON
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
 
     // Firebase: the BoM picks compatible versions for every Firebase library below
     implementation(platform(libs.firebase.bom))
