@@ -10,19 +10,35 @@ import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.auth.AuthCallback;
 import com.shayanalejandra.nouri.data.auth.AuthError;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
+import com.shayanalejandra.nouri.data.remote.ApiCallback;
+import com.shayanalejandra.nouri.data.remote.ApiError;
+import com.shayanalejandra.nouri.data.remote.dto.CreateMeRequest.SignupRole;
+import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
+import com.shayanalejandra.nouri.data.user.UserRepository;
+import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.FormValidation;
 
 /**
- * Creates the Firebase account. Shared by the client and restaurant sign-up screens:
- * the account part is the same for both roles; what differs comes after it.
+ * Creates the account in two steps: the Firebase login, then our backend's account record
+ * with the role (POST /api/me). Shared by the client and restaurant sign-up screens; each
+ * passes its own role.
  */
 public class SignUpViewModel extends ViewModel {
 
     private final AuthRepository authRepository;
+    private final UserRepository userRepository;
+    private final SignupRole role;
     private final MutableLiveData<SignUpUiState> state = new MutableLiveData<>(SignUpUiState.idle());
 
-    public SignUpViewModel(@NonNull AuthRepository authRepository) {
+    /** Step 1 succeeded on this screen: a retry should only redo step 2. */
+    private boolean firebaseAccountCreated = false;
+
+    public SignUpViewModel(@NonNull AuthRepository authRepository,
+                           @NonNull UserRepository userRepository,
+                           @NonNull SignupRole role) {
         this.authRepository = authRepository;
+        this.userRepository = userRepository;
+        this.role = role;
     }
 
     @NonNull
@@ -58,17 +74,49 @@ public class SignUpViewModel extends ViewModel {
         }
 
         state.setValue(SignUpUiState.loading());
+
+        // Step 1 already done: an earlier try on this screen created the Firebase account but
+        // step 2 failed (e.g. no connection). Creating it again would fail with "email already
+        // in use", so retry only step 2. (Not "is anyone signed in?": that could be an old
+        // session from another account, or one deleted in the Firebase console.)
+        if (firebaseAccountCreated) {
+            createBackendAccount();
+            return;
+        }
+
+        // Step 1: the Firebase account (email + password). Firebase signs the user in.
         authRepository.register(email, password, new AuthCallback<String>() {
             @Override
             public void onSuccess(@NonNull String uid) {
-                // TODO(backend): create the user's profile with their role (POST /api/users),
-                //  then continue to that role's next onboarding step.
-                state.setValue(SignUpUiState.message(R.string.sign_up_success));
+                firebaseAccountCreated = true;
+                createBackendAccount();
             }
 
             @Override
             public void onError(@NonNull AuthError error) {
                 state.setValue(SignUpUiState.message(AuthErrorMessages.of(error)));
+            }
+        });
+    }
+
+    /** Step 2: our backend's account record, with the role. The request carries the ID token. */
+    private void createBackendAccount() {
+        userRepository.createMe(role, new ApiCallback<MeResponse>() {
+            @Override
+            public void onSuccess(@NonNull MeResponse me) {
+                // TODO(step 7): continue to this role's next onboarding step instead.
+                state.setValue(SignUpUiState.message(R.string.sign_up_success));
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                // 409: the record already exists (an earlier try reached the server but the
+                // answer got lost). That's the result we wanted.
+                if (error == ApiError.CONFLICT) {
+                    state.setValue(SignUpUiState.message(R.string.sign_up_success));
+                } else {
+                    state.setValue(SignUpUiState.message(ApiErrorMessages.of(error)));
+                }
             }
         });
     }
@@ -83,9 +131,15 @@ public class SignUpViewModel extends ViewModel {
     public static class Factory implements ViewModelProvider.Factory {
 
         private final AuthRepository authRepository;
+        private final UserRepository userRepository;
+        private final SignupRole role;
 
-        public Factory(@NonNull AuthRepository authRepository) {
+        public Factory(@NonNull AuthRepository authRepository,
+                       @NonNull UserRepository userRepository,
+                       @NonNull SignupRole role) {
             this.authRepository = authRepository;
+            this.userRepository = userRepository;
+            this.role = role;
         }
 
         @NonNull
@@ -94,7 +148,7 @@ public class SignUpViewModel extends ViewModel {
             if (!modelClass.isAssignableFrom(SignUpViewModel.class)) {
                 throw new IllegalArgumentException("Unknown ViewModel: " + modelClass);
             }
-            return modelClass.cast(new SignUpViewModel(authRepository));
+            return modelClass.cast(new SignUpViewModel(authRepository, userRepository, role));
         }
     }
 }

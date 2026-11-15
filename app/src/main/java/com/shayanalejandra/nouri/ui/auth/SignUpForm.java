@@ -9,8 +9,9 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.snackbar.Snackbar;
+import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.NouriApplication;
-import com.shayanalejandra.nouri.data.auth.AuthRepository;
+import com.shayanalejandra.nouri.data.remote.dto.CreateMeRequest.SignupRole;
 import com.shayanalejandra.nouri.databinding.ViewAuthAccountFormBinding;
 
 /**
@@ -23,11 +24,13 @@ public final class SignUpForm {
     private SignUpForm() {}
 
     /** Call from onViewCreated, after inflating the screen's binding. */
-    public static void attach(@NonNull Fragment fragment, @NonNull ViewAuthAccountFormBinding form) {
-        AuthRepository authRepository = ((NouriApplication) fragment.requireActivity().getApplication())
-                .getContainer().getAuthRepository();
-        SignUpViewModel viewModel = new ViewModelProvider(fragment, new SignUpViewModel.Factory(authRepository))
-                .get(SignUpViewModel.class);
+    public static void attach(@NonNull Fragment fragment, @NonNull ViewAuthAccountFormBinding form,
+                              @NonNull SignupRole role) {
+        AppContainer container = ((NouriApplication) fragment.requireActivity().getApplication())
+                .getContainer();
+        SignUpViewModel.Factory factory = new SignUpViewModel.Factory(
+                container.getAuthRepository(), container.getUserRepository(), role);
+        SignUpViewModel viewModel = new ViewModelProvider(fragment, factory).get(SignUpViewModel.class);
 
         Runnable submit = () -> viewModel.createAccount(
                 textOf(form.emailInput.getText()),
