@@ -26,7 +26,8 @@ public interface AuthRepository {
 
     /**
      * The signed-in user's Firebase ID token, to prove who they are to our backend, or null if
-     * nobody is signed in. Firebase refreshes it when it's about to expire (they last an hour).
+     * nobody is signed in. Also null (and signs out) if the saved account no longer exists,
+     * e.g. it was deleted in the Firebase console. Firebase refreshes it when it's about to expire (they last an hour).
      *
      * Blocks until the token is ready, so it must not run on the main thread. It's meant for
      * the network layer (AuthInterceptor), which already runs on a background thread.

@@ -60,6 +60,13 @@ public class FirebaseAuthRepository implements AuthRepository {
             // false = reuse the cached token unless it's about to expire.
             return Tasks.await(user.getIdToken(false)).getToken();
         } catch (ExecutionException e) {
+            if (e.getCause() instanceof FirebaseAuthInvalidUserException) {
+                // The account was deleted or disabled in Firebase, but this phone still had it
+                // saved. Forget it here too: the request then goes out without a token and the
+                // server answers 401, which the app shows as "please sign in again".
+                auth.signOut();
+                return null;
+            }
             throw new IOException("Couldn't get a Firebase ID token", e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();   // keep the "interrupted" flag for the caller
