@@ -19,7 +19,9 @@ final class AuthErrorMessages {
             case WEAK_PASSWORD: return R.string.error_weak_password;
             case ACCOUNT_DISABLED: return R.string.error_account_disabled;
             case TOO_MANY_ATTEMPTS: return R.string.error_too_many_attempts;
-            case NETWORK: return R.string.error_network;
+            // Firebase can't tell us whether the phone or its servers are the problem; being
+            // offline is by far the likelier one.
+            case NETWORK: return R.string.error_offline;
             default: return R.string.error_unknown;
         }
     }

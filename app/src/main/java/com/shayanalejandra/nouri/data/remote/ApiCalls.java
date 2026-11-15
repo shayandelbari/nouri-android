@@ -1,6 +1,10 @@
 package com.shayanalejandra.nouri.data.remote;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
+
+import com.shayanalejandra.nouri.BuildConfig;
 
 import java.io.IOException;
 
@@ -8,12 +12,21 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/** Runs a Retrofit call in the background and reports the result as an ApiCallback. */
+/**
+ * Runs a Retrofit call in the background and reports the result as an ApiCallback.
+ * One instance for the app (built in AppContainer) and shared by every repository.
+ */
 public final class ApiCalls {
 
-    private ApiCalls() {}
+    private static final String TAG = "NouriApi";
 
-    public static <T> void enqueue(@NonNull Call<T> call, @NonNull ApiCallback<T> callback) {
+    private final NetworkStatus networkStatus;
+
+    public ApiCalls(@NonNull NetworkStatus networkStatus) {
+        this.networkStatus = networkStatus;
+    }
+
+    public <T> void enqueue(@NonNull Call<T> call, @NonNull ApiCallback<T> callback) {
         // enqueue = run on a background thread. On Android, Retrofit delivers the result
         // back on the main thread, so callbacks can update the UI directly.
         call.enqueue(new Callback<T>() {
@@ -29,9 +42,19 @@ public final class ApiCalls {
 
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) {
-                // IOException = the request never got a response (offline, timeout, server down).
-                // Anything else = we got a response but couldn't read it.
-                callback.onError(t instanceof IOException ? ApiError.NETWORK : ApiError.UNKNOWN);
+                if (BuildConfig.DEBUG) {
+                    // The real reason behind the user-facing message. Logcat filter: tag:NouriApi
+                    Log.w(TAG, call.request().method() + " " + call.request().url() + " failed", t);
+                }
+                if (t instanceof IOException) {
+                    // No response at all. Ask Android whether the problem is on the phone's side.
+                    callback.onError(networkStatus.isOnline()
+                            ? ApiError.SERVER_UNREACHABLE
+                            : ApiError.OFFLINE);
+                } else {
+                    // We got a response but couldn't read it.
+                    callback.onError(ApiError.UNKNOWN);
+                }
             }
         });
     }

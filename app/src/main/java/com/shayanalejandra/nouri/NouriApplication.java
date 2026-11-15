@@ -15,7 +15,7 @@ public class NouriApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        container = new AppContainer();
+        container = new AppContainer(this);
     }
 
     @NonNull

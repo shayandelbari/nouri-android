@@ -17,7 +17,8 @@ public final class ApiErrorMessages {
     @StringRes
     public static int of(@NonNull ApiError error) {
         switch (error) {
-            case NETWORK: return R.string.error_network;
+            case OFFLINE: return R.string.error_offline;
+            case SERVER_UNREACHABLE: return R.string.error_server_unreachable;
             case UNAUTHORIZED: return R.string.error_session_expired;
             default: return R.string.error_unknown;
         }

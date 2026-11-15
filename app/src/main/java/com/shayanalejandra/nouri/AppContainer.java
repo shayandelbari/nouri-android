@@ -1,12 +1,16 @@
 package com.shayanalejandra.nouri;
 
+import android.content.Context;
+
 import androidx.annotation.NonNull;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.auth.FirebaseAuthRepository;
+import com.shayanalejandra.nouri.data.remote.ApiCalls;
 import com.shayanalejandra.nouri.data.remote.ApiService;
 import com.shayanalejandra.nouri.data.remote.AuthInterceptor;
+import com.shayanalejandra.nouri.data.remote.NetworkStatus;
 import com.shayanalejandra.nouri.data.user.ApiUserRepository;
 import com.shayanalejandra.nouri.data.user.UserRepository;
 
@@ -25,7 +29,8 @@ public class AppContainer {
             new FirebaseAuthRepository(FirebaseAuth.getInstance());
     private final UserRepository userRepository;
 
-    public AppContainer() {
+    /** @param context the Application, which lives as long as the app (never an Activity). */
+    public AppContainer(@NonNull Context context) {
         // One HTTP client for the whole app: it reuses connections between calls.
         OkHttpClient httpClient = new OkHttpClient.Builder()
                 .addInterceptor(new AuthInterceptor(authRepository))
@@ -37,7 +42,9 @@ public class AppContainer {
                 .build()
                 .create(ApiService.class);
 
-        userRepository = new ApiUserRepository(api);
+        ApiCalls apiCalls = new ApiCalls(new NetworkStatus(context));
+
+        userRepository = new ApiUserRepository(api, apiCalls);
     }
 
     @NonNull

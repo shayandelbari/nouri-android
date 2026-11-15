@@ -12,19 +12,21 @@ import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
 public class ApiUserRepository implements UserRepository {
 
     private final ApiService api;
+    private final ApiCalls apiCalls;
 
-    public ApiUserRepository(@NonNull ApiService api) {
+    public ApiUserRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
         this.api = api;
+        this.apiCalls = apiCalls;
     }
 
     @Override
     public void createMe(@NonNull CreateMeRequest.SignupRole role,
                          @NonNull ApiCallback<MeResponse> callback) {
-        ApiCalls.enqueue(api.createMe(new CreateMeRequest(role)), callback);
+        apiCalls.enqueue(api.createMe(new CreateMeRequest(role)), callback);
     }
 
     @Override
     public void getMe(@NonNull ApiCallback<MeResponse> callback) {
-        ApiCalls.enqueue(api.getMe(), callback);
+        apiCalls.enqueue(api.getMe(), callback);
     }
 }

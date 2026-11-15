@@ -17,8 +17,10 @@ public enum ApiError {
     CONFLICT,
     /** 5xx: the server failed. */
     SERVER,
-    /** No connection, timeout, or the server is not running. */
-    NETWORK,
+    /** No response, and the phone has no internet connection. */
+    OFFLINE,
+    /** No response, but the phone is online: our server is down, unreachable or too slow. */
+    SERVER_UNREACHABLE,
     /** Anything else, including a response we couldn't read. */
     UNKNOWN;
 
