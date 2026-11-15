@@ -10,6 +10,12 @@ import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.auth.AuthCallback;
 import com.shayanalejandra.nouri.data.auth.AuthError;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
+import com.shayanalejandra.nouri.data.remote.ApiCallback;
+import com.shayanalejandra.nouri.data.remote.ApiError;
+import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
+import com.shayanalejandra.nouri.data.user.UserRepository;
+import com.shayanalejandra.nouri.data.user.UserRole;
+import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.FormValidation;
 
 /**
@@ -19,10 +25,13 @@ import com.shayanalejandra.nouri.ui.common.FormValidation;
 public class LoginViewModel extends ViewModel {
 
     private final AuthRepository authRepository;
+    private final UserRepository userRepository;
     private final MutableLiveData<LoginUiState> state = new MutableLiveData<>(LoginUiState.idle());
 
-    public LoginViewModel(@NonNull AuthRepository authRepository) {
+    public LoginViewModel(@NonNull AuthRepository authRepository,
+                          @NonNull UserRepository userRepository) {
         this.authRepository = authRepository;
+        this.userRepository = userRepository;
     }
 
     /** Read-only for the fragment: only the ViewModel can change the state. */
@@ -51,13 +60,43 @@ public class LoginViewModel extends ViewModel {
         authRepository.signIn(email, password, new AuthCallback<String>() {
             @Override
             public void onSuccess(@NonNull String uid) {
-                // TODO(step 7): go to the home screen instead.
-                state.setValue(LoginUiState.message(R.string.login_success));
+                loadAccount();
             }
 
             @Override
             public void onError(@NonNull AuthError error) {
                 state.setValue(LoginUiState.message(AuthErrorMessages.of(error)));
+            }
+        });
+    }
+
+    /** After Firebase sign-in: ask our backend who this user is (their role). */
+    private void loadAccount() {
+        userRepository.getMe(new ApiCallback<MeResponse>() {
+            @Override
+            public void onSuccess(@NonNull MeResponse me) {
+                // TODO(step 7): go to this role's home screen instead of showing a message.
+                UserRole role = me.getRole();
+                if (role == UserRole.CLIENT) {
+                    state.setValue(LoginUiState.message(R.string.login_success_client));
+                } else if (role == UserRole.RESTAURANT) {
+                    state.setValue(LoginUiState.message(R.string.login_success_restaurant));
+                } else {
+                    // ADMIN, or a role this app version doesn't know: no screens for it here.
+                    authRepository.signOut();
+                    state.setValue(LoginUiState.message(R.string.error_admin_not_supported));
+                }
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                if (error == ApiError.NOT_FOUND) {
+                    // Firebase account exists, backend account doesn't: sign-up stopped halfway.
+                    // TODO(step 7): send them back to their role's onboarding.
+                    state.setValue(LoginUiState.message(R.string.error_account_not_set_up));
+                } else {
+                    state.setValue(LoginUiState.message(ApiErrorMessages.of(error)));
+                }
             }
         });
     }
@@ -77,9 +116,12 @@ public class LoginViewModel extends ViewModel {
     public static class Factory implements ViewModelProvider.Factory {
 
         private final AuthRepository authRepository;
+        private final UserRepository userRepository;
 
-        public Factory(@NonNull AuthRepository authRepository) {
+        public Factory(@NonNull AuthRepository authRepository,
+                       @NonNull UserRepository userRepository) {
             this.authRepository = authRepository;
+            this.userRepository = userRepository;
         }
 
         @NonNull
@@ -88,7 +130,7 @@ public class LoginViewModel extends ViewModel {
             if (!modelClass.isAssignableFrom(LoginViewModel.class)) {
                 throw new IllegalArgumentException("Unknown ViewModel: " + modelClass);
             }
-            return modelClass.cast(new LoginViewModel(authRepository));
+            return modelClass.cast(new LoginViewModel(authRepository, userRepository));
         }
     }
 }

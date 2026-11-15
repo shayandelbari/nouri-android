@@ -6,7 +6,8 @@
     <string name="login_subtitle">Welcome back. Sign in to see what\'s available near you.</string>
     <string name="action_sign_in">Sign in</string>
     <string name="action_go_to_register">New here? Create an account</string>
-    <string name="login_success">Signed in</string>
+    <string name="login_success_client">Signed in as a client</string>
+    <string name="login_success_restaurant">Signed in as a restaurant</string>
 
     <!-- Register (role choice) -->
     <string name="register_title">Join Nouri</string>
@@ -29,4 +30,8 @@
     <string name="error_weak_password">Choose a stronger password</string>
     <string name="error_account_disabled">This account has been disabled</string>
     <string name="error_too_many_attempts">Too many attempts. Try again in a few minutes.</string>
+
+    <!-- Account (backend) errors -->
+    <string name="error_account_not_set_up">Your account isn\'t set up yet. Finish signing up to continue.</string>
+    <string name="error_admin_not_supported">Admin accounts use the Nouri website.</string>
 </resources>

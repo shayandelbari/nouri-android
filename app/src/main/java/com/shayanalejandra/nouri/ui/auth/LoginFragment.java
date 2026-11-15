@@ -11,9 +11,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.snackbar.Snackbar;
+import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
-import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.databinding.FragmentAuthLoginBinding;
 
 /**
@@ -32,10 +32,10 @@ public class LoginFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         binding = FragmentAuthLoginBinding.bind(view);
 
-        AuthRepository authRepository = ((NouriApplication) requireActivity().getApplication())
-                .getContainer().getAuthRepository();
-        viewModel = new ViewModelProvider(this, new LoginViewModel.Factory(authRepository))
-                .get(LoginViewModel.class);
+        AppContainer container = ((NouriApplication) requireActivity().getApplication()).getContainer();
+        LoginViewModel.Factory factory = new LoginViewModel.Factory(
+                container.getAuthRepository(), container.getUserRepository());
+        viewModel = new ViewModelProvider(this, factory).get(LoginViewModel.class);
 
         // User actions → ViewModel
         binding.signInButton.setOnClickListener(v -> submit());
