@@ -21,8 +21,11 @@ android {
 
     buildTypes {
         debug {
-            // 10.0.2.2 is how the emulator reaches the computer it runs on (your Mac's localhost).
-            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/\"")
+            // Reaches the backend on your computer through an adb tunnel. After starting the
+            // emulator (or plugging in a phone), run once on the computer:
+            //     adb reverse tcp:8080 tcp:8080
+            // (10.0.2.2, the emulator's built-in route to the computer, timed out on our setup.)
+            buildConfigField("String", "API_BASE_URL", "\"http://localhost:8080/\"")
         }
         release {
             // TODO: the deployed backend's address. .invalid is a reserved domain that never resolves.
