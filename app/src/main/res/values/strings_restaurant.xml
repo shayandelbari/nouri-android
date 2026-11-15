@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restaurant screens (ui/restaurant). -->
+<resources>
+    <!-- Onboarding -->
+    <string name="restaurant_sign_up_title">Create your restaurant account</string>
+</resources>

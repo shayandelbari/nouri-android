@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Login and register (ui/auth). -->
+<resources>
+    <!-- Login -->
+    <string name="login_title">Sign in</string>
+    <string name="login_subtitle">Welcome back. Sign in to see what\'s available near you.</string>
+    <string name="action_sign_in">Sign in</string>
+    <string name="action_go_to_register">New here? Create an account</string>
+    <string name="login_success_client">Signed in as a client</string>
+    <string name="login_success_restaurant">Signed in as a restaurant</string>
+
+    <!-- Register (role choice) -->
+    <string name="register_title">Join Nouri</string>
+    <string name="action_sign_up_client">Sign up as a client</string>
+    <string name="action_sign_up_restaurant">Sign up as a restaurant</string>
+    <string name="action_go_to_login">I already have an account</string>
+
+    <!-- Sign-up (account form, shared by both roles) -->
+    <string name="action_create_account">Create account</string>
+    <string name="sign_up_success">Account created</string>
+
+    <!-- Account fields -->
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_confirm_password">Confirm password</string>
+
+    <!-- Auth errors (see AuthErrorMessages) -->
+    <string name="error_invalid_credentials">Wrong email or password</string>
+    <string name="error_email_in_use">An account with this email already exists</string>
+    <string name="error_weak_password">Choose a stronger password</string>
+    <string name="error_account_disabled">This account has been disabled</string>
+    <string name="error_too_many_attempts">Too many attempts. Try again in a few minutes.</string>
+
+    <!-- Account (backend) errors -->
+    <string name="error_account_not_set_up">Your account isn\'t set up yet. Finish signing up to continue.</string>
+    <string name="error_admin_not_supported">Admin accounts use the Nouri website.</string>
+</resources>

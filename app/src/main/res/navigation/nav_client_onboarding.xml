@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Client onboarding: everything a new client does before using the app.
+     For now only the account form; client-specific profile steps get added here later. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_client_onboarding"
+    app:startDestination="@id/clientSignUpFragment">
+
+    <fragment
+        android:id="@+id/clientSignUpFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.onboarding.ClientSignUpFragment"
+        tools:layout="@layout/fragment_client_sign_up" />
+</navigation>
