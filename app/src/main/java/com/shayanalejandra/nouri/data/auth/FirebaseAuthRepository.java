@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.FirebaseTooManyRequestsException;
 import com.google.firebase.auth.AuthResult;
@@ -13,6 +14,9 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import com.google.firebase.auth.FirebaseUser;
+
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
 
 /** AuthRepository backed by Firebase Authentication (email and password). */
 public class FirebaseAuthRepository implements AuthRepository {
@@ -45,6 +49,22 @@ public class FirebaseAuthRepository implements AuthRepository {
     @Override
     public void signOut() {
         auth.signOut();
+    }
+
+    @Nullable
+    @Override
+    public String getIdTokenBlocking() throws IOException {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) return null;
+        try {
+            // false = reuse the cached token unless it's about to expire.
+            return Tasks.await(user.getIdToken(false)).getToken();
+        } catch (ExecutionException e) {
+            throw new IOException("Couldn't get a Firebase ID token", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();   // keep the "interrupted" flag for the caller
+            throw new IOException("Interrupted while getting a Firebase ID token", e);
+        }
     }
 
     /** Waits for Firebase's Task to finish, then reports the uid or a translated error. */

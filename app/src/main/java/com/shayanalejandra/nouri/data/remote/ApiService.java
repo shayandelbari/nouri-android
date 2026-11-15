@@ -1,0 +1,27 @@
+package com.shayanalejandra.nouri.data.remote;
+
+import com.shayanalejandra.nouri.data.remote.dto.CreateMeRequest;
+import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
+
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.GET;
+import retrofit2.http.POST;
+
+/**
+ * Our backend's endpoints, described as a Java interface. Retrofit writes the implementation:
+ * each method becomes an HTTP request, and the JSON response becomes the return type.
+ *
+ * Paths have no leading slash, so they're added to the base URL (BuildConfig.API_BASE_URL).
+ * The Authorization header is added to every request by AuthInterceptor.
+ */
+public interface ApiService {
+
+    /** Creates the caller's account with their role. 201, or 409 if it already exists. */
+    @POST("api/me")
+    Call<MeResponse> createMe(@Body CreateMeRequest body);
+
+    /** The caller's account. 404 if they never called createMe. */
+    @GET("api/me")
+    Call<MeResponse> getMe();
+}

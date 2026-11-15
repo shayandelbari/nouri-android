@@ -2,6 +2,9 @@ package com.shayanalejandra.nouri.data.auth;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
+
+import java.io.IOException;
 
 /**
  * Everything the app can do with authentication. Screens and ViewModels depend on this
@@ -20,4 +23,15 @@ public interface AuthRepository {
     void register(@NonNull String email, @NonNull String password, @NonNull AuthCallback<String> callback);
 
     void signOut();
+
+    /**
+     * The signed-in user's Firebase ID token, to prove who they are to our backend, or null if
+     * nobody is signed in. Firebase refreshes it when it's about to expire (they last an hour).
+     *
+     * Blocks until the token is ready, so it must not run on the main thread. It's meant for
+     * the network layer (AuthInterceptor), which already runs on a background thread.
+     */
+    @Nullable
+    @WorkerThread
+    String getIdTokenBlocking() throws IOException;
 }
