@@ -27,6 +27,20 @@
         <action
             android:id="@+id/action_login_to_register"
             app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_login_to_forgot_password"
+            app:destination="@id/forgotPasswordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordFragment"
+        android:name="com.shayanalejandra.nouri.ui.auth.ForgotPasswordFragment"
+        tools:layout="@layout/fragment_auth_forgot_password">
+        <!-- Whatever was typed on the login screen, to prefill the field. -->
+        <argument
+            android:name="email"
+            android:defaultValue=""
+            app:argType="string" />
     </fragment>
 
     <fragment

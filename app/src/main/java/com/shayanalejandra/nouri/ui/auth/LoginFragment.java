@@ -46,6 +46,12 @@ public class LoginFragment extends Fragment {
             }
             return false;
         });
+        binding.forgotPasswordButton.setOnClickListener(v -> {
+            // Bring along the email they already typed, so they don't have to type it again.
+            Bundle args = new Bundle();
+            args.putString(ForgotPasswordFragment.ARG_EMAIL, textOf(binding.emailInput.getText()));
+            NavHostFragment.findNavController(this).navigate(R.id.action_login_to_forgot_password, args);
+        });
         binding.goToRegisterButton.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_login_to_register));
 

@@ -47,6 +47,20 @@ public class FirebaseAuthRepository implements AuthRepository {
     }
 
     @Override
+    public void sendPasswordReset(@NonNull String email, @NonNull AuthCallback<String> callback) {
+        auth.sendPasswordResetEmail(email).addOnCompleteListener(done -> {
+            // InvalidUser = no account with this email, or a disabled one. Firebase only says so
+            // when email enumeration protection is off; either way we don't pass it on.
+            if (done.isSuccessful()
+                    || done.getException() instanceof FirebaseAuthInvalidUserException) {
+                callback.onSuccess(email);
+            } else {
+                callback.onError(toAuthError(done.getException()));
+            }
+        });
+    }
+
+    @Override
     public void signOut() {
         auth.signOut();
     }
