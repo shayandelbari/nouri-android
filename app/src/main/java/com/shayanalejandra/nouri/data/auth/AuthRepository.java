@@ -22,6 +22,13 @@ public interface AuthRepository {
     /** Creates an account and signs it in. On success, the callback receives the new uid. */
     void register(@NonNull String email, @NonNull String password, @NonNull AuthCallback<String> callback);
 
+    /**
+     * Emails a link to choose a new password, on a page hosted by Firebase. On success, the callback
+     * receives the email. Also succeeds if no usable account has this email: saying so would let
+     * anyone check who uses Nouri.
+     */
+    void sendPasswordReset(@NonNull String email, @NonNull AuthCallback<String> callback);
+
     void signOut();
 
     /**

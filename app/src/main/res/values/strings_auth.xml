@@ -9,6 +9,17 @@
     <string name="login_success_client">Signed in as a client</string>
     <string name="login_success_restaurant">Signed in as a restaurant</string>
 
+    <!-- Forgot password -->
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="forgot_password_title">Reset your password</string>
+    <string name="forgot_password_subtitle">Enter your email and we\'ll send you a link to choose a new password.</string>
+    <string name="action_send_reset_link">Send reset link</string>
+    <string name="forgot_password_sent_title">Check your email</string>
+    <!-- "If": we never confirm whether an account exists. %1$s is the email. -->
+    <string name="forgot_password_sent_message">If there\'s a Nouri account for %1$s, a link to choose a new password is on its way. If you don\'t see it, check your spam folder.</string>
+    <string name="action_reset_try_again">Nothing arrived? Try again</string>
+    <string name="action_back_to_login">Back to sign in</string>
+
     <!-- Register (role choice) -->
     <string name="register_title">Join Nouri</string>
     <string name="action_sign_up_client">Sign up as a client</string>
