@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Nouri color tokens, LIGHT mode. Same names and values as the web app (web/Styles/app.css);
+    the source of truth is the project doc design_tokens.md. values-night/colors.xml has the
+    dark values under the same names, and Android picks the right file automatically.
+
+    Every background token has a *_foreground partner for text and icons on top of it.
+    Layouts use these names (or the theme roles mapped to them in themes.xml), never hex values.
+-->
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="background">#FBFAF6</color>
+    <color name="foreground">#1B1C18</color>
+
+    <color name="card">#FFFFFF</color>
+    <color name="card_foreground">#1B1C18</color>
+
+    <color name="primary">#2E6A3F</color>
+    <color name="primary_foreground">#FFFFFF</color>
+
+    <color name="secondary">#E7EEE3</color>
+    <color name="secondary_foreground">#1F3326</color>
+
+    <color name="muted">#F1F0EA</color>
+    <color name="muted_foreground">#5E6159</color>
+
+    <color name="accent">#F2B84B</color>
+    <color name="accent_foreground">#3D2A00</color>
+
+    <color name="warning">#B45309</color>
+    <color name="warning_foreground">#FFFFFF</color>
+
+    <color name="destructive">#BA1A1A</color>
+    <color name="destructive_foreground">#FFFFFF</color>
+
+    <color name="border">#DCDDD3</color>
+    <color name="input">#C9CBBF</color>
+    <color name="ring">#2E6A3F</color>
 </resources>

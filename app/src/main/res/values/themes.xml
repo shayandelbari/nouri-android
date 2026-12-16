@@ -1,8 +1,57 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Maps Nouri's color tokens (colors.xml) onto Material 3's color roles. Material components
+    (buttons, text fields, cards...) read these roles, so this is the one bridge between our names
+    and Material's. Every role is mapped, so none of Material's default purple can show up.
+    Dark mode needs nothing here: the token names point to values-night/colors.xml at night.
+-->
+<resources>
     <style name="Base.Theme.Nouri" parent="Theme.Material3Expressive.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Surfaces and text -->
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/foreground</item>
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/foreground</item>
+        <item name="colorSurfaceVariant">@color/muted</item>
+        <item name="colorOnSurfaceVariant">@color/muted_foreground</item>
+        <item name="colorSurfaceBright">@color/card</item>
+        <item name="colorSurfaceDim">@color/muted</item>
+        <item name="colorSurfaceContainerLowest">@color/card</item>
+        <item name="colorSurfaceContainerLow">@color/card</item>
+        <item name="colorSurfaceContainer">@color/card</item>
+        <item name="colorSurfaceContainerHigh">@color/muted</item>
+        <item name="colorSurfaceContainerHighest">@color/muted</item>
+        <item name="colorSurfaceInverse">@color/foreground</item>
+        <item name="colorOnSurfaceInverse">@color/background</item>
+
+        <!-- Primary: brand green -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/primary_foreground</item>
+        <item name="colorPrimaryContainer">@color/secondary</item>
+        <item name="colorOnPrimaryContainer">@color/secondary_foreground</item>
+        <item name="colorPrimaryInverse">@color/primary</item>
+
+        <!-- Secondary: Material uses the container pair for tonal buttons and nav indicators -->
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/primary_foreground</item>
+        <item name="colorSecondaryContainer">@color/secondary</item>
+        <item name="colorOnSecondaryContainer">@color/secondary_foreground</item>
+
+        <!-- Tertiary: our accent (deal badges) -->
+        <item name="colorTertiary">@color/accent</item>
+        <item name="colorOnTertiary">@color/accent_foreground</item>
+        <item name="colorTertiaryContainer">@color/accent</item>
+        <item name="colorOnTertiaryContainer">@color/accent_foreground</item>
+
+        <!-- Error: our destructive -->
+        <item name="colorError">@color/destructive</item>
+        <item name="colorOnError">@color/destructive_foreground</item>
+        <item name="colorErrorContainer">@color/destructive</item>
+        <item name="colorOnErrorContainer">@color/destructive_foreground</item>
+
+        <!-- Lines -->
+        <item name="colorOutline">@color/input</item>
+        <item name="colorOutlineVariant">@color/border</item>
     </style>
 
     <style name="Theme.Nouri" parent="Base.Theme.Nouri" />

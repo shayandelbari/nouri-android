@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Corner radius tokens (Material 3 scale), same as the web app; see design_tokens.md. -->
+<resources>
+    <dimen name="radius_xs">4dp</dimen>  <!-- chips, small badges -->
+    <dimen name="radius_sm">8dp</dimen>  <!-- text fields -->
+    <dimen name="radius_md">12dp</dimen> <!-- cards, toasts -->
+    <dimen name="radius_lg">16dp</dimen> <!-- dialogs, sheets -->
+    <dimen name="radius_xl">28dp</dimen> <!-- large hero surfaces -->
+</resources>

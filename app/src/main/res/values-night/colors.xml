@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nouri color tokens, DARK mode. Same names as values/colors.xml; see design_tokens.md. -->
+<resources>
+    <color name="background">#121411</color>
+    <color name="foreground">#E3E3DC</color>
+
+    <color name="card">#1B1D19</color>
+    <color name="card_foreground">#E3E3DC</color>
+
+    <color name="primary">#8FD5A0</color>
+    <color name="primary_foreground">#003919</color>
+
+    <color name="secondary">#2B3A2F</color>
+    <color name="secondary_foreground">#D3E8D5</color>
+
+    <color name="muted">#23251F</color>
+    <color name="muted_foreground">#A6A99F</color>
+
+    <color name="accent">#F5C66B</color>
+    <color name="accent_foreground">#3D2A00</color>
+
+    <color name="warning">#FBBF24</color>
+    <color name="warning_foreground">#3B2300</color>
+
+    <color name="destructive">#FFB4AB</color>
+    <color name="destructive_foreground">#690005</color>
+
+    <color name="border">#34372F</color>
+    <color name="input">#44473F</color>
+    <color name="ring">#8FD5A0</color>
+</resources>
