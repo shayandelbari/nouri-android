@@ -4,6 +4,9 @@
 <resources>
     <string name="app_name">Nouri</string>
 
+    <!-- Toasts -->
+    <string name="action_dismiss">Dismiss</string>
+
     <!-- Common form errors -->
     <string name="error_required">Required</string>
     <string name="error_email_invalid">Enter a valid email</string>
