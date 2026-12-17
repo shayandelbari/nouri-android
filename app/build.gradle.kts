@@ -3,6 +3,13 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+// Optional per-machine settings from local.properties. That file is never committed (each machine
+// has its own, Android Studio creates it), so settings here can differ between teammates.
+val localProperties = java.util.Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.shayanalejandra.nouri"
     compileSdk {
@@ -21,11 +28,13 @@ android {
 
     buildTypes {
         debug {
-            // Reaches the backend on your computer through an adb tunnel. After starting the
-            // emulator (or plugging in a phone), run once on the computer:
-            //     adb reverse tcp:8080 tcp:8080
-            // (10.0.2.2, the emulator's built-in route to the computer, timed out on our setup.)
-            buildConfigField("String", "API_BASE_URL", "\"http://localhost:8080/\"")
+            // Where the debug app finds the backend. Default: 10.0.2.2, the emulator's built-in
+            // address for the computer it runs on. To use something else on YOUR machine only,
+            // add a line to local.properties, e.g. for a real phone or when 10.0.2.2 times out:
+            //     nouri.apiBaseUrl=http://localhost:8080/
+            // (localhost also needs `adb reverse tcp:8080 tcp:8080` after each emulator start.)
+            val apiBaseUrl = localProperties.getProperty("nouri.apiBaseUrl", "http://10.0.2.2:8080/")
+            buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         }
         release {
             // TODO: the deployed backend's address. .invalid is a reserved domain that never resolves.
