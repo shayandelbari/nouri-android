@@ -6,6 +6,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.remote.dto.CreateMeRequest.SignupRole;
@@ -22,6 +23,9 @@ public class ClientSignUpFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         FragmentClientSignUpBinding binding = FragmentClientSignUpBinding.bind(view);
-        SignUpForm.attach(this, binding.accountForm, SignupRole.CLIENT);
+        // Account created: continue to step 2, the client profile.
+        SignUpForm.attach(this, binding.accountForm, SignupRole.CLIENT, () ->
+                NavHostFragment.findNavController(this)
+                        .navigate(R.id.action_client_sign_up_to_profile_setup));
     }
 }

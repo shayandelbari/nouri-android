@@ -24,32 +24,53 @@ public final class LoginUiState {
     /** A message to show once as a toast, or null. */
     @Nullable public final UiMessage message;
 
-    LoginUiState(boolean loading, @Nullable Integer emailError,
-                 @Nullable Integer passwordError, @Nullable UiMessage message) {
+    /** Where to go now that the user is signed in, or null to stay. Handled once. */
+    @Nullable public final Destination destination;
+
+    /** The screens login can send a signed-in user to. */
+    public enum Destination {
+        /** A client whose profile exists. */
+        CLIENT_HOME,
+        /** A client who hasn't created their profile yet (sign-up stopped after the account). */
+        CLIENT_PROFILE_SETUP
+    }
+
+    LoginUiState(boolean loading, @Nullable Integer emailError, @Nullable Integer passwordError,
+                 @Nullable UiMessage message, @Nullable Destination destination) {
         this.loading = loading;
         this.emailError = emailError;
         this.passwordError = passwordError;
         this.message = message;
+        this.destination = destination;
     }
 
     static LoginUiState idle() {
-        return new LoginUiState(false, null, null, null);
+        return new LoginUiState(false, null, null, null, null);
     }
 
     static LoginUiState loading() {
-        return new LoginUiState(true, null, null, null);
+        return new LoginUiState(true, null, null, null, null);
     }
 
     static LoginUiState fieldErrors(@Nullable Integer emailError, @Nullable Integer passwordError) {
-        return new LoginUiState(false, emailError, passwordError, null);
+        return new LoginUiState(false, emailError, passwordError, null, null);
     }
 
     static LoginUiState message(@NonNull UiMessage message) {
-        return new LoginUiState(false, null, null, message);
+        return new LoginUiState(false, null, null, message, null);
+    }
+
+    static LoginUiState goTo(@NonNull Destination destination) {
+        return new LoginUiState(false, null, null, null, destination);
     }
 
     /** The same state with the message removed, after the screen has shown it. */
     LoginUiState withoutMessage() {
-        return new LoginUiState(loading, emailError, passwordError, null);
+        return new LoginUiState(loading, emailError, passwordError, null, destination);
+    }
+
+    /** The same state with the destination removed, after the screen has navigated. */
+    LoginUiState withoutDestination() {
+        return new LoginUiState(loading, emailError, passwordError, message, null);
     }
 }

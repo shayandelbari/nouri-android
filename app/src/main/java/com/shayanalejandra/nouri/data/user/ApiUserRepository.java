@@ -24,7 +24,6 @@ public class ApiUserRepository implements UserRepository {
                          @NonNull ApiCallback<MeResponse> callback) {
         apiCalls.enqueue(api.createMe(new CreateMeRequest(role)), callback);
     }
-
     @Override
     public void getMe(@NonNull ApiCallback<MeResponse> callback) {
         apiCalls.enqueue(api.getMe(), callback);

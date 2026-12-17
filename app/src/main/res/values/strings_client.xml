@@ -3,4 +3,44 @@
 <resources>
     <!-- Onboarding -->
     <string name="client_sign_up_title">Create your client account</string>
+    <string name="client_profile_setup_title">Tell us about you</string>
+    <string name="client_profile_setup_subtitle">Only your name is required. You can change all of this later.</string>
+    <string name="action_save_profile_and_continue">Save and continue</string>
+    <string name="client_profile_created">Your profile is ready.</string>
+
+    <!-- Profile (edit) -->
+    <string name="client_profile_title">Your profile</string>
+    <string name="action_save_profile">Save changes</string>
+    <string name="client_profile_saved">Profile saved.</string>
+
+    <!-- Profile form (shared by setup and edit) -->
+    <string name="field_client_name">Full name</string>
+    <string name="field_client_phone">Phone (optional)</string>
+    <string name="field_client_dob">Date of birth (optional)</string>
+    <string name="field_client_address">Address (optional)</string>
+    <string name="client_dob_picker_title">Date of birth</string>
+    <string name="client_allergens_title">Allergens to hide</string>
+    <string name="client_allergens_subtitle">Food with these allergens won\'t show up when you browse.</string>
+    <string name="client_notify_favorites">Notify me when my favorite places post food</string>
+
+    <!-- Allergen names. One per data/shared/Allergen value; used by the chips in view_client_profile_form.xml. -->
+    <string name="allergen_peanuts">Peanuts</string>
+    <string name="allergen_tree_nuts">Tree nuts</string>
+    <string name="allergen_sesame">Sesame</string>
+    <string name="allergen_milk">Milk</string>
+    <string name="allergen_eggs">Eggs</string>
+    <string name="allergen_fish">Fish</string>
+    <string name="allergen_crustaceans_shellfish">Crustaceans and shellfish</string>
+    <string name="allergen_soy">Soy</string>
+    <string name="allergen_wheat_gluten">Wheat and gluten</string>
+    <string name="allergen_mustard">Mustard</string>
+    <string name="allergen_sulphites">Sulphites</string>
+
+    <!-- Home -->
+    <!-- %1$s is the client's name. -->
+    <string name="client_home_greeting">Hi, %1$s</string>
+    <string name="client_home_greeting_no_name">Hi there</string>
+    <string name="client_home_placeholder">Food from places near you will show up here soon.</string>
+    <string name="action_edit_profile">Edit profile</string>
+    <string name="action_sign_out">Sign out</string>
 </resources>

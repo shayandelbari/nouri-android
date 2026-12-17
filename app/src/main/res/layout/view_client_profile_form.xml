@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The client profile fields, shared by the setup screen (after sign-up) and the edit screen.
+     Included with <include>, and wired up by ClientProfileForm.java, so the form exists once. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/name_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/field_client_name">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/name_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="name"
+            android:imeOptions="actionNext"
+            android:inputType="textPersonName|textCapWords" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/phone_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="@string/field_client_phone">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/phone_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="phone"
+            android:imeOptions="actionNext"
+            android:inputType="phone" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Not typed: tapping it opens a date picker (ClientProfileForm), so the format is always
+         yyyy-MM-dd. focusable=false keeps the keyboard closed. -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/dob_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="@string/field_client_dob">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/dob_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:inputType="none" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/address_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="@string/field_client_address">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/address_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="postalAddress"
+            android:imeOptions="actionDone"
+            android:inputType="textPostalAddress|textCapWords" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/client_allergens_title"
+        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/client_allergens_subtitle"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <!-- One filter chip per data/shared/Allergen value. The tag is the Allergen's name, which is
+         how ClientProfileForm reads and sets them; the fixed ids let Android restore which chips
+         were checked after a rotation. -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/allergen_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_peanuts"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="PEANUTS"
+            android:text="@string/allergen_peanuts" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_tree_nuts"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="TREE_NUTS"
+            android:text="@string/allergen_tree_nuts" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_sesame"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="SESAME"
+            android:text="@string/allergen_sesame" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_milk"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="MILK"
+            android:text="@string/allergen_milk" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_eggs"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="EGGS"
+            android:text="@string/allergen_eggs" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_fish"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="FISH"
+            android:text="@string/allergen_fish" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_crustaceans_shellfish"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="CRUSTACEANS_SHELLFISH"
+            android:text="@string/allergen_crustaceans_shellfish" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_soy"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="SOY"
+            android:text="@string/allergen_soy" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_wheat_gluten"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="WHEAT_GLUTEN"
+            android:text="@string/allergen_wheat_gluten" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_mustard"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="MUSTARD"
+            android:text="@string/allergen_mustard" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/allergen_sulphites"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tag="SULPHITES"
+            android:text="@string/allergen_sulphites" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/notify_favorites_switch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/client_notify_favorites" />
+
+    <!-- Text set by ClientProfileForm: "Save and continue" on setup, "Save changes" on edit. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" />
+
+    <!-- INVISIBLE (not GONE) keeps its space, so the layout doesn't jump when it appears. -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:indeterminate="true"
+        android:visibility="invisible" />
+</LinearLayout>

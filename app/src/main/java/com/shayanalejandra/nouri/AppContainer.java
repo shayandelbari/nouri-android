@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.auth.FirebaseAuthRepository;
+import com.shayanalejandra.nouri.data.client.ApiClientRepository;
+import com.shayanalejandra.nouri.data.client.ClientRepository;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
 import com.shayanalejandra.nouri.data.remote.ApiService;
 import com.shayanalejandra.nouri.data.remote.AuthInterceptor;
@@ -28,6 +30,7 @@ public class AppContainer {
     private final AuthRepository authRepository =
             new FirebaseAuthRepository(FirebaseAuth.getInstance());
     private final UserRepository userRepository;
+    private final ClientRepository clientRepository;
 
     /** @param context the Application, which lives as long as the app (never an Activity). */
     public AppContainer(@NonNull Context context) {
@@ -45,6 +48,7 @@ public class AppContainer {
         ApiCalls apiCalls = new ApiCalls(new NetworkStatus(context));
 
         userRepository = new ApiUserRepository(api, apiCalls);
+        clientRepository = new ApiClientRepository(api, apiCalls);
     }
 
     @NonNull
@@ -55,5 +59,10 @@ public class AppContainer {
     @NonNull
     public UserRepository getUserRepository() {
         return userRepository;
+    }
+
+    @NonNull
+    public ClientRepository getClientRepository() {
+        return clientRepository;
     }
 }

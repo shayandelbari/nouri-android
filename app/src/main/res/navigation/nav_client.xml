@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The client's part of the app, once their profile exists. Starts on the client home.
+     Browsing, favorites, cart and orders get added here in their own steps. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_client"
+    app:startDestination="@id/clientHomeFragment">
+
+    <fragment
+        android:id="@+id/clientHomeFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.home.ClientHomeFragment"
+        tools:layout="@layout/fragment_client_home">
+        <action
+            android:id="@+id/action_client_home_to_profile"
+            app:destination="@id/clientProfileFragment" />
+        <!-- Signed out: clear the back stack, so Back on login exits the app. -->
+        <action
+            android:id="@+id/action_client_home_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/clientProfileFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.profile.ClientProfileFragment"
+        tools:layout="@layout/fragment_client_profile" />
+</navigation>

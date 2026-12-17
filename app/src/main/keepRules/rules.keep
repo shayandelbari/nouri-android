@@ -15,3 +15,5 @@
 # break the mapping, so keep the API classes and the enums they contain exactly as written.
 -keep class com.shayanalejandra.nouri.data.remote.dto.** { *; }
 -keep enum com.shayanalejandra.nouri.data.user.** { *; }
+# Allergen and Location travel inside the DTOs too (shared by client profiles and, later, postings).
+-keep class com.shayanalejandra.nouri.data.shared.** { *; }

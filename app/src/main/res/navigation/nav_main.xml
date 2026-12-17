@@ -30,6 +30,18 @@
         <action
             android:id="@+id/action_login_to_forgot_password"
             app:destination="@id/forgotPasswordFragment" />
+        <!-- Signed in: popUpTo the whole graph clears the back stack, so Back exits the app
+             instead of returning to login. -->
+        <action
+            android:id="@+id/action_login_to_client_home"
+            app:destination="@id/nav_client"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_client_profile_setup"
+            app:destination="@id/clientProfileSetupFragment"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -55,7 +67,24 @@
             app:destination="@id/nav_restaurant_onboarding" />
     </fragment>
 
+    <!-- Client onboarding, step 2: the client profile. It lives here and not in
+         nav_client_onboarding.xml because two flows lead to it: sign-up (step 1), and login when
+         the profile is still missing. Navigation can only reach a screen of this file or the first
+         screen of an included graph, not a screen in the middle of one. -->
+    <fragment
+        android:id="@+id/clientProfileSetupFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.onboarding.ClientProfileSetupFragment"
+        tools:layout="@layout/fragment_client_profile_setup">
+        <!-- Profile done: the setup screen leaves the back stack too. -->
+        <action
+            android:id="@+id/action_client_profile_setup_to_client_home"
+            app:destination="@id/nav_client"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+    </fragment>
+
     <!-- Each role has its own flow, defined in its own file. -->
     <include app:graph="@navigation/nav_client_onboarding" />
+    <include app:graph="@navigation/nav_client" />
     <include app:graph="@navigation/nav_restaurant_onboarding" />
 </navigation>

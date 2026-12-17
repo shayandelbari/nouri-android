@@ -109,8 +109,7 @@ public class SignUpViewModel extends ViewModel {
         userRepository.createMe(role, new ApiCallback<MeResponse>() {
             @Override
             public void onSuccess(@NonNull MeResponse me) {
-                // TODO(step 7): continue to this role's next onboarding step instead.
-                state.setValue(SignUpUiState.message(SIGNED_UP));
+                state.setValue(SignUpUiState.created(SIGNED_UP));
             }
 
             @Override
@@ -118,12 +117,20 @@ public class SignUpViewModel extends ViewModel {
                 // 409: the record already exists (an earlier try reached the server but the
                 // answer got lost). That's the result we wanted.
                 if (error == ApiError.CONFLICT) {
-                    state.setValue(SignUpUiState.message(SIGNED_UP));
+                    state.setValue(SignUpUiState.created(SIGNED_UP));
                 } else {
                     state.setValue(SignUpUiState.message(UiMessage.error(ApiErrorMessages.of(error))));
                 }
             }
         });
+    }
+
+    /** Called by the screen after it moved on, so it doesn't move on twice. */
+    public void onAccountCreatedHandled() {
+        SignUpUiState current = state.getValue();
+        if (current != null && current.accountCreated) {
+            state.setValue(current.withoutAccountCreated());
+        }
     }
 
     public void onMessageShown() {

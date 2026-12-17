@@ -76,11 +76,15 @@ public class LoginViewModel extends ViewModel {
         userRepository.getMe(new ApiCallback<MeResponse>() {
             @Override
             public void onSuccess(@NonNull MeResponse me) {
-                // TODO(step 7): go to this role's home screen instead of showing a message.
                 UserRole role = me.getRole();
                 if (role == UserRole.CLIENT) {
-                    state.setValue(LoginUiState.message(UiMessage.success(R.string.login_success_client)));
+                    // No profile yet: the backend refuses every other client endpoint until it
+                    // exists, so finish onboarding first.
+                    state.setValue(LoginUiState.goTo(me.isProfileComplete()
+                            ? LoginUiState.Destination.CLIENT_HOME
+                            : LoginUiState.Destination.CLIENT_PROFILE_SETUP));
                 } else if (role == UserRole.RESTAURANT) {
+                    // TODO(step 7): go to the restaurant's home screen instead of showing a message.
                     state.setValue(LoginUiState.message(UiMessage.success(R.string.login_success_restaurant)));
                 } else {
                     // ADMIN, or a role this app version doesn't know: no screens for it here.
@@ -100,6 +104,14 @@ public class LoginViewModel extends ViewModel {
                 }
             }
         });
+    }
+
+    /** Called by the fragment after navigating, so it doesn't navigate twice. */
+    public void onNavigated() {
+        LoginUiState current = state.getValue();
+        if (current != null && current.destination != null) {
+            state.setValue(current.withoutDestination());
+        }
     }
 
     /** Called by the fragment after showing the toast, so rotation doesn't show it again. */

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Client onboarding: everything a new client does before using the app.
-     For now only the account form; client-specific profile steps get added here later. -->
+     Step 1 is the account form (here). Step 2, the client profile, is clientProfileSetupFragment
+     in nav_main.xml, because login also sends clients there (see the note in nav_main.xml). -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,5 +11,13 @@
     <fragment
         android:id="@+id/clientSignUpFragment"
         android:name="com.shayanalejandra.nouri.ui.client.onboarding.ClientSignUpFragment"
-        tools:layout="@layout/fragment_client_sign_up" />
+        tools:layout="@layout/fragment_client_sign_up">
+        <!-- The account exists now, so Back must not return to the account form (or to login/register):
+             popUpTo the whole graph clears the back stack, and Back on the next screen exits the app. -->
+        <action
+            android:id="@+id/action_client_sign_up_to_profile_setup"
+            app:destination="@id/clientProfileSetupFragment"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+    </fragment>
 </navigation>

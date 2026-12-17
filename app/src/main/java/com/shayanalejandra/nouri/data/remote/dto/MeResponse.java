@@ -15,6 +15,8 @@ public final class MeResponse {
     private String email;
     private UserRole role;
     private AccountStatus status;
+    /** False until the client or restaurant profile exists: send the user to the profile form. */
+    private boolean profileComplete;
     /** ISO-8601 time, e.g. "2026-11-14T03:12:45.123Z". */
     private String createdAt;
 
@@ -23,5 +25,6 @@ public final class MeResponse {
     /** Null if the server sent a role this app version doesn't know. */
     @Nullable public UserRole getRole() { return role; }
     @Nullable public AccountStatus getStatus() { return status; }
+    public boolean isProfileComplete() { return profileComplete; }
     @Nullable public String getCreatedAt() { return createdAt; }
 }
