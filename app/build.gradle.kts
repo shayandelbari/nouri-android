@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.services)
@@ -5,7 +7,7 @@ plugins {
 
 // Optional per-machine settings from local.properties. That file is never committed (each machine
 // has its own, Android Studio creates it), so settings here can differ between teammates.
-val localProperties = java.util.Properties().apply {
+val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
