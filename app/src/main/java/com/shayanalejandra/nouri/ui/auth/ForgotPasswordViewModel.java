@@ -11,6 +11,7 @@ import com.shayanalejandra.nouri.data.auth.AuthCallback;
 import com.shayanalejandra.nouri.data.auth.AuthError;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.ui.common.FormValidation;
+import com.shayanalejandra.nouri.ui.common.UiMessage;
 
 /**
  * The forgot password screen's logic and state. Firebase sends the email and hosts the page where
@@ -57,7 +58,7 @@ public class ForgotPasswordViewModel extends ViewModel {
                 // Firebase rejected the email's format.
                 state.setValue(error == AuthError.INVALID_CREDENTIALS
                         ? ForgotPasswordUiState.emailError(R.string.error_email_invalid)
-                        : ForgotPasswordUiState.message(AuthErrorMessages.of(error)));
+                        : ForgotPasswordUiState.message(UiMessage.error(AuthErrorMessages.of(error))));
             }
         });
     }
@@ -67,7 +68,7 @@ public class ForgotPasswordViewModel extends ViewModel {
         state.setValue(ForgotPasswordUiState.idle());
     }
 
-    /** Called by the fragment after showing the Snackbar, so rotation doesn't show it again. */
+    /** Called by the fragment after showing the toast, so rotation doesn't show it again. */
     public void onMessageShown() {
         ForgotPasswordUiState current = state.getValue();
         if (current != null && current.message != null) {

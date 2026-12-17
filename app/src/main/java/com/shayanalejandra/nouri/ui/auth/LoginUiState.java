@@ -1,7 +1,10 @@
 package com.shayanalejandra.nouri.ui.auth;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+
+import com.shayanalejandra.nouri.ui.common.UiMessage;
 
 /**
  * Everything the login screen needs to draw itself, at one moment in time.
@@ -18,11 +21,11 @@ public final class LoginUiState {
     /** Error under the password field, or null for none. */
     @Nullable @StringRes public final Integer passwordError;
 
-    /** A message to show once in a Snackbar, or null. */
-    @Nullable @StringRes public final Integer message;
+    /** A message to show once as a toast, or null. */
+    @Nullable public final UiMessage message;
 
     LoginUiState(boolean loading, @Nullable Integer emailError,
-                 @Nullable Integer passwordError, @Nullable Integer message) {
+                 @Nullable Integer passwordError, @Nullable UiMessage message) {
         this.loading = loading;
         this.emailError = emailError;
         this.passwordError = passwordError;
@@ -41,7 +44,7 @@ public final class LoginUiState {
         return new LoginUiState(false, emailError, passwordError, null);
     }
 
-    static LoginUiState message(@StringRes int message) {
+    static LoginUiState message(@NonNull UiMessage message) {
         return new LoginUiState(false, null, null, message);
     }
 

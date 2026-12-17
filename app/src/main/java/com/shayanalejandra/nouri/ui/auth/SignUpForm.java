@@ -8,11 +8,11 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.material.snackbar.Snackbar;
 import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.data.remote.dto.CreateMeRequest.SignupRole;
 import com.shayanalejandra.nouri.databinding.ViewAuthAccountFormBinding;
+import com.shayanalejandra.nouri.ui.common.Toaster;
 
 /**
  * Connects the shared account form (view_auth_account_form.xml) to a SignUpViewModel.
@@ -54,7 +54,7 @@ public final class SignUpForm {
             form.confirmPasswordLayout.setError(errorText(fragment, state.confirmPasswordError));
 
             if (state.message != null) {
-                Snackbar.make(form.getRoot(), state.message, Snackbar.LENGTH_LONG).show();
+                Toaster.show(form.getRoot(), state.message);
                 viewModel.onMessageShown();
             }
         });

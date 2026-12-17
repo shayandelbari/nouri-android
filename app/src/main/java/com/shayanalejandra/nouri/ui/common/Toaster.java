@@ -49,6 +49,14 @@ public final class Toaster {
         return new Toaster(anchor, variant, message);
     }
 
+    /** Shows a message a ViewModel prepared (see UiMessage). */
+    public static void show(@NonNull View anchor, @NonNull UiMessage message) {
+        Context context = anchor.getContext();
+        Toaster toast = make(anchor, message.variant, context.getString(message.text));
+        if (message.title != null) toast.title(context.getString(message.title));
+        toast.show();
+    }
+
     /** Optional bold first line. */
     @NonNull
     public Toaster title(@Nullable CharSequence title) {

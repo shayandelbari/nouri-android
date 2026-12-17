@@ -10,11 +10,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
-import com.google.android.material.snackbar.Snackbar;
 import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.databinding.FragmentAuthLoginBinding;
+import com.shayanalejandra.nouri.ui.common.Toaster;
 
 /**
  * Draws LoginUiState and forwards user actions to LoginViewModel. No logic lives here.
@@ -70,7 +70,7 @@ public class LoginFragment extends Fragment {
         binding.passwordLayout.setError(state.passwordError == null ? null : getString(state.passwordError));
 
         if (state.message != null) {
-            Snackbar.make(binding.getRoot(), state.message, Snackbar.LENGTH_LONG).show();
+            Toaster.show(binding.getRoot(), state.message);
             viewModel.onMessageShown();
         }
     }

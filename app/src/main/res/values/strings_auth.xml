@@ -28,7 +28,8 @@
 
     <!-- Sign-up (account form, shared by both roles) -->
     <string name="action_create_account">Create account</string>
-    <string name="sign_up_success">Account created</string>
+    <string name="sign_up_success_title">Welcome to Nouri!</string>
+    <string name="sign_up_success">Your account is ready.</string>
 
     <!-- Account fields -->
     <string name="field_email">Email</string>

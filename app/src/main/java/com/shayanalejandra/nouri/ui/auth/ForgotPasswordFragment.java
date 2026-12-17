@@ -10,11 +10,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
-import com.google.android.material.snackbar.Snackbar;
 import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.databinding.FragmentAuthForgotPasswordBinding;
+import com.shayanalejandra.nouri.ui.common.Toaster;
 
 /**
  * Asks for an email and sends a password reset link to it, then shows a confirmation in place
@@ -81,7 +81,7 @@ public class ForgotPasswordFragment extends Fragment {
         binding.emailLayout.setError(state.emailError == null ? null : getString(state.emailError));
 
         if (state.message != null) {
-            Snackbar.make(binding.getRoot(), state.message, Snackbar.LENGTH_LONG).show();
+            Toaster.show(binding.getRoot(), state.message);
             viewModel.onMessageShown();
         }
     }

@@ -4,6 +4,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
+import com.shayanalejandra.nouri.ui.common.UiMessage;
+
 /**
  * Everything the forgot password screen needs to draw itself, at one moment in time.
  * Immutable: every change creates a new ForgotPasswordUiState.
@@ -16,14 +18,14 @@ public final class ForgotPasswordUiState {
     /** Error under the email field, or null for none. */
     @Nullable @StringRes public final Integer emailError;
 
-    /** A message to show once in a Snackbar, or null. */
-    @Nullable @StringRes public final Integer message;
+    /** A message to show once as a toast, or null. */
+    @Nullable public final UiMessage message;
 
     /** Where the link was sent: show the confirmation instead of the form. Null until then. */
     @Nullable public final String sentTo;
 
     private ForgotPasswordUiState(boolean loading, @Nullable Integer emailError,
-                                  @Nullable Integer message, @Nullable String sentTo) {
+                                  @Nullable UiMessage message, @Nullable String sentTo) {
         this.loading = loading;
         this.emailError = emailError;
         this.message = message;
@@ -42,7 +44,7 @@ public final class ForgotPasswordUiState {
         return new ForgotPasswordUiState(false, emailError, null, null);
     }
 
-    static ForgotPasswordUiState message(@StringRes int message) {
+    static ForgotPasswordUiState message(@NonNull UiMessage message) {
         return new ForgotPasswordUiState(false, null, message, null);
     }
 

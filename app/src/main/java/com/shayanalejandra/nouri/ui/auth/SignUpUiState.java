@@ -1,7 +1,10 @@
 package com.shayanalejandra.nouri.ui.auth;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+
+import com.shayanalejandra.nouri.ui.common.UiMessage;
 
 /** Everything the account form needs to draw itself. Immutable, like LoginUiState. */
 public final class SignUpUiState {
@@ -10,11 +13,11 @@ public final class SignUpUiState {
     @Nullable @StringRes public final Integer emailError;
     @Nullable @StringRes public final Integer passwordError;
     @Nullable @StringRes public final Integer confirmPasswordError;
-    /** A message to show once in a Snackbar, or null. */
-    @Nullable @StringRes public final Integer message;
+    /** A message to show once as a toast, or null. */
+    @Nullable public final UiMessage message;
 
     SignUpUiState(boolean loading, @Nullable Integer emailError, @Nullable Integer passwordError,
-                  @Nullable Integer confirmPasswordError, @Nullable Integer message) {
+                  @Nullable Integer confirmPasswordError, @Nullable UiMessage message) {
         this.loading = loading;
         this.emailError = emailError;
         this.passwordError = passwordError;
@@ -35,7 +38,7 @@ public final class SignUpUiState {
         return new SignUpUiState(false, emailError, passwordError, confirmPasswordError, null);
     }
 
-    static SignUpUiState message(@StringRes int message) {
+    static SignUpUiState message(@NonNull UiMessage message) {
         return new SignUpUiState(false, null, null, null, message);
     }
 

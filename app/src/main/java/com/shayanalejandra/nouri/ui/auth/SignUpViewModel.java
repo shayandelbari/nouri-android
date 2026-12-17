@@ -17,6 +17,7 @@ import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
 import com.shayanalejandra.nouri.data.user.UserRepository;
 import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.FormValidation;
+import com.shayanalejandra.nouri.ui.common.UiMessage;
 
 /**
  * Creates the account in two steps: the Firebase login, then our backend's account record
@@ -24,6 +25,10 @@ import com.shayanalejandra.nouri.ui.common.FormValidation;
  * passes its own role.
  */
 public class SignUpViewModel extends ViewModel {
+
+    /** Same as the web app's welcome toast after sign-up. */
+    private static final UiMessage SIGNED_UP =
+            UiMessage.success(R.string.sign_up_success).withTitle(R.string.sign_up_success_title);
 
     private final AuthRepository authRepository;
     private final UserRepository userRepository;
@@ -94,7 +99,7 @@ public class SignUpViewModel extends ViewModel {
 
             @Override
             public void onError(@NonNull AuthError error) {
-                state.setValue(SignUpUiState.message(AuthErrorMessages.of(error)));
+                state.setValue(SignUpUiState.message(UiMessage.error(AuthErrorMessages.of(error))));
             }
         });
     }
@@ -105,7 +110,7 @@ public class SignUpViewModel extends ViewModel {
             @Override
             public void onSuccess(@NonNull MeResponse me) {
                 // TODO(step 7): continue to this role's next onboarding step instead.
-                state.setValue(SignUpUiState.message(R.string.sign_up_success));
+                state.setValue(SignUpUiState.message(SIGNED_UP));
             }
 
             @Override
@@ -113,9 +118,9 @@ public class SignUpViewModel extends ViewModel {
                 // 409: the record already exists (an earlier try reached the server but the
                 // answer got lost). That's the result we wanted.
                 if (error == ApiError.CONFLICT) {
-                    state.setValue(SignUpUiState.message(R.string.sign_up_success));
+                    state.setValue(SignUpUiState.message(SIGNED_UP));
                 } else {
-                    state.setValue(SignUpUiState.message(ApiErrorMessages.of(error)));
+                    state.setValue(SignUpUiState.message(UiMessage.error(ApiErrorMessages.of(error))));
                 }
             }
         });
