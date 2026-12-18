@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Edit the client profile, opened from the client home screen. Same form as the setup screen. -->
+<!-- Edit the client profile, opened from the client Profile tab screen. Same form as the setup screen. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

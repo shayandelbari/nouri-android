@@ -2,58 +2,70 @@ package com.shayanalejandra.nouri.ui.client.home;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
+import com.shayanalejandra.nouri.ui.client.branch.PostingListItem;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
 
-/** Everything the client home needs to draw itself. Immutable, like LoginUiState. */
+import java.util.Collections;
+import java.util.List;
+
+/** Everything the client Home tab needs to draw itself. Immutable, like LoginUiState. */
 public final class ClientHomeUiState {
 
-    /** The profile is loading: show the progress bar. */
+    /** Today's food is loading: show the progress bar. */
     public final boolean loading;
 
     /** The client's name for the greeting, or null until it's loaded. */
     @Nullable public final String name;
 
+    /** The rows to show: all of today's food, or what matches the search. */
+    @NonNull public final List<PostingListItem> postings;
+
+    /** Why the list is empty ("nothing today" or "no matches"), or null to show the list. */
+    @Nullable @StringRes public final Integer emptyText;
+
+    /** Units in the cart, for the cart button's badge. */
+    public final int cartCount;
+
     /** A message to show once as a toast, or null. */
     @Nullable public final UiMessage message;
 
-    /** Signed out: the screen goes back to login. Handled once. */
-    public final boolean signedOut;
-
-    ClientHomeUiState(boolean loading, @Nullable String name, @Nullable UiMessage message,
-                      boolean signedOut) {
+    ClientHomeUiState(boolean loading, @Nullable String name,
+                      @NonNull List<PostingListItem> postings, @Nullable Integer emptyText,
+                      int cartCount, @Nullable UiMessage message) {
         this.loading = loading;
         this.name = name;
+        this.postings = postings;
+        this.emptyText = emptyText;
+        this.cartCount = cartCount;
         this.message = message;
-        this.signedOut = signedOut;
     }
 
     static ClientHomeUiState idle() {
-        return new ClientHomeUiState(false, null, null, false);
+        return new ClientHomeUiState(false, null, Collections.emptyList(), null, 0, null);
     }
 
-    /** Loading, still showing the name we already have (e.g. when coming back from editing). */
-    ClientHomeUiState asLoading() {
-        return new ClientHomeUiState(true, name, null, false);
+    ClientHomeUiState withLoading(boolean loading) {
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
     }
 
-    static ClientHomeUiState loaded(@Nullable String name) {
-        return new ClientHomeUiState(false, name, null, false);
+    ClientHomeUiState withName(@Nullable String name) {
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
     }
 
-    ClientHomeUiState withMessage(@NonNull UiMessage message) {
-        return new ClientHomeUiState(false, name, message, signedOut);
+    /** A new list to show; emptyText is used only if the list is empty. */
+    ClientHomeUiState withPostings(@NonNull List<PostingListItem> postings,
+                                   @StringRes int emptyText) {
+        return new ClientHomeUiState(loading, name, postings,
+                postings.isEmpty() ? emptyText : null, cartCount, message);
     }
 
-    static ClientHomeUiState signedOut() {
-        return new ClientHomeUiState(false, null, null, true);
+    ClientHomeUiState withCartCount(int cartCount) {
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
     }
 
-    ClientHomeUiState withoutMessage() {
-        return new ClientHomeUiState(loading, name, null, signedOut);
-    }
-
-    ClientHomeUiState withoutSignedOut() {
-        return new ClientHomeUiState(loading, name, message, false);
+    ClientHomeUiState withMessage(@Nullable UiMessage message) {
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
     }
 }

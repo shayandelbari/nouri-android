@@ -1,29 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The client's part of the app, once their profile exists. Starts on the client home.
-     Browsing, favorites, cart and orders get added here in their own steps. -->
+<!-- The client's part of the app, once their profile exists: the shell with the bottom menu, and
+     the full screens opened from its tabs (branch page, cart), which cover the menu. The tabs
+     inside the shell are in nav_client_tabs.xml, shown by the shell's own NavHostFragment, so the
+     bottom menu stays on screen while the tabs change. All of these are client-only screens. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_client"
-    app:startDestination="@id/clientHomeFragment">
+    app:startDestination="@id/clientShellFragment">
 
     <fragment
-        android:id="@+id/clientHomeFragment"
-        android:name="com.shayanalejandra.nouri.ui.client.home.ClientHomeFragment"
-        tools:layout="@layout/fragment_client_home">
+        android:id="@+id/clientShellFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.shell.ClientShellFragment"
+        tools:layout="@layout/fragment_client_shell">
+        <!-- Signed out or account deleted: clear the back stack, so Back on login exits the app.
+             Used from the Profile tab through the app's main NavController. -->
         <action
-            android:id="@+id/action_client_home_to_profile"
-            app:destination="@id/clientProfileFragment" />
-        <!-- Signed out: clear the back stack, so Back on login exits the app. -->
-        <action
-            android:id="@+id/action_client_home_to_login"
+            android:id="@+id/action_client_shell_to_login"
             app:destination="@id/loginFragment"
             app:popUpTo="@id/nav_main"
             app:popUpToInclusive="true" />
+        <!-- From the Home and Favorites tabs, through the app's main NavController. -->
+        <action
+            android:id="@+id/action_client_shell_to_branch"
+            app:destination="@id/clientBranchFragment" />
+        <!-- The cart button on the Home tab. -->
+        <action
+            android:id="@+id/action_client_shell_to_cart"
+            app:destination="@id/clientCartFragment" />
     </fragment>
 
+    <!-- A branch's page: its food, the heart and the cart. Same argument names as
+         ClientBranchFragment.ARG_*; build them with ClientBranchFragment.args(). The names and
+         logo are shown while the branch loads. -->
     <fragment
-        android:id="@+id/clientProfileFragment"
-        android:name="com.shayanalejandra.nouri.ui.client.profile.ClientProfileFragment"
-        tools:layout="@layout/fragment_client_profile" />
+        android:id="@+id/clientBranchFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.branch.ClientBranchFragment"
+        tools:layout="@layout/fragment_client_branch">
+        <argument
+            android:name="branchId"
+            app:argType="string" />
+        <argument
+            android:name="restaurantName"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="branchName"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="logoUrl"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_client_branch_to_cart"
+            app:destination="@id/clientCartFragment" />
+    </fragment>
+
+    <!-- The cart, checkout and payment. Back returns to where it was opened from. -->
+    <fragment
+        android:id="@+id/clientCartFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.cart.ClientCartFragment"
+        tools:layout="@layout/fragment_client_cart" />
 </navigation>

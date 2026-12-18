@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The report dialog's content (ClientOrdersFragment.showReportDialog): what it's about (one
+     choice per backend ReportCategory) and what happened. Scrolls on small screens. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/client_report_private"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <!-- The ids map to ReportCategory in ClientOrdersFragment.categoryOf. -->
+        <RadioGroup
+            android:id="@+id/category_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/category_wrong_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/client_report_wrong_item" />
+
+            <RadioButton
+                android:id="@+id/category_food_quality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/client_report_food_quality" />
+
+            <RadioButton
+                android:id="@+id/category_food_safety"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/client_report_food_safety" />
+
+            <RadioButton
+                android:id="@+id/category_abuse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/client_report_abuse" />
+
+            <RadioButton
+                android:id="@+id/category_other"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/client_report_other" />
+        </RadioGroup>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/description_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/client_report_description_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/description_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

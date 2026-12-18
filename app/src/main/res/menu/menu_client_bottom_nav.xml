@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The client's bottom menu (ClientShellFragment). Each item's id is the id of the tab's screen
+     in nav_client_tabs.xml: that's how NavigationUI knows which screen an item opens. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/clientHomeFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/client_tab_home" />
+    <item
+        android:id="@+id/clientFavoritesFragment"
+        android:icon="@drawable/ic_heart"
+        android:title="@string/client_tab_favorites" />
+    <item
+        android:id="@+id/clientOrdersFragment"
+        android:icon="@drawable/ic_list"
+        android:title="@string/client_tab_orders" />
+    <item
+        android:id="@+id/clientAccountFragment"
+        android:icon="@drawable/ic_user"
+        android:title="@string/client_tab_profile" />
+</menu>

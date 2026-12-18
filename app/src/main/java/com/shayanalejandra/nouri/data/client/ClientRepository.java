@@ -3,6 +3,7 @@ package com.shayanalejandra.nouri.data.client;
 import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
+import com.shayanalejandra.nouri.data.remote.NoContent;
 import com.shayanalejandra.nouri.data.remote.dto.ClientRequest;
 import com.shayanalejandra.nouri.data.remote.dto.ClientResponse;
 
@@ -20,4 +21,10 @@ public interface ClientRepository {
 
     /** PUT /api/clients/me. Replaces every editable field. */
     void updateProfile(@NonNull ClientRequest request, @NonNull ApiCallback<ClientResponse> callback);
+
+    /**
+     * DELETE /api/clients/me: deletes the whole account, including the sign-in (the server removes
+     * the Firebase account too). CONFLICT means an order is still in progress.
+     */
+    void deleteAccount(@NonNull ApiCallback<NoContent> callback);
 }

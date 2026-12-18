@@ -4,6 +4,13 @@
 <resources>
     <string name="app_name">Nouri</string>
 
+    <!-- Common actions (dialogs, top bars) -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+    <string name="action_done">Done</string>
+    <string name="action_send">Send</string>
+
     <!-- Toasts -->
     <string name="action_dismiss">Dismiss</string>
 

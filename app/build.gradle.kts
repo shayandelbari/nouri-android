@@ -26,6 +26,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Stripe's publishable key (pk_test_... while developing), for the payment sheet. It can only
+        // start payments the backend created, so it's not a secret, but each machine sets its own in
+        // local.properties instead of git, like the backend's keys:
+        //     nouri.stripePublishableKey=pk_test_...
+        // Empty = payments are off: the app says so instead of opening the sheet.
+        val stripePublishableKey = localProperties.getProperty("nouri.stripePublishableKey", "")
+        buildConfigField("String", "STRIPE_PUBLISHABLE_KEY", "\"$stripePublishableKey\"")
     }
 
     buildTypes {
@@ -53,7 +61,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
-        // Generates BuildConfig.java, which holds the API_BASE_URL fields above.
+        // Generates BuildConfig.java, which holds the API_BASE_URL and STRIPE_PUBLISHABLE_KEY fields above.
         buildConfig = true
     }
 }
@@ -64,12 +72,20 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation(libs.navigation.fragment)
+    // NavigationUI: connects the client's bottom menu to its tabs (selected item, back stack per tab)
+    implementation(libs.navigation.ui)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
 
     // Calling our backend: Retrofit turns a Java interface into HTTP calls, Gson converts JSON
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
+
+    // Glide: downloads and caches images from a URL (restaurant logos from Firebase Storage)
+    implementation(libs.glide)
+
+    // Stripe: its payment sheet takes the card (or Google Pay) for an order; our backend creates the payment
+    implementation(libs.stripe.android)
 
     // Firebase: the BoM picks compatible versions for every Firebase library below
     implementation(platform(libs.firebase.bom))

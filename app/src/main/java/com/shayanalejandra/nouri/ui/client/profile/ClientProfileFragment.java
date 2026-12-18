@@ -11,7 +11,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.databinding.FragmentClientProfileBinding;
 
-/** Edit the client profile, opened from the client home. Saving returns to the home. */
+/** Edit the client profile, opened from the Profile tab. Saving returns to the tab. */
 public class ClientProfileFragment extends Fragment {
 
     public ClientProfileFragment() {
@@ -21,7 +21,7 @@ public class ClientProfileFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         FragmentClientProfileBinding binding = FragmentClientProfileBinding.bind(view);
-        // navigateUp() = the same as pressing Back: returns to the client home.
+        // navigateUp() = the same as pressing Back: returns to the Profile tab.
         ClientProfileForm.attach(this, binding.profileForm, true, () ->
                 NavHostFragment.findNavController(this).navigateUp());
     }

@@ -55,4 +55,11 @@
     </style>
 
     <style name="Theme.Nouri" parent="Base.Theme.Nouri" />
+
+    <!-- Rounded corners for images (e.g. restaurant logos), with the same radius as cards and toasts.
+         Used with app:shapeAppearanceOverlay on a ShapeableImageView. -->
+    <style name="ShapeAppearance.Nouri.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_md</item>
+    </style>
 </resources>

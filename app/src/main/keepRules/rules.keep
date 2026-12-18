@@ -17,3 +17,8 @@
 -keep enum com.shayanalejandra.nouri.data.user.** { *; }
 # Allergen and Location travel inside the DTOs too (shared by client profiles and, later, postings).
 -keep class com.shayanalejandra.nouri.data.shared.** { *; }
+-keep enum com.shayanalejandra.nouri.data.restaurant.** { *; }
+# Status enums of branches, postings and orders, read from JSON by name too.
+-keep enum com.shayanalejandra.nouri.data.catalogue.** { *; }
+-keep enum com.shayanalejandra.nouri.data.order.** { *; }
+-keep enum com.shayanalejandra.nouri.data.feedback.** { *; }

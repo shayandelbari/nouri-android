@@ -36,11 +36,155 @@
     <string name="allergen_mustard">Mustard</string>
     <string name="allergen_sulphites">Sulphites</string>
 
+    <!-- Bottom menu (menu_client_bottom_nav.xml) -->
+    <string name="client_tab_home">Home</string>
+    <string name="client_tab_favorites">Favorites</string>
+    <string name="client_tab_orders">Orders</string>
+    <string name="client_tab_profile">Profile</string>
+
     <!-- Home -->
     <!-- %1$s is the client's name. -->
     <string name="client_home_greeting">Hi, %1$s</string>
     <string name="client_home_greeting_no_name">Hi there</string>
-    <string name="client_home_placeholder">Food from places near you will show up here soon.</string>
+    <string name="client_home_search_hint">Search food or places</string>
+    <string name="client_home_no_postings">No food posted today yet. Check back soon.</string>
+    <string name="client_home_all_hidden">Nothing posted today without the allergens you chose to hide.</string>
+    <string name="client_home_no_matches">Nothing posted today matches your search.</string>
+    <!-- Where a food on the Home tab is from. %1$s is the restaurant, %2$s the branch. -->
+    <string name="client_posting_place">%1$s · %2$s</string>
+
+    <!-- Favorites -->
+    <string name="client_favorites_title">Favorites</string>
+    <string name="client_favorites_empty">The places you save will show up here.</string>
+    <!-- Shown when a favorite branch was deleted by its restaurant. -->
+    <string name="client_favorite_unavailable">No longer available</string>
+    <string name="action_remove_favorite">Remove from favorites</string>
+    <string name="client_favorite_removed">Removed from favorites.</string>
+
+    <!-- Branch page (one branch's food) -->
+    <string name="client_branch_title">Restaurant</string>
+    <string name="client_branch_unavailable">This place isn\'t available right now.</string>
+    <string name="client_branch_no_food">No food available here right now. Check back later.</string>
+    <string name="client_branch_paused">This place is paused for now. Check back later.</string>
+    <string name="client_branch_all_hidden">Nothing here right now without the allergens you chose to hide.</string>
+    <string name="action_add_favorite">Save to favorites</string>
+    <string name="client_favorite_added">Saved to favorites.</string>
+    <string name="action_add_to_cart">Add</string>
+    <!-- How many units of a food are left. -->
+    <plurals name="client_posting_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <!-- %1$s is client_posting_left, %2$s the time pickup ends, e.g. "3 left · Pick up by 8:30 PM". -->
+    <string name="client_posting_details">%1$s · Pick up by %2$s</string>
+    <!-- %1$d is how many units of this food are in the cart. -->
+    <string name="client_posting_in_cart">%1$d in your cart</string>
+    <string name="client_posting_gone">That food is no longer available.</string>
+
+    <!-- Cart -->
+    <string name="action_open_cart">Cart</string>
+    <!-- The cart button's description for screen readers, with the number of units in the cart. -->
+    <plurals name="client_cart_button_description">
+        <item quantity="one">Cart, %1$d item</item>
+        <item quantity="other">Cart, %1$d items</item>
+    </plurals>
+    <string name="client_cart_title">Your cart</string>
+    <string name="client_cart_empty">Your cart is empty. Add food from a restaurant\'s page.</string>
+    <!-- %1$s is the restaurant, %2$s the branch. -->
+    <string name="client_cart_place">Pick up at %1$s · %2$s</string>
+    <string name="client_cart_place_restaurant">Pick up at %1$s</string>
+    <!-- %1$s is the price of one unit. -->
+    <string name="client_cart_line_price">%1$s each</string>
+    <string name="client_cart_line_unavailable">No longer available. Remove it to check out.</string>
+    <string name="client_cart_line_gone">Food no longer available</string>
+    <string name="client_cart_subtotal">Subtotal</string>
+    <string name="client_cart_taxes_note">Taxes are added at checkout.</string>
+    <string name="action_empty_cart">Empty cart</string>
+    <string name="action_checkout">Checkout</string>
+    <string name="action_decrease_quantity">One less</string>
+    <string name="action_increase_quantity">One more</string>
+    <string name="action_remove_from_cart">Remove from cart</string>
+    <string name="client_cart_added">Added to your cart.</string>
+    <string name="client_cart_add_conflict">Couldn\'t add it. It may be sold out or past its limit per order.</string>
+    <string name="client_cart_quantity_conflict">Can\'t change the quantity. There may not be enough left, or it\'s past the limit per order.</string>
+    <string name="client_cart_clear_title">Empty your cart?</string>
+    <string name="client_cart_clear_confirm">Empty cart</string>
+    <!-- Adding food from another branch than the cart's: a cart is picked up at one place. -->
+    <string name="client_cart_replace_title">Start a new cart?</string>
+    <string name="client_cart_replace_message">Your cart has food from another location. An order is picked up at one place, so your cart has to be emptied first.</string>
+    <string name="client_cart_replace_keep">Keep my cart</string>
+    <string name="client_cart_replace_confirm">Empty and add</string>
+
+    <!-- Order and payment (on the cart screen) -->
+    <string name="client_checkout_conflict">Couldn\'t place the order. Something in your cart may no longer be available, or you already have an order in progress.</string>
+    <string name="client_order_pending_title">Your order is waiting for payment</string>
+    <string name="client_order_paid_title">Order confirmed</string>
+    <!-- %1$s is the restaurant, %2$s the branch. -->
+    <string name="client_order_place">%1$s · %2$s</string>
+    <!-- %1$s subtotal, %2$s taxes and fees, %3$s total. -->
+    <string name="client_order_totals">Subtotal %1$s
+Taxes and fees %2$s
+Total %3$s</string>
+    <!-- %1$s is the code the client gives at the restaurant. -->
+    <string name="client_order_pickup_code">Pickup code: %1$s</string>
+    <!-- %1$s is the time pickup ends. -->
+    <string name="client_order_pickup_by">Pick up before %1$s</string>
+    <string name="action_pay">Pay</string>
+    <string name="action_cancel_order">Cancel order</string>
+    <string name="client_payment_done">Payment received. Show your pickup code at the restaurant.</string>
+    <string name="client_payment_canceled">Payment not finished. Your order is saved: pay before it expires.</string>
+    <string name="client_payment_failed">The payment didn\'t go through. Please try again.</string>
+    <string name="client_payment_not_pending">This order isn\'t waiting for payment anymore.</string>
+    <string name="client_payment_not_configured">Payments aren\'t set up in this build of the app.</string>
+    <string name="client_order_cancel_title">Cancel this order?</string>
+    <string name="client_order_cancel_message">The food goes back on sale and you won\'t be charged.</string>
+    <string name="client_order_cancel_keep">Keep order</string>
+    <string name="client_order_cancel_confirm">Cancel order</string>
+    <string name="client_order_cancelled">Order cancelled.</string>
+    <string name="client_order_cancel_conflict">This order can\'t be cancelled anymore.</string>
+
+    <!-- Orders tab -->
+    <string name="client_orders_title">Orders</string>
+    <string name="client_orders_empty">No orders yet. The food you order will show up here.</string>
+    <!-- %1$s is when the order was placed (date and time). -->
+    <string name="client_order_placed_on">Placed %1$s</string>
+    <string name="client_order_pay_hint">Tap to pay or cancel it in your cart.</string>
+    <!-- Order statuses, as shown on the Orders tab. -->
+    <string name="client_order_status_pending">Waiting for payment</string>
+    <string name="client_order_status_paid">Ready for pickup</string>
+    <string name="client_order_status_picked_up">Picked up</string>
+    <string name="client_order_status_cancelled">Cancelled</string>
+    <string name="client_order_status_refunded">Refunded</string>
+    <string name="client_order_status_no_show">Not picked up</string>
+
+    <!-- Reviews and reports (Orders tab) -->
+    <string name="action_review">Review</string>
+    <string name="action_report">Report</string>
+    <string name="client_review_title">Review your order</string>
+    <string name="client_review_label_hint">Title (e.g. Great value)</string>
+    <string name="client_review_description_hint">Tell others more (optional)</string>
+    <string name="client_review_missing">Pick a number of stars and write a title.</string>
+    <string name="client_review_sent">Thanks for your review!</string>
+    <string name="client_review_conflict">This order can\'t be reviewed. It may already have a review.</string>
+    <string name="client_report_title">Report a problem</string>
+    <string name="client_report_private">Reports go to Nouri\'s team, not the restaurant, and don\'t show your name.</string>
+    <string name="client_report_wrong_item">Wrong item</string>
+    <string name="client_report_food_quality">Food quality</string>
+    <string name="client_report_food_safety">Food safety (e.g. an allergen)</string>
+    <string name="client_report_abuse">Rude or abusive behavior</string>
+    <string name="client_report_other">Something else</string>
+    <string name="client_report_description_hint">What happened?</string>
+    <string name="client_report_missing">Choose what it\'s about and describe what happened.</string>
+    <string name="client_report_sent">Report sent. Thanks for telling us.</string>
+    <string name="client_report_conflict">This order can\'t be reported. It may already have a report.</string>
+    <string name="client_report_unavailable">This restaurant can\'t be reported right now.</string>
+
+    <!-- Profile tab -->
     <string name="action_edit_profile">Edit profile</string>
     <string name="action_sign_out">Sign out</string>
+    <string name="action_delete_account">Delete account</string>
+    <string name="client_delete_title">Delete your account?</string>
+    <string name="client_delete_message">This removes your profile, cart and favorites, and you won\'t be able to sign in again. Your past orders stay with the restaurants. This can\'t be undone.</string>
+    <string name="client_account_deleted">Your account was deleted.</string>
+    <string name="client_delete_error_open_order">You have an order in progress. You can delete your account once it\'s picked up or cancelled.</string>
 </resources>

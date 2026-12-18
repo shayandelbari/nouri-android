@@ -7,12 +7,28 @@ import androidx.annotation.NonNull;
 import com.google.firebase.auth.FirebaseAuth;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.auth.FirebaseAuthRepository;
+import com.shayanalejandra.nouri.data.catalogue.ApiPostingRepository;
+import com.shayanalejandra.nouri.data.catalogue.PostingRepository;
 import com.shayanalejandra.nouri.data.client.ApiClientRepository;
+import com.shayanalejandra.nouri.data.client.ApiFavoriteRepository;
 import com.shayanalejandra.nouri.data.client.ClientRepository;
+import com.shayanalejandra.nouri.data.client.FavoriteRepository;
+import com.shayanalejandra.nouri.data.feedback.ApiReportRepository;
+import com.shayanalejandra.nouri.data.feedback.ApiReviewRepository;
+import com.shayanalejandra.nouri.data.feedback.ReportRepository;
+import com.shayanalejandra.nouri.data.feedback.ReviewRepository;
+import com.shayanalejandra.nouri.data.order.ApiCartRepository;
+import com.shayanalejandra.nouri.data.order.ApiTransactionRepository;
+import com.shayanalejandra.nouri.data.order.CartRepository;
+import com.shayanalejandra.nouri.data.order.TransactionRepository;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
 import com.shayanalejandra.nouri.data.remote.ApiService;
 import com.shayanalejandra.nouri.data.remote.AuthInterceptor;
 import com.shayanalejandra.nouri.data.remote.NetworkStatus;
+import com.shayanalejandra.nouri.data.restaurant.ApiBranchRepository;
+import com.shayanalejandra.nouri.data.restaurant.ApiRestaurantRepository;
+import com.shayanalejandra.nouri.data.restaurant.BranchRepository;
+import com.shayanalejandra.nouri.data.restaurant.RestaurantRepository;
 import com.shayanalejandra.nouri.data.user.ApiUserRepository;
 import com.shayanalejandra.nouri.data.user.UserRepository;
 
@@ -31,6 +47,14 @@ public class AppContainer {
             new FirebaseAuthRepository(FirebaseAuth.getInstance());
     private final UserRepository userRepository;
     private final ClientRepository clientRepository;
+    private final RestaurantRepository restaurantRepository;
+    private final FavoriteRepository favoriteRepository;
+    private final BranchRepository branchRepository;
+    private final PostingRepository postingRepository;
+    private final CartRepository cartRepository;
+    private final TransactionRepository transactionRepository;
+    private final ReviewRepository reviewRepository;
+    private final ReportRepository reportRepository;
 
     /** @param context the Application, which lives as long as the app (never an Activity). */
     public AppContainer(@NonNull Context context) {
@@ -49,6 +73,14 @@ public class AppContainer {
 
         userRepository = new ApiUserRepository(api, apiCalls);
         clientRepository = new ApiClientRepository(api, apiCalls);
+        restaurantRepository = new ApiRestaurantRepository(api, apiCalls);
+        favoriteRepository = new ApiFavoriteRepository(api, apiCalls);
+        branchRepository = new ApiBranchRepository(api, apiCalls);
+        postingRepository = new ApiPostingRepository(api, apiCalls);
+        cartRepository = new ApiCartRepository(api, apiCalls);
+        transactionRepository = new ApiTransactionRepository(api, apiCalls);
+        reviewRepository = new ApiReviewRepository(api, apiCalls);
+        reportRepository = new ApiReportRepository(api, apiCalls);
     }
 
     @NonNull
@@ -64,5 +96,45 @@ public class AppContainer {
     @NonNull
     public ClientRepository getClientRepository() {
         return clientRepository;
+    }
+
+    @NonNull
+    public RestaurantRepository getRestaurantRepository() {
+        return restaurantRepository;
+    }
+
+    @NonNull
+    public FavoriteRepository getFavoriteRepository() {
+        return favoriteRepository;
+    }
+
+    @NonNull
+    public BranchRepository getBranchRepository() {
+        return branchRepository;
+    }
+
+    @NonNull
+    public PostingRepository getPostingRepository() {
+        return postingRepository;
+    }
+
+    @NonNull
+    public CartRepository getCartRepository() {
+        return cartRepository;
+    }
+
+    @NonNull
+    public TransactionRepository getTransactionRepository() {
+        return transactionRepository;
+    }
+
+    @NonNull
+    public ReviewRepository getReviewRepository() {
+        return reviewRepository;
+    }
+
+    @NonNull
+    public ReportRepository getReportRepository() {
+        return reportRepository;
     }
 }
