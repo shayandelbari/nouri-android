@@ -15,6 +15,7 @@ import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.BuildConfig;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
+import com.shayanalejandra.nouri.data.order.PickupLimit;
 import com.shayanalejandra.nouri.data.order.TransactionStatus;
 import com.shayanalejandra.nouri.databinding.FragmentClientCartBinding;
 import com.shayanalejandra.nouri.ui.client.shell.ClientShellFragment;
@@ -157,9 +158,18 @@ public class ClientCartFragment extends Fragment {
         // The pickup code only matters once it's paid: that's what the client shows at the restaurant.
         binding.pickupCode.setVisibility(paid && order.pickupCode != null ? View.VISIBLE : View.GONE);
         binding.pickupCode.setText(getString(R.string.client_order_pickup_code, order.pickupCode));
-        String pickupBy = Formats.time(order.pickupEnd);
-        binding.pickupBy.setVisibility(pickupBy == null ? View.GONE : View.VISIBLE);
-        if (pickupBy != null) binding.pickupBy.setText(getString(R.string.client_order_pickup_by, pickupBy));
+        // Paid: the pickup time the server set at payment (30 minutes to pick up, or less).
+        // Not paid: only a heads-up when there's less than 30 minutes left, and why.
+        String pickupTime = Formats.time(order.pickupEnd);
+        String pickupText = null;
+        if (pickupTime != null && paid) {
+            pickupText = getString(R.string.client_order_pickup_by, pickupTime);
+        } else if (pickupTime != null && order.shortPickup != null) {
+            pickupText = getString(order.shortPickup == PickupLimit.BRANCH_CLOSING
+                    ? R.string.client_order_heads_up_closing : R.string.client_order_heads_up_expiry, pickupTime);
+        }
+        binding.pickupBy.setVisibility(pickupText == null ? View.GONE : View.VISIBLE);
+        binding.pickupBy.setText(pickupText);
 
         binding.payButton.setVisibility(paid ? View.GONE : View.VISIBLE);
         binding.cancelOrderButton.setVisibility(paid ? View.GONE : View.VISIBLE);

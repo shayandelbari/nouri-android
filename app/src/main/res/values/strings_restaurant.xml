@@ -3,4 +3,31 @@
 <resources>
     <!-- Onboarding -->
     <string name="restaurant_sign_up_title">Create your restaurant account</string>
+    <string name="restaurant_profile_setup_title">Tell us about your restaurant</string>
+    <string name="restaurant_profile_setup_subtitle">An admin reviews every new restaurant before clients can see it.</string>
+    <string name="field_restaurant_name">Restaurant name</string>
+    <string name="field_restaurant_phone">Phone (optional)</string>
+    <string name="field_restaurant_category">Category</string>
+    <string name="restaurant_logo_title">Logo</string>
+    <string name="restaurant_logo_hint">JPG, PNG or WebP, up to 5 MB.</string>
+    <string name="action_choose_logo">Choose logo</string>
+    <string name="action_change_logo">Change logo</string>
+    <string name="restaurant_logo_rejected">That image can\'t be used. Pick a JPG, PNG or WebP under 5 MB.</string>
+    <string name="restaurant_categories_failed">Couldn\'t load the categories. Tap Save and continue to try again.</string>
+    <string name="restaurant_profile_created">Sent for review.</string>
+
+    <!-- Home -->
+    <!-- The review's status, then what it means for the restaurant. -->
+    <string name="restaurant_status_pending">Waiting for approval</string>
+    <string name="restaurant_status_pending_details">An admin is reviewing your restaurant. You\'ll get a notification once it\'s done.</string>
+    <string name="restaurant_status_approved">Approved</string>
+    <string name="restaurant_status_approved_details">Your restaurant is live. Clients can see it on Nouri.</string>
+    <string name="restaurant_status_rejected">Not approved</string>
+    <string name="restaurant_status_rejected_details">An admin didn\'t approve your restaurant.</string>
+    <string name="restaurant_status_suspended">Suspended</string>
+    <string name="restaurant_status_suspended_details">An admin suspended your restaurant. Clients can\'t see it for now.</string>
+    <!-- The admin's reason, under the details. -->
+    <string name="restaurant_status_reason">Reason: %1$s</string>
+    <string name="restaurant_notifications_title">Notifications</string>
+    <string name="restaurant_notifications_empty">No notifications yet. News about your restaurant will show up here.</string>
 </resources>

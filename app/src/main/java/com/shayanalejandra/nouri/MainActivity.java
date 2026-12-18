@@ -52,9 +52,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Keeps the tap for the client shell (ClientShellFragment opens what it points to). If a screen
-     * covers the shell (a branch page, the cart...), goes back to the shell so it can do it now.
-     * Before sign-in the shell isn't in the back stack: nothing to go back to, it opens after login.
+     * Keeps the tap for the signed-in user's base screen: the client shell (ClientShellFragment opens
+     * what it points to) or the restaurant home (RestaurantHomeFragment). If a screen covers it (a
+     * branch page, the cart...), goes back to it so it can do it now. Before sign-in neither is in
+     * the back stack: nothing to go back to, the tap is handled after login.
      */
     private void onNotificationTap(@Nullable Intent intent) {
         NotificationTap tap = NotificationTap.fromIntent(intent);
@@ -64,7 +65,10 @@ public class MainActivity extends AppCompatActivity {
                 .findFragmentById(R.id.nav_host_fragment);
         if (host == null) return;
         NavController navController = host.getNavController();
-        // popBackStack does nothing (returns false) when the shell isn't in the back stack.
-        navController.popBackStack(R.id.clientShellFragment, false);
+        // popBackStack does nothing (returns false) when that screen isn't in the back stack, so
+        // only the signed-in role's one is affected.
+        if (!navController.popBackStack(R.id.clientShellFragment, false)) {
+            navController.popBackStack(R.id.restaurantHomeFragment, false);
+        }
     }
 }

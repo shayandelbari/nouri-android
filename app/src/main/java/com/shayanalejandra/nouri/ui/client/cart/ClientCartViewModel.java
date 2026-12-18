@@ -309,7 +309,7 @@ public class ClientCartViewModel extends ViewModel {
             @Override
             public void onError(@NonNull ApiError error) {
                 if (error == ApiError.CONFLICT) {
-                    // Not waiting for payment anymore: paid, cancelled, or it took too long.
+                    // Not payable anymore: paid, cancelled, it took too long, or too late to pick it up in time.
                     state.setValue(current().withLoading(false).withOrder(null)
                             .withMessage(UiMessage.warning(R.string.client_payment_not_pending)));
                     loadOrderThenCart();

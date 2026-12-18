@@ -32,7 +32,11 @@ public final class LoginUiState {
         /** A client whose profile exists. */
         CLIENT_HOME,
         /** A client who hasn't created their profile yet (sign-up stopped after the account). */
-        CLIENT_PROFILE_SETUP
+        CLIENT_PROFILE_SETUP,
+        /** A restaurant whose profile exists, in any status (pending, approved, rejected, suspended). */
+        RESTAURANT_HOME,
+        /** A restaurant that hasn't created its profile yet (sign-up stopped after the account). */
+        RESTAURANT_PROFILE_SETUP
     }
 
     LoginUiState(boolean loading, @Nullable Integer emailError, @Nullable Integer passwordError,

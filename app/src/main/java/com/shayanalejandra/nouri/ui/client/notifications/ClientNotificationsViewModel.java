@@ -15,6 +15,7 @@ import com.shayanalejandra.nouri.data.remote.NoContent;
 import com.shayanalejandra.nouri.data.remote.dto.NotificationResponse;
 import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
+import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,7 +76,7 @@ public class ClientNotificationsViewModel extends ViewModel {
                         List<NotificationListItem> rows = before == null
                                 ? new ArrayList<>() : new ArrayList<>(current().notifications);
                         for (NotificationResponse notification : page) {
-                            NotificationListItem item = toItem(notification);
+                            NotificationListItem item = NotificationListItem.from(notification);
                             if (item != null) rows.add(item);
                         }
                         // A full page means there may be more; a shorter one was the last.
@@ -90,19 +91,6 @@ public class ClientNotificationsViewModel extends ViewModel {
                                 .withMessage(UiMessage.error(ApiErrorMessages.of(error))));
                     }
                 });
-    }
-
-    /** One row, or null if the server sent one without an id (nothing to mark read). */
-    @Nullable
-    private static NotificationListItem toItem(@NonNull NotificationResponse notification) {
-        if (notification.getId() == null) return null;
-        NotificationResponse.Target target = notification.getTarget();
-        return new NotificationListItem(notification.getId(),
-                notification.getTitle() == null ? "" : notification.getTitle(),
-                notification.getBody() == null ? "" : notification.getBody(),
-                target == null ? null : target.getType(),
-                target == null ? null : target.getId(),
-                notification.isRead(), notification.getCreatedAt());
     }
 
     /**

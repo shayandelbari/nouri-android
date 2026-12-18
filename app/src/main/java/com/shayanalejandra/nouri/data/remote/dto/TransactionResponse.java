@@ -3,6 +3,7 @@ package com.shayanalejandra.nouri.data.remote.dto;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.shayanalejandra.nouri.data.order.PickupLimit;
 import com.shayanalejandra.nouri.data.order.TransactionStatus;
 
 import java.util.Collections;
@@ -31,8 +32,13 @@ public final class TransactionResponse {
     private TransactionStatus status;
     /** The code the client gives at pickup. Only sent to the client who placed the order. */
     private String pickupCode;
-    /** ISO-8601 time: the order must be picked up before it. */
+    /**
+     * ISO-8601 time. Paid: the order must be picked up before it (30 minutes after payment, or sooner).
+     * Not paid yet: the latest it could be picked up (the food expires or the branch closes).
+     */
     private String pickupEnd;
+    /** What sets the latest pickup: the food's expiry or the branch's closing time. */
+    private PickupLimit pickupLimit;
     /** ISO-8601 time. */
     private String createdAt;
 
@@ -48,6 +54,7 @@ public final class TransactionResponse {
     @Nullable public TransactionStatus getStatus() { return status; }
     @Nullable public String getPickupCode() { return pickupCode; }
     @Nullable public String getPickupEnd() { return pickupEnd; }
+    @Nullable public PickupLimit getPickupLimit() { return pickupLimit; }
     @Nullable public String getCreatedAt() { return createdAt; }
 
     /** Never null. */

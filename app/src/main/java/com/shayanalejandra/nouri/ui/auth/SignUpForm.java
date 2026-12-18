@@ -24,20 +24,11 @@ public final class SignUpForm {
     private SignUpForm() {}
 
     /**
-     * Call from onViewCreated, after inflating the screen's binding. Stays on the screen when done.
-     * TODO(step 7): the restaurant sign-up uses this one until its next onboarding step exists.
+     * Call from onViewCreated, after inflating the screen's binding. Runs {@code onAccountCreated}
+     * once both steps succeeded, to go to the role's next onboarding step (its profile).
      */
     public static void attach(@NonNull Fragment fragment, @NonNull ViewAuthAccountFormBinding form,
-                              @NonNull SignupRole role) {
-        attach(fragment, form, role, null);
-    }
-
-    /**
-     * Same, and runs {@code onAccountCreated} once both steps succeeded, e.g. to go to the role's
-     * next onboarding step.
-     */
-    public static void attach(@NonNull Fragment fragment, @NonNull ViewAuthAccountFormBinding form,
-                              @NonNull SignupRole role, @Nullable Runnable onAccountCreated) {
+                              @NonNull SignupRole role, @NonNull Runnable onAccountCreated) {
         AppContainer container = ((NouriApplication) fragment.requireActivity().getApplication())
                 .getContainer();
         SignUpViewModel.Factory factory = new SignUpViewModel.Factory(
@@ -69,7 +60,7 @@ public final class SignUpForm {
                 Toaster.show(form.getRoot(), state.message);
                 viewModel.onMessageShown();
             }
-            if (state.accountCreated && onAccountCreated != null) {
+            if (state.accountCreated) {
                 viewModel.onAccountCreatedHandled();
                 onAccountCreated.run();
             }

@@ -18,6 +18,8 @@ import com.shayanalejandra.nouri.data.feedback.ApiReportRepository;
 import com.shayanalejandra.nouri.data.feedback.ApiReviewRepository;
 import com.shayanalejandra.nouri.data.feedback.ReportRepository;
 import com.shayanalejandra.nouri.data.feedback.ReviewRepository;
+import com.shayanalejandra.nouri.data.image.ApiImageRepository;
+import com.shayanalejandra.nouri.data.image.ImageRepository;
 import com.shayanalejandra.nouri.data.notification.ApiDeviceRepository;
 import com.shayanalejandra.nouri.data.notification.ApiNotificationRepository;
 import com.shayanalejandra.nouri.data.notification.DeviceRepository;
@@ -31,6 +33,7 @@ import com.shayanalejandra.nouri.data.remote.AuthInterceptor;
 import com.shayanalejandra.nouri.data.remote.CatalogueApi;
 import com.shayanalejandra.nouri.data.remote.ClientApi;
 import com.shayanalejandra.nouri.data.remote.FeedbackApi;
+import com.shayanalejandra.nouri.data.remote.ImageApi;
 import com.shayanalejandra.nouri.data.remote.NetworkStatus;
 import com.shayanalejandra.nouri.data.remote.NotificationApi;
 import com.shayanalejandra.nouri.data.remote.OrderApi;
@@ -68,6 +71,7 @@ public class AppContainer {
     private final ReportRepository reportRepository;
     private final NotificationRepository notificationRepository;
     private final DeviceRepository deviceRepository;
+    private final ImageRepository imageRepository;
 
     /** @param context the Application, which lives as long as the app (never an Activity). */
     public AppContainer(@NonNull Context context) {
@@ -90,6 +94,7 @@ public class AppContainer {
         OrderApi orderApi = retrofit.create(OrderApi.class);
         FeedbackApi feedbackApi = retrofit.create(FeedbackApi.class);
         NotificationApi notificationApi = retrofit.create(NotificationApi.class);
+        ImageApi imageApi = retrofit.create(ImageApi.class);
 
         ApiCalls apiCalls = new ApiCalls(new NetworkStatus(context));
 
@@ -107,6 +112,7 @@ public class AppContainer {
         notificationRepository = new ApiNotificationRepository(notificationApi, apiCalls);
         deviceRepository = new ApiDeviceRepository(notificationApi, apiCalls,
                 FirebaseInstallations.getInstance());
+        imageRepository = new ApiImageRepository(imageApi, apiCalls, context.getContentResolver());
     }
 
     @NonNull
@@ -172,5 +178,10 @@ public class AppContainer {
     @NonNull
     public DeviceRepository getDeviceRepository() {
         return deviceRepository;
+    }
+
+    @NonNull
+    public ImageRepository getImageRepository() {
+        return imageRepository;
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The restaurant's part of the app, once its profile exists. For now only the home screen;
+     branches, postings and orders get added here later. All of these are restaurant-only screens.
+     Same idea as nav_client.xml. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_restaurant"
+    app:startDestination="@id/restaurantHomeFragment">
+
+    <fragment
+        android:id="@+id/restaurantHomeFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.home.RestaurantHomeFragment"
+        tools:layout="@layout/fragment_restaurant_home">
+        <!-- Signed out: clear the back stack, so Back on login exits the app. -->
+        <action
+            android:id="@+id/action_restaurant_home_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+    </fragment>
+</navigation>

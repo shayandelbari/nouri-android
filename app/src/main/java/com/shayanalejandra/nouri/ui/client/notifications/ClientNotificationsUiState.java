@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.shayanalejandra.nouri.ui.common.UiMessage;
+import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
 
 import java.util.Collections;
 import java.util.List;

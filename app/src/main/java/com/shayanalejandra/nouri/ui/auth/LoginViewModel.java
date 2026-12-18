@@ -77,15 +77,17 @@ public class LoginViewModel extends ViewModel {
             @Override
             public void onSuccess(@NonNull MeResponse me) {
                 UserRole role = me.getRole();
+                // No profile yet: the backend refuses every other endpoint of the role until it
+                // exists, so finish onboarding first. Same for clients and restaurants.
                 if (role == UserRole.CLIENT) {
-                    // No profile yet: the backend refuses every other client endpoint until it
-                    // exists, so finish onboarding first.
                     state.setValue(LoginUiState.goTo(me.isProfileComplete()
                             ? LoginUiState.Destination.CLIENT_HOME
                             : LoginUiState.Destination.CLIENT_PROFILE_SETUP));
                 } else if (role == UserRole.RESTAURANT) {
-                    // TODO(step 7): go to the restaurant's home screen instead of showing a message.
-                    state.setValue(LoginUiState.message(UiMessage.success(R.string.login_success_restaurant)));
+                    // The home shows where the admin's review is at, so a PENDING profile goes there too.
+                    state.setValue(LoginUiState.goTo(me.isProfileComplete()
+                            ? LoginUiState.Destination.RESTAURANT_HOME
+                            : LoginUiState.Destination.RESTAURANT_PROFILE_SETUP));
                 } else {
                     // ADMIN, or a role this app version doesn't know: no screens for it here.
                     authRepository.signOut();

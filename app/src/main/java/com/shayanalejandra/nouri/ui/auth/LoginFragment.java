@@ -89,6 +89,12 @@ public class LoginFragment extends Fragment {
             case CLIENT_PROFILE_SETUP:
                 NavHostFragment.findNavController(this).navigate(R.id.action_login_to_client_profile_setup);
                 break;
+            case RESTAURANT_HOME:
+                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_restaurant_home);
+                break;
+            case RESTAURANT_PROFILE_SETUP:
+                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_restaurant_profile_setup);
+                break;
         }
     }
 

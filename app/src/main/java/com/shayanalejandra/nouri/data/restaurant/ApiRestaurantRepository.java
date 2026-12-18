@@ -6,6 +6,7 @@ import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
 import com.shayanalejandra.nouri.data.remote.RestaurantApi;
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantCategoryResponse;
+import com.shayanalejandra.nouri.data.remote.dto.RestaurantRequest;
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantResponse;
 
 import java.util.List;
@@ -19,6 +20,17 @@ public class ApiRestaurantRepository implements RestaurantRepository {
     public ApiRestaurantRepository(@NonNull RestaurantApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
+    }
+
+    @Override
+    public void createProfile(@NonNull RestaurantRequest request,
+                              @NonNull ApiCallback<RestaurantResponse> callback) {
+        apiCalls.enqueue(api.createMyRestaurant(request), callback);
+    }
+
+    @Override
+    public void getProfile(@NonNull ApiCallback<RestaurantResponse> callback) {
+        apiCalls.enqueue(api.getMyRestaurant(), callback);
     }
 
     @Override

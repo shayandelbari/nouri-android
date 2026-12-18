@@ -93,15 +93,11 @@ public class OrderAdapter extends ListAdapter<OrderListItem, OrderAdapter.RowHol
             if (pickupBy != null) row.pickupBy.setText(context.getString(R.string.client_order_pick_it_up_by, pickupBy));
             row.pickupSoon.setVisibility(paid && item.pickupSoon ? View.VISIBLE : View.GONE);
 
-            // Waiting for payment: until when it can be picked up. Over: when it was placed. Paid: shown above.
-            String when = paid ? null
-                    : item.isActive() ? Formats.time(item.pickupEnd) : Formats.dateTime(item.createdAt);
+            // Not paid (waiting, or over): when it was placed. Paid: the pickup time, shown above.
+            // A waiting order has no pickup time yet: the server starts the 30-minute window at payment.
+            String when = paid ? null : Formats.dateTime(item.createdAt);
             row.when.setVisibility(when == null ? View.GONE : View.VISIBLE);
-            if (when != null) {
-                row.when.setText(item.isActive()
-                        ? context.getString(R.string.client_order_pickup_by, when)
-                        : context.getString(R.string.client_order_placed_on, when));
-            }
+            if (when != null) row.when.setText(context.getString(R.string.client_order_placed_on, when));
 
             // Unpaid: a hint and a tap to finish (or cancel) it in the cart.
             boolean unpaid = item.status == TransactionStatus.PENDING_PAYMENT;

@@ -20,6 +20,8 @@ import com.shayanalejandra.nouri.databinding.FragmentClientNotificationsBinding;
 import com.shayanalejandra.nouri.ui.client.branch.ClientBranchFragment;
 import com.shayanalejandra.nouri.ui.client.shell.ClientShellFragment;
 import com.shayanalejandra.nouri.ui.common.Toaster;
+import com.shayanalejandra.nouri.ui.notification.NotificationAdapter;
+import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
 
 /**
  * The client's notifications (the bell on the Home tab): order news and favorites' new food, newest

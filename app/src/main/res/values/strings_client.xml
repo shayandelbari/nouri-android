@@ -5,7 +5,6 @@
     <string name="client_sign_up_title">Create your client account</string>
     <string name="client_profile_setup_title">Tell us about you</string>
     <string name="client_profile_setup_subtitle">Only your name is required. You can change all of this later.</string>
-    <string name="action_save_profile_and_continue">Save and continue</string>
     <string name="client_profile_created">Your profile is ready.</string>
 
     <!-- Profile (edit) -->
@@ -118,7 +117,8 @@
     <string name="client_cart_replace_confirm">Empty and add</string>
 
     <!-- Order and payment (on the cart screen) -->
-    <string name="client_checkout_conflict">Couldn\'t place the order. Something in your cart may no longer be available, or you already have an order in progress.</string>
+    <!-- 409 from checkout. Orders need at least 15 minutes to be picked up before the food expires or the place closes. -->
+    <string name="client_checkout_conflict">Couldn\'t place the order. Something in your cart may no longer be available, you already have an order in progress, or it\'s too late to pick it up today (orders close 15 minutes before pickup ends).</string>
     <string name="client_order_pending_title">Your order is waiting for payment</string>
     <string name="client_order_paid_title">Order confirmed</string>
     <!-- %1$s is the restaurant, %2$s the branch. -->
@@ -131,12 +131,15 @@ Total %3$s</string>
     <string name="client_order_pickup_code">Pickup code: %1$s</string>
     <!-- %1$s is the time pickup ends. -->
     <string name="client_order_pickup_by">Pick up before %1$s</string>
+    <!-- Before paying, when less than 30 minutes are left to pick it up. %1$s: the time pickup ends. -->
+    <string name="client_order_heads_up_expiry">Heads up: this food expires at %1$s. That\'s how long you\'ll have to pick it up.</string>
+    <string name="client_order_heads_up_closing">Heads up: this place closes at %1$s. That\'s how long you\'ll have to pick it up.</string>
     <string name="action_pay">Pay</string>
     <string name="action_cancel_order">Cancel order</string>
     <string name="client_payment_done">Payment received. Show your pickup code at the restaurant.</string>
     <string name="client_payment_canceled">Payment not finished. Your order is saved: pay before it expires.</string>
     <string name="client_payment_failed">The payment didn\'t go through. Please try again.</string>
-    <string name="client_payment_not_pending">This order isn\'t waiting for payment anymore.</string>
+    <string name="client_payment_not_pending">This order can\'t be paid anymore. It was already paid or cancelled, or it\'s too late to pick it up in time.</string>
     <string name="client_payment_not_configured">Payments aren\'t set up in this build of the app.</string>
     <string name="client_order_cancel_title">Cancel this order?</string>
     <string name="client_order_cancel_message">The food goes back on sale and you won\'t be charged.</string>
@@ -194,11 +197,9 @@ Total %3$s</string>
     </plurals>
     <string name="client_notifications_title">Notifications</string>
     <string name="client_notifications_empty">No notifications yet. Order news and new food from your favorites will show up here.</string>
-    <string name="action_mark_all_read">Mark all as read</string>
 
     <!-- Profile tab -->
     <string name="action_edit_profile">Edit profile</string>
-    <string name="action_sign_out">Sign out</string>
     <string name="action_delete_account">Delete account</string>
     <string name="client_delete_title">Delete your account?</string>
     <string name="client_delete_message">This removes your profile, cart and favorites, and you won\'t be able to sign in again. Your past orders stay with the restaurants. This can\'t be undone.</string>

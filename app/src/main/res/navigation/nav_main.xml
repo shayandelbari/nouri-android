@@ -42,6 +42,16 @@
             app:destination="@id/clientProfileSetupFragment"
             app:popUpTo="@id/nav_main"
             app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_restaurant_home"
+            app:destination="@id/nav_restaurant"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_restaurant_profile_setup"
+            app:destination="@id/restaurantProfileSetupFragment"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -83,8 +93,23 @@
             app:popUpToInclusive="true" />
     </fragment>
 
+    <!-- Restaurant onboarding, step 2: the restaurant profile. Here for the same reason as
+         clientProfileSetupFragment: sign-up and login both lead to it. -->
+    <fragment
+        android:id="@+id/restaurantProfileSetupFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.onboarding.RestaurantProfileSetupFragment"
+        tools:layout="@layout/fragment_restaurant_profile_setup">
+        <!-- Profile sent: the setup screen leaves the back stack too. -->
+        <action
+            android:id="@+id/action_restaurant_profile_setup_to_restaurant_home"
+            app:destination="@id/nav_restaurant"
+            app:popUpTo="@id/nav_main"
+            app:popUpToInclusive="true" />
+    </fragment>
+
     <!-- Each role has its own flow, defined in its own file. -->
     <include app:graph="@navigation/nav_client_onboarding" />
     <include app:graph="@navigation/nav_client" />
     <include app:graph="@navigation/nav_restaurant_onboarding" />
+    <include app:graph="@navigation/nav_restaurant" />
 </navigation>

@@ -6,7 +6,6 @@
     <string name="login_subtitle">Welcome back. Sign in to see what\'s available near you.</string>
     <string name="action_sign_in">Sign in</string>
     <string name="action_go_to_register">New here? Create an account</string>
-    <string name="login_success_restaurant">Signed in as a restaurant</string>
 
     <!-- Forgot password -->
     <string name="action_forgot_password">Forgot password?</string>
