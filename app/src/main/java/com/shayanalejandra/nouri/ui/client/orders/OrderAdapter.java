@@ -18,7 +18,8 @@ import com.shayanalejandra.nouri.ui.common.Formats;
 
 /**
  * Draws the Orders tab, one item_client_order card per order. Same kind of adapter as
- * FavoriteAdapter. A paid order shows its pickup code; taps are reported through {@link Actions}:
+ * FavoriteAdapter. A paid order shows its pickup code and until when to pick it up (with a warning
+ * in the last 15 minutes); taps are reported through {@link Actions}:
  * an unpaid order (the screen opens the cart to pay or cancel it), and Review / Report on picked-up ones.
  */
 public class OrderAdapter extends ListAdapter<OrderListItem, OrderAdapter.RowHolder> {
@@ -85,8 +86,16 @@ public class OrderAdapter extends ListAdapter<OrderListItem, OrderAdapter.RowHol
             row.pickupCode.setVisibility(showCode ? View.VISIBLE : View.GONE);
             if (showCode) row.pickupCode.setText(context.getString(R.string.client_order_pickup_code, item.pickupCode));
 
-            // In progress: until when it can be picked up. Over: when it was placed.
-            String when = item.isActive() ? Formats.time(item.pickupEnd) : Formats.dateTime(item.createdAt);
+            // Paid: "Pick it up by 8:30 PM" under the code, and "Pickup closes soon" in its last 15 minutes.
+            boolean paid = item.status == TransactionStatus.PAID;
+            String pickupBy = paid ? Formats.time(item.pickupEnd) : null;
+            row.pickupBy.setVisibility(pickupBy == null ? View.GONE : View.VISIBLE);
+            if (pickupBy != null) row.pickupBy.setText(context.getString(R.string.client_order_pick_it_up_by, pickupBy));
+            row.pickupSoon.setVisibility(paid && item.pickupSoon ? View.VISIBLE : View.GONE);
+
+            // Waiting for payment: until when it can be picked up. Over: when it was placed. Paid: shown above.
+            String when = paid ? null
+                    : item.isActive() ? Formats.time(item.pickupEnd) : Formats.dateTime(item.createdAt);
             row.when.setVisibility(when == null ? View.GONE : View.VISIBLE);
             if (when != null) {
                 row.when.setText(item.isActive()

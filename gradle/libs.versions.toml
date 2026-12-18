@@ -33,6 +33,8 @@ glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "gl
 stripe-android = { group = "com.stripe", name = "stripe-android", version.ref = "stripe" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
+firebase-installations = { group = "com.google.firebase", name = "firebase-installations" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

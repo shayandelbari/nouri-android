@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /**
  * One food row, ready to draw: on the branch page (with Add) and on the Home tab (with where it's
- * picked up, tap to open the branch). Built by the ViewModels from a PostingResponse.
+ * picked up and when that place closes, tap to open the branch). Built by the ViewModels from a PostingResponse.
  */
 public final class PostingListItem {
 
@@ -30,16 +30,25 @@ public final class PostingListItem {
     public final long originalPrice;
     /** How many are left. */
     public final int left;
-    /** ISO-8601 time: pickup ends (the posting can't be bought after it). */
+    /**
+     * ISO-8601 time: pickup ends (the posting can't be bought after it). Not shown on the rows: the
+     * client sees it on the order once paid ("Pick it up by", Orders tab).
+     */
     @Nullable public final String pickupEnd;
     /** How many of it are in the client's cart (0 = none). Only used on the branch page. */
     public final int inCart;
+    /**
+     * The branch's hours today ("Closes at 9:00 PM" / "Closed today"). Only used on the Home tab;
+     * null until the branch is loaded, or when it has no hours set.
+     */
+    @Nullable public final BranchHours.Today hoursToday;
 
     public PostingListItem(@NonNull String id, @NonNull String branchId, @NonNull String foodName,
                            @Nullable String description, @Nullable String imageUrl,
                            @Nullable String restaurantName, @Nullable String branchName,
                            @Nullable String logoUrl, long price, long originalPrice, int left,
-                           @Nullable String pickupEnd, int inCart) {
+                           @Nullable String pickupEnd, int inCart,
+                           @Nullable BranchHours.Today hoursToday) {
         this.id = id;
         this.branchId = branchId;
         this.foodName = foodName;
@@ -53,6 +62,14 @@ public final class PostingListItem {
         this.left = left;
         this.pickupEnd = pickupEnd;
         this.inCart = inCart;
+        this.hoursToday = hoursToday;
+    }
+
+    /** The same row with its branch's hours for today, once the Home tab has loaded them. */
+    @NonNull
+    public PostingListItem withHoursToday(@Nullable BranchHours.Today hoursToday) {
+        return new PostingListItem(id, branchId, foodName, description, imageUrl, restaurantName,
+                branchName, logoUrl, price, originalPrice, left, pickupEnd, inCart, hoursToday);
     }
 
     /** Same content: the row doesn't need redrawing (used by PostingAdapter's DiffUtil). */
@@ -70,12 +87,13 @@ public final class PostingListItem {
                 && Objects.equals(logoUrl, other.logoUrl)
                 && price == other.price && originalPrice == other.originalPrice
                 && left == other.left && Objects.equals(pickupEnd, other.pickupEnd)
-                && inCart == other.inCart;
+                && inCart == other.inCart
+                && Objects.equals(hoursToday, other.hoursToday);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(id, branchId, foodName, description, imageUrl, restaurantName,
-                branchName, logoUrl, price, originalPrice, left, pickupEnd, inCart);
+                branchName, logoUrl, price, originalPrice, left, pickupEnd, inCart, hoursToday);
     }
 }

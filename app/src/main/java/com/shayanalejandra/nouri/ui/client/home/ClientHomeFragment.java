@@ -19,11 +19,13 @@ import com.shayanalejandra.nouri.databinding.FragmentClientHomeBinding;
 import com.shayanalejandra.nouri.ui.client.branch.ClientBranchFragment;
 import com.shayanalejandra.nouri.ui.client.branch.PostingAdapter;
 import com.shayanalejandra.nouri.ui.client.cart.CartButton;
+import com.shayanalejandra.nouri.ui.client.notifications.NotificationButton;
 import com.shayanalejandra.nouri.ui.common.Toaster;
 
 /**
- * The client Home tab, the first thing a client sees: "Hi, {name}", the cart button, a search
- * field and today's food from every branch (tap one to open the branch selling it).
+ * The client Home tab, the first thing a client sees: "Hi, {name}", the bell (notifications) and
+ * cart buttons, a search field and today's food from every branch with when each place closes
+ * (tap one to open the branch selling it).
  * Draws ClientHomeUiState and forwards user actions to ClientHomeViewModel.
  */
 public class ClientHomeFragment extends Fragment {
@@ -43,7 +45,8 @@ public class ClientHomeFragment extends Fragment {
         AppContainer container = ((NouriApplication) requireActivity().getApplication()).getContainer();
         ClientHomeViewModel.Factory factory = new ClientHomeViewModel.Factory(
                 container.getClientRepository(), container.getRestaurantRepository(),
-                container.getPostingRepository(), container.getCartRepository());
+                container.getPostingRepository(), container.getCartRepository(),
+                container.getBranchRepository(), container.getNotificationRepository());
         viewModel = new ViewModelProvider(this, factory).get(ClientHomeViewModel.class);
 
         // The branch page and the cart cover the bottom menu, so they're screens of the app's
@@ -55,6 +58,8 @@ public class ClientHomeFragment extends Fragment {
         binding.postingList.setAdapter(adapter);
         binding.cartButton.cartIcon.setOnClickListener(v ->
                 mainNavController().navigate(R.id.action_client_shell_to_cart));
+        binding.notificationButton.notificationIcon.setOnClickListener(v ->
+                mainNavController().navigate(R.id.action_client_shell_to_notifications));
 
         // User actions → ViewModel. Every change in the search field filters the list.
         binding.searchInput.addTextChangedListener(new TextWatcher() {
@@ -73,7 +78,7 @@ public class ClientHomeFragment extends Fragment {
         // State → screen
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
 
-        // Shown again (e.g. back from a branch or the Profile tab): refresh the name, food and cart.
+        // Shown again (e.g. back from a branch or the Profile tab): refresh the name, food, cart and bell.
         viewModel.refresh();
     }
 
@@ -83,6 +88,7 @@ public class ClientHomeFragment extends Fragment {
                 : getString(R.string.client_home_greeting, state.name));
         binding.progress.setVisibility(state.loading ? View.VISIBLE : View.INVISIBLE);
         CartButton.render(binding.cartButton, state.cartCount);
+        NotificationButton.render(binding.notificationButton, state.unreadCount);
 
         adapter.submitList(state.postings);
         binding.emptyText.setVisibility(state.emptyText == null ? View.GONE : View.VISIBLE);

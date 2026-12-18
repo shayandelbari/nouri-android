@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
+import com.shayanalejandra.nouri.data.remote.FeedbackApi;
 import com.shayanalejandra.nouri.data.remote.NoContent;
 import com.shayanalejandra.nouri.data.remote.dto.ReportRequest;
 
@@ -13,10 +13,10 @@ import java.util.List;
 /** ReportRepository backed by our Spring Boot API. Same shape as ApiFavoriteRepository. */
 public class ApiReportRepository implements ReportRepository {
 
-    private final ApiService api;
+    private final FeedbackApi api;
     private final ApiCalls apiCalls;
 
-    public ApiReportRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiReportRepository(@NonNull FeedbackApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

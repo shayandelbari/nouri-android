@@ -90,8 +90,12 @@ dependencies {
     // Firebase: the BoM picks compatible versions for every Firebase library below
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    // Push notifications: Firebase Cloud Messaging delivers the backend's notifications to the phone,
+    // and the Installation ID is how the backend addresses this phone (PUT /api/me/devices/{id})
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.installations)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-}
+}

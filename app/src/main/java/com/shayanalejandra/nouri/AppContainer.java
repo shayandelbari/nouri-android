@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.installations.FirebaseInstallations;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.auth.FirebaseAuthRepository;
 import com.shayanalejandra.nouri.data.catalogue.ApiPostingRepository;
@@ -17,14 +18,24 @@ import com.shayanalejandra.nouri.data.feedback.ApiReportRepository;
 import com.shayanalejandra.nouri.data.feedback.ApiReviewRepository;
 import com.shayanalejandra.nouri.data.feedback.ReportRepository;
 import com.shayanalejandra.nouri.data.feedback.ReviewRepository;
+import com.shayanalejandra.nouri.data.notification.ApiDeviceRepository;
+import com.shayanalejandra.nouri.data.notification.ApiNotificationRepository;
+import com.shayanalejandra.nouri.data.notification.DeviceRepository;
+import com.shayanalejandra.nouri.data.notification.NotificationRepository;
 import com.shayanalejandra.nouri.data.order.ApiCartRepository;
 import com.shayanalejandra.nouri.data.order.ApiTransactionRepository;
 import com.shayanalejandra.nouri.data.order.CartRepository;
 import com.shayanalejandra.nouri.data.order.TransactionRepository;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
 import com.shayanalejandra.nouri.data.remote.AuthInterceptor;
+import com.shayanalejandra.nouri.data.remote.CatalogueApi;
+import com.shayanalejandra.nouri.data.remote.ClientApi;
+import com.shayanalejandra.nouri.data.remote.FeedbackApi;
 import com.shayanalejandra.nouri.data.remote.NetworkStatus;
+import com.shayanalejandra.nouri.data.remote.NotificationApi;
+import com.shayanalejandra.nouri.data.remote.OrderApi;
+import com.shayanalejandra.nouri.data.remote.RestaurantApi;
+import com.shayanalejandra.nouri.data.remote.UserApi;
 import com.shayanalejandra.nouri.data.restaurant.ApiBranchRepository;
 import com.shayanalejandra.nouri.data.restaurant.ApiRestaurantRepository;
 import com.shayanalejandra.nouri.data.restaurant.BranchRepository;
@@ -55,6 +66,8 @@ public class AppContainer {
     private final TransactionRepository transactionRepository;
     private final ReviewRepository reviewRepository;
     private final ReportRepository reportRepository;
+    private final NotificationRepository notificationRepository;
+    private final DeviceRepository deviceRepository;
 
     /** @param context the Application, which lives as long as the app (never an Activity). */
     public AppContainer(@NonNull Context context) {
@@ -62,25 +75,38 @@ public class AppContainer {
         OkHttpClient httpClient = new OkHttpClient.Builder()
                 .addInterceptor(new AuthInterceptor(authRepository))
                 .build();
-        ApiService api = new Retrofit.Builder()
+        Retrofit retrofit = new Retrofit.Builder()
                 .baseUrl(BuildConfig.API_BASE_URL)
                 .client(httpClient)
                 .addConverterFactory(GsonConverterFactory.create())
-                .build()
-                .create(ApiService.class);
+                .build();
+
+        // One Retrofit interface per endpoint group (data/remote/*Api). They all come from the
+        // same Retrofit, so they share the base URL, the HTTP client and the auth header.
+        UserApi userApi = retrofit.create(UserApi.class);
+        ClientApi clientApi = retrofit.create(ClientApi.class);
+        RestaurantApi restaurantApi = retrofit.create(RestaurantApi.class);
+        CatalogueApi catalogueApi = retrofit.create(CatalogueApi.class);
+        OrderApi orderApi = retrofit.create(OrderApi.class);
+        FeedbackApi feedbackApi = retrofit.create(FeedbackApi.class);
+        NotificationApi notificationApi = retrofit.create(NotificationApi.class);
 
         ApiCalls apiCalls = new ApiCalls(new NetworkStatus(context));
 
-        userRepository = new ApiUserRepository(api, apiCalls);
-        clientRepository = new ApiClientRepository(api, apiCalls);
-        restaurantRepository = new ApiRestaurantRepository(api, apiCalls);
-        favoriteRepository = new ApiFavoriteRepository(api, apiCalls);
-        branchRepository = new ApiBranchRepository(api, apiCalls);
-        postingRepository = new ApiPostingRepository(api, apiCalls);
-        cartRepository = new ApiCartRepository(api, apiCalls);
-        transactionRepository = new ApiTransactionRepository(api, apiCalls);
-        reviewRepository = new ApiReviewRepository(api, apiCalls);
-        reportRepository = new ApiReportRepository(api, apiCalls);
+        // Each repository only gets the endpoints of its own data package.
+        userRepository = new ApiUserRepository(userApi, apiCalls);
+        clientRepository = new ApiClientRepository(clientApi, apiCalls);
+        favoriteRepository = new ApiFavoriteRepository(clientApi, apiCalls);
+        restaurantRepository = new ApiRestaurantRepository(restaurantApi, apiCalls);
+        branchRepository = new ApiBranchRepository(restaurantApi, apiCalls);
+        postingRepository = new ApiPostingRepository(catalogueApi, apiCalls);
+        cartRepository = new ApiCartRepository(orderApi, apiCalls);
+        transactionRepository = new ApiTransactionRepository(orderApi, apiCalls);
+        reviewRepository = new ApiReviewRepository(feedbackApi, apiCalls);
+        reportRepository = new ApiReportRepository(feedbackApi, apiCalls);
+        notificationRepository = new ApiNotificationRepository(notificationApi, apiCalls);
+        deviceRepository = new ApiDeviceRepository(notificationApi, apiCalls,
+                FirebaseInstallations.getInstance());
     }
 
     @NonNull
@@ -136,5 +162,15 @@ public class AppContainer {
     @NonNull
     public ReportRepository getReportRepository() {
         return reportRepository;
+    }
+
+    @NonNull
+    public NotificationRepository getNotificationRepository() {
+        return notificationRepository;
+    }
+
+    @NonNull
+    public DeviceRepository getDeviceRepository() {
+        return deviceRepository;
     }
 }

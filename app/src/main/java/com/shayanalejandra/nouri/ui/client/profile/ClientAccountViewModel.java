@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.client.ClientRepository;
+import com.shayanalejandra.nouri.data.notification.DeviceRepository;
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiError;
 import com.shayanalejandra.nouri.data.remote.NoContent;
@@ -25,13 +26,16 @@ public class ClientAccountViewModel extends ViewModel {
 
     private final ClientRepository clientRepository;
     private final AuthRepository authRepository;
+    private final DeviceRepository deviceRepository;
     private final MutableLiveData<ClientAccountUiState> state =
             new MutableLiveData<>(ClientAccountUiState.idle());
 
     public ClientAccountViewModel(@NonNull ClientRepository clientRepository,
-                                  @NonNull AuthRepository authRepository) {
+                                  @NonNull AuthRepository authRepository,
+                                  @NonNull DeviceRepository deviceRepository) {
         this.clientRepository = clientRepository;
         this.authRepository = authRepository;
+        this.deviceRepository = deviceRepository;
     }
 
     @NonNull
@@ -61,7 +65,28 @@ public class ClientAccountViewModel extends ViewModel {
         });
     }
 
+    /**
+     * Stops this phone's push notifications first (the request needs the user's token, so it must
+     * come before signing out), then signs out. Signs out even if that request fails: the backend
+     * forgets devices that stop answering, and the next user's sign-in registers the phone again.
+     */
     public void signOut() {
+        if (current().loading) return;   // ignore double taps
+        state.setValue(current().withLoading(true));
+        deviceRepository.removeThisDevice(new ApiCallback<NoContent>() {
+            @Override
+            public void onSuccess(@NonNull NoContent result) {
+                finishSignOut();
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                finishSignOut();
+            }
+        });
+    }
+
+    private void finishSignOut() {
         authRepository.signOut();
         state.setValue(ClientAccountUiState.signedOut(null));
     }
@@ -112,11 +137,14 @@ public class ClientAccountViewModel extends ViewModel {
 
         private final ClientRepository clientRepository;
         private final AuthRepository authRepository;
+        private final DeviceRepository deviceRepository;
 
         public Factory(@NonNull ClientRepository clientRepository,
-                       @NonNull AuthRepository authRepository) {
+                       @NonNull AuthRepository authRepository,
+                       @NonNull DeviceRepository deviceRepository) {
             this.clientRepository = clientRepository;
             this.authRepository = authRepository;
+            this.deviceRepository = deviceRepository;
         }
 
         @NonNull
@@ -125,7 +153,7 @@ public class ClientAccountViewModel extends ViewModel {
             if (!modelClass.isAssignableFrom(ClientAccountViewModel.class)) {
                 throw new IllegalArgumentException("Unknown ViewModel: " + modelClass);
             }
-            return modelClass.cast(new ClientAccountViewModel(clientRepository, authRepository));
+            return modelClass.cast(new ClientAccountViewModel(clientRepository, authRepository, deviceRepository));
         }
     }
 }

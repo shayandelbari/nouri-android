@@ -4,18 +4,18 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
+import com.shayanalejandra.nouri.data.remote.ClientApi;
 import com.shayanalejandra.nouri.data.remote.NoContent;
-import com.shayanalejandra.nouri.data.remote.ApiService;
 import com.shayanalejandra.nouri.data.remote.dto.ClientRequest;
 import com.shayanalejandra.nouri.data.remote.dto.ClientResponse;
 
 /** ClientRepository backed by our Spring Boot API. Same shape as ApiUserRepository. */
 public class ApiClientRepository implements ClientRepository {
 
-    private final ApiService api;
+    private final ClientApi api;
     private final ApiCalls apiCalls;
 
-    public ApiClientRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiClientRepository(@NonNull ClientApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

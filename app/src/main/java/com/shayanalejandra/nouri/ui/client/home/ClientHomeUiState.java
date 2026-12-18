@@ -28,44 +28,52 @@ public final class ClientHomeUiState {
     /** Units in the cart, for the cart button's badge. */
     public final int cartCount;
 
+    /** Unread notifications, for the bell's badge. */
+    public final long unreadCount;
+
     /** A message to show once as a toast, or null. */
     @Nullable public final UiMessage message;
 
     ClientHomeUiState(boolean loading, @Nullable String name,
                       @NonNull List<PostingListItem> postings, @Nullable Integer emptyText,
-                      int cartCount, @Nullable UiMessage message) {
+                      int cartCount, long unreadCount, @Nullable UiMessage message) {
         this.loading = loading;
         this.name = name;
         this.postings = postings;
         this.emptyText = emptyText;
         this.cartCount = cartCount;
+        this.unreadCount = unreadCount;
         this.message = message;
     }
 
     static ClientHomeUiState idle() {
-        return new ClientHomeUiState(false, null, Collections.emptyList(), null, 0, null);
+        return new ClientHomeUiState(false, null, Collections.emptyList(), null, 0, 0, null);
     }
 
     ClientHomeUiState withLoading(boolean loading) {
-        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, unreadCount, message);
     }
 
     ClientHomeUiState withName(@Nullable String name) {
-        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, unreadCount, message);
     }
 
     /** A new list to show; emptyText is used only if the list is empty. */
     ClientHomeUiState withPostings(@NonNull List<PostingListItem> postings,
                                    @StringRes int emptyText) {
         return new ClientHomeUiState(loading, name, postings,
-                postings.isEmpty() ? emptyText : null, cartCount, message);
+                postings.isEmpty() ? emptyText : null, cartCount, unreadCount, message);
     }
 
     ClientHomeUiState withCartCount(int cartCount) {
-        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, unreadCount, message);
+    }
+
+    ClientHomeUiState withUnreadCount(long unreadCount) {
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, unreadCount, message);
     }
 
     ClientHomeUiState withMessage(@Nullable UiMessage message) {
-        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, message);
+        return new ClientHomeUiState(loading, name, postings, emptyText, cartCount, unreadCount, message);
     }
 }

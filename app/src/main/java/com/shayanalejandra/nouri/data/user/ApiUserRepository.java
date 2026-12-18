@@ -4,17 +4,17 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
+import com.shayanalejandra.nouri.data.remote.UserApi;
 import com.shayanalejandra.nouri.data.remote.dto.CreateMeRequest;
 import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
 
 /** UserRepository backed by our Spring Boot API. */
 public class ApiUserRepository implements UserRepository {
 
-    private final ApiService api;
+    private final UserApi api;
     private final ApiCalls apiCalls;
 
-    public ApiUserRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiUserRepository(@NonNull UserApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

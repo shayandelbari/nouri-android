@@ -75,8 +75,10 @@
         <item quantity="one">%1$d left</item>
         <item quantity="other">%1$d left</item>
     </plurals>
-    <!-- %1$s is client_posting_left, %2$s the time pickup ends, e.g. "3 left · Pick up by 8:30 PM". -->
-    <string name="client_posting_details">%1$s · Pick up by %2$s</string>
+    <!-- Home tab. %1$s is client_posting_left, %2$s when the branch closes today, e.g. "3 left · Closes at 9:00 PM". -->
+    <string name="client_posting_closes_at">%1$s · Closes at %2$s</string>
+    <!-- Home tab. %1$s is client_posting_left. -->
+    <string name="client_posting_closed_today">%1$s · Closed today</string>
     <!-- %1$d is how many units of this food are in the cart. -->
     <string name="client_posting_in_cart">%1$d in your cart</string>
     <string name="client_posting_gone">That food is no longer available.</string>
@@ -149,6 +151,10 @@ Total %3$s</string>
     <!-- %1$s is when the order was placed (date and time). -->
     <string name="client_order_placed_on">Placed %1$s</string>
     <string name="client_order_pay_hint">Tap to pay or cancel it in your cart.</string>
+    <!-- Under the pickup code of a paid order. %1$s is the time pickup ends. -->
+    <string name="client_order_pick_it_up_by">Pick it up by %1$s</string>
+    <!-- Paid order, in the last 15 minutes before pickup closes. -->
+    <string name="client_order_pickup_soon">Pickup closes soon. Head over now!</string>
     <!-- Order statuses, as shown on the Orders tab. -->
     <string name="client_order_status_pending">Waiting for payment</string>
     <string name="client_order_status_paid">Ready for pickup</string>
@@ -178,6 +184,17 @@ Total %3$s</string>
     <string name="client_report_sent">Report sent. Thanks for telling us.</string>
     <string name="client_report_conflict">This order can\'t be reported. It may already have a report.</string>
     <string name="client_report_unavailable">This restaurant can\'t be reported right now.</string>
+
+    <!-- Notifications (the bell on the Home tab) -->
+    <string name="action_open_notifications">Notifications</string>
+    <!-- The bell's description for screen readers, with the number of unread notifications. -->
+    <plurals name="client_notifications_button_description">
+        <item quantity="one">Notifications, %1$d unread</item>
+        <item quantity="other">Notifications, %1$d unread</item>
+    </plurals>
+    <string name="client_notifications_title">Notifications</string>
+    <string name="client_notifications_empty">No notifications yet. Order news and new food from your favorites will show up here.</string>
+    <string name="action_mark_all_read">Mark all as read</string>
 
     <!-- Profile tab -->
     <string name="action_edit_profile">Edit profile</string>

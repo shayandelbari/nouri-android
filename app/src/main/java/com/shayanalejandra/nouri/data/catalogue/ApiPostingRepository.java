@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
+import com.shayanalejandra.nouri.data.remote.CatalogueApi;
 import com.shayanalejandra.nouri.data.remote.dto.PostingResponse;
 
 import java.util.List;
@@ -12,10 +12,10 @@ import java.util.List;
 /** PostingRepository backed by our Spring Boot API. Same shape as ApiRestaurantRepository. */
 public class ApiPostingRepository implements PostingRepository {
 
-    private final ApiService api;
+    private final CatalogueApi api;
     private final ApiCalls apiCalls;
 
-    public ApiPostingRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiPostingRepository(@NonNull CatalogueApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

@@ -23,6 +23,7 @@ import com.shayanalejandra.nouri.data.remote.dto.TransactionResponse;
 import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -39,6 +40,13 @@ import java.util.Set;
  * Paying or cancelling an unpaid order happens on the cart screen, which the tab opens.
  */
 public class ClientOrdersViewModel extends ViewModel {
+
+    /**
+     * How long before pickup closes a paid order's card warns "Pickup closes soon". Same as the
+     * backend's orders.pickup-reminder (application.yaml), which sends the "Pickup closes soon"
+     * notification at that moment: keep both in sync.
+     */
+    private static final Duration PICKUP_REMINDER = Duration.ofMinutes(15);
 
     /** In progress first (false sorts before true); then the newest first, unknown dates last. */
     private static final Comparator<OrderListItem> ORDER =
@@ -161,7 +169,16 @@ public class ClientOrdersViewModel extends ViewModel {
         boolean canReport = pickedUp && !reportedOrderIds.contains(order.getId());
         return new OrderListItem(order.getId(), order.getRestaurantName(),
                 order.getBranchName(), itemsText(order), order.getTotal(), status,
-                order.getPickupCode(), order.getPickupEnd(), order.getCreatedAt(), canReview, canReport);
+                order.getPickupCode(), order.getPickupEnd(), order.getCreatedAt(), canReview, canReport,
+                isPickupSoon(status, order.getPickupEnd()));
+    }
+
+    /** Paid (waiting to be picked up) and pickup closes within PICKUP_REMINDER from now. */
+    private static boolean isPickupSoon(@Nullable TransactionStatus status, @Nullable String pickupEnd) {
+        Instant end = parse(pickupEnd);
+        if (status != TransactionStatus.PAID || end == null) return false;
+        Instant now = Instant.now();
+        return now.isBefore(end) && !now.isBefore(end.minus(PICKUP_REMINDER));
     }
 
     // Reviewing and reporting

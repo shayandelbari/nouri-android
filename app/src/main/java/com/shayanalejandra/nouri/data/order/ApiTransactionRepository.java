@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
+import com.shayanalejandra.nouri.data.remote.OrderApi;
 import com.shayanalejandra.nouri.data.remote.dto.PaymentResponse;
 import com.shayanalejandra.nouri.data.remote.dto.TransactionResponse;
 
@@ -13,10 +13,10 @@ import java.util.List;
 /** TransactionRepository backed by our Spring Boot API. Same shape as ApiClientRepository. */
 public class ApiTransactionRepository implements TransactionRepository {
 
-    private final ApiService api;
+    private final OrderApi api;
     private final ApiCalls apiCalls;
 
-    public ApiTransactionRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiTransactionRepository(@NonNull OrderApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

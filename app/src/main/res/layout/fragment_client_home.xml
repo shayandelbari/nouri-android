@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Top bar: the greeting, and the cart button at the end. -->
+    <!-- Top bar: the greeting, and the bell and the cart button at the end. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -27,7 +27,11 @@
             android:text="@string/client_home_greeting_no_name"
             android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
-        <!-- The id gives the binding a field (binding.cartButton) for the included layout. -->
+        <!-- The ids give the binding fields (binding.notificationButton, binding.cartButton) for the included layouts. -->
+        <include
+            android:id="@+id/notification_button"
+            layout="@layout/view_notification_button" />
+
         <include
             android:id="@+id/cart_button"
             layout="@layout/view_cart_button" />

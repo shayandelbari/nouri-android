@@ -20,7 +20,8 @@ import com.shayanalejandra.nouri.ui.common.Formats;
 /**
  * Draws food rows, one item_client_posting per posting. Used twice:
  * - the branch page: with an Add button ({@link OnAdd}) and "2 in your cart";
- * - the Home tab: with where it's picked up, and a tap on the row opens that branch ({@link OnOpen}).
+ * - the Home tab: with where it's picked up and when that place closes today, and a tap on the
+ *   row opens that branch ({@link OnOpen}).
  * Same kind of adapter as FavoriteAdapter.
  */
 public class PostingAdapter extends ListAdapter<PostingListItem, PostingAdapter.RowHolder> {
@@ -95,12 +96,10 @@ public class PostingAdapter extends ListAdapter<PostingListItem, PostingAdapter.
                         row.originalPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 
-            // "3 left · Pick up by 8:30 PM" (the time part only when it can be read).
             String left = context.getResources().getQuantityString(
                     R.plurals.client_posting_left, item.left, item.left);
-            String pickupBy = Formats.time(item.pickupEnd);
-            row.details.setText(pickupBy == null ? left
-                    : context.getString(R.string.client_posting_details, left, pickupBy));
+            // Branch page: only "3 left". Home: "3 left · Closes at 9:00 PM" (homeDetails).
+            row.details.setText(onOpen != null ? homeDetails(context, item, left) : left);
 
             row.inCart.setVisibility(item.inCart > 0 ? View.VISIBLE : View.GONE);
             if (item.inCart > 0) {
@@ -117,6 +116,22 @@ public class PostingAdapter extends ListAdapter<PostingListItem, PostingAdapter.
             row.addButton.setOnClickListener(onAdd == null ? null : v -> onAdd.add(item));
             row.getRoot().setOnClickListener(onOpen == null ? null : v -> onOpen.open(item));
             row.getRoot().setClickable(onOpen != null);
+        }
+
+        /**
+         * Home: "3 left · Closes at 9:00 PM" or "3 left · Closed today", from the branch's hours.
+         * Just "3 left" while they load, or when the branch has none set.
+         */
+        @NonNull
+        private static String homeDetails(@NonNull Context context, @NonNull PostingListItem item,
+                                          @NonNull String left) {
+            BranchHours.Today hours = item.hoursToday;
+            if (hours == null) return left;
+            if (hours.closed || hours.closesAt == null) {
+                return context.getString(R.string.client_posting_closed_today, left);
+            }
+            return context.getString(R.string.client_posting_closes_at, left,
+                    Formats.localTime(hours.closesAt));
         }
     }
 

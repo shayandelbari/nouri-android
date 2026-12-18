@@ -28,11 +28,16 @@ public final class OrderListItem {
     public final boolean canReview;
     /** Show "Report": same rule as Review, picked up and not reported yet. */
     public final boolean canReport;
+    /**
+     * Paid, not picked up, and pickup closes within the reminder window (15 min, like the backend's
+     * pickup reminder): the card warns "Pickup closes soon". Worked out when the tab loaded.
+     */
+    public final boolean pickupSoon;
 
     OrderListItem(@NonNull String id, @Nullable String restaurantName, @Nullable String branchName, @NonNull String itemsText, long total,
                   @NonNull TransactionStatus status, @Nullable String pickupCode,
                   @Nullable String pickupEnd, @Nullable String createdAt, boolean canReview,
-                  boolean canReport) {
+                  boolean canReport, boolean pickupSoon) {
         this.id = id;
         this.restaurantName = restaurantName;
         this.branchName = branchName;
@@ -44,6 +49,7 @@ public final class OrderListItem {
         this.createdAt = createdAt;
         this.canReview = canReview;
         this.canReport = canReport;
+        this.pickupSoon = pickupSoon;
     }
 
     /** In progress: waiting for payment, or paid and waiting to be picked up. */
@@ -62,6 +68,7 @@ public final class OrderListItem {
                 && status == other.status
                 && canReview == other.canReview
                 && canReport == other.canReport
+                && pickupSoon == other.pickupSoon
                 && Objects.equals(restaurantName, other.restaurantName)
                 && Objects.equals(branchName, other.branchName)
                 && itemsText.equals(other.itemsText)
@@ -73,6 +80,6 @@ public final class OrderListItem {
     @Override
     public int hashCode() {
         return Objects.hash(id, restaurantName, branchName, itemsText, total, status,
-                pickupCode, pickupEnd, createdAt, canReview, canReport);
+                pickupCode, pickupEnd, createdAt, canReview, canReport, pickupSoon);
     }
 }

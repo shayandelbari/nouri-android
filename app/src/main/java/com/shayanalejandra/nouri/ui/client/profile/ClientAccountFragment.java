@@ -36,7 +36,8 @@ public class ClientAccountFragment extends Fragment {
 
         AppContainer container = ((NouriApplication) requireActivity().getApplication()).getContainer();
         ClientAccountViewModel.Factory factory = new ClientAccountViewModel.Factory(
-                container.getClientRepository(), container.getAuthRepository());
+                container.getClientRepository(), container.getAuthRepository(),
+                container.getDeviceRepository());
         viewModel = new ViewModelProvider(this, factory).get(ClientAccountViewModel.class);
 
         // User actions → ViewModel (or straight to another screen when there's no logic).

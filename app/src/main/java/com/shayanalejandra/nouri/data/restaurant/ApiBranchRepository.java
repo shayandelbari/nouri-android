@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
+import com.shayanalejandra.nouri.data.remote.RestaurantApi;
 import com.shayanalejandra.nouri.data.remote.dto.BranchResponse;
 
 import java.util.List;
@@ -12,10 +12,10 @@ import java.util.List;
 /** BranchRepository backed by our Spring Boot API. Same shape as ApiRestaurantRepository. */
 public class ApiBranchRepository implements BranchRepository {
 
-    private final ApiService api;
+    private final RestaurantApi api;
     private final ApiCalls apiCalls;
 
-    public ApiBranchRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiBranchRepository(@NonNull RestaurantApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

@@ -4,8 +4,8 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
 import com.shayanalejandra.nouri.data.remote.NoContent;
+import com.shayanalejandra.nouri.data.remote.OrderApi;
 import com.shayanalejandra.nouri.data.remote.dto.CartItemRequest;
 import com.shayanalejandra.nouri.data.remote.dto.CartResponse;
 import com.shayanalejandra.nouri.data.remote.dto.TransactionResponse;
@@ -13,10 +13,10 @@ import com.shayanalejandra.nouri.data.remote.dto.TransactionResponse;
 /** CartRepository backed by our Spring Boot API. Same shape as ApiClientRepository. */
 public class ApiCartRepository implements CartRepository {
 
-    private final ApiService api;
+    private final OrderApi api;
     private final ApiCalls apiCalls;
 
-    public ApiCartRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiCartRepository(@NonNull OrderApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

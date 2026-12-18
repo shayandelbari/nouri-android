@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
-import com.shayanalejandra.nouri.data.remote.ApiService;
+import com.shayanalejandra.nouri.data.remote.ClientApi;
 import com.shayanalejandra.nouri.data.remote.NoContent;
 import com.shayanalejandra.nouri.data.remote.dto.FavoriteResponse;
 
@@ -13,10 +13,10 @@ import java.util.List;
 /** FavoriteRepository backed by our Spring Boot API. Same shape as ApiClientRepository. */
 public class ApiFavoriteRepository implements FavoriteRepository {
 
-    private final ApiService api;
+    private final ClientApi api;
     private final ApiCalls apiCalls;
 
-    public ApiFavoriteRepository(@NonNull ApiService api, @NonNull ApiCalls apiCalls) {
+    public ApiFavoriteRepository(@NonNull ClientApi api, @NonNull ApiCalls apiCalls) {
         this.api = api;
         this.apiCalls = apiCalls;
     }

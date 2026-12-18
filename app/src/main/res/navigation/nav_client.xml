@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The client's part of the app, once their profile exists: the shell with the bottom menu, and
-     the full screens opened from its tabs (branch page, cart), which cover the menu. The tabs
+     the full screens opened from its tabs (branch page, cart, notifications), which cover the menu. The tabs
      inside the shell are in nav_client_tabs.xml, shown by the shell's own NavHostFragment, so the
      bottom menu stays on screen while the tabs change. All of these are client-only screens. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
@@ -28,6 +28,10 @@
         <action
             android:id="@+id/action_client_shell_to_cart"
             app:destination="@id/clientCartFragment" />
+        <!-- The bell on the Home tab. -->
+        <action
+            android:id="@+id/action_client_shell_to_notifications"
+            app:destination="@id/clientNotificationsFragment" />
     </fragment>
 
     <!-- A branch's page: its food, the heart and the cart. Same argument names as
@@ -55,6 +59,17 @@
         <action
             android:id="@+id/action_client_branch_to_cart"
             app:destination="@id/clientCartFragment" />
+    </fragment>
+
+    <!-- The notifications (the bell). An order goes back to the shell's Orders tab; a branch opens
+         its page on top, so Back returns here. -->
+    <fragment
+        android:id="@+id/clientNotificationsFragment"
+        android:name="com.shayanalejandra.nouri.ui.client.notifications.ClientNotificationsFragment"
+        tools:layout="@layout/fragment_client_notifications">
+        <action
+            android:id="@+id/action_client_notifications_to_branch"
+            app:destination="@id/clientBranchFragment" />
     </fragment>
 
     <!-- The cart, checkout and payment. Back returns to where it was opened from. -->

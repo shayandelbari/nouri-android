@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import java.text.NumberFormat;
 import java.time.Instant;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -42,6 +43,15 @@ public final class Formats {
         } catch (DateTimeParseException e) {
             return null;
         }
+    }
+
+    /**
+     * 21:30 -> "9:30 PM" in the phone's language. For times that are already local, like a
+     * restaurant's opening hours ("HH:mm"), so no time zone is applied.
+     */
+    @NonNull
+    public static String localTime(@NonNull LocalTime time) {
+        return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(time);
     }
 
     /** "2026-12-17T23:30:00Z" -> "Dec 17, 6:30 PM"-style date and time in the phone's zone, or null. */

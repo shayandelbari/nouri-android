@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bell in the top bar of the client's Home tab: opens the notifications, with a badge counting
+     the unread ones. Same layout as view_cart_button.xml. Included with an id, so the screen's binding
+     has binding.notificationButton.notificationIcon / .notificationCount; NotificationButton.render()
+     fills it in. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Icon-only button (Material's icon button style); the description is set by NotificationButton. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/notification_icon"
+        style="@style/Widget.Material3.Button.IconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/action_open_notifications"
+        app:icon="@drawable/ic_bell"
+        app:iconTint="?attr/colorOnSurface" />
+
+    <!-- The unread count. GONE when everything is read. Not clickable, so taps reach the button under it. -->
+    <TextView
+        android:id="@+id/notification_count"
+        android:layout_width="wrap_content"
+        android:layout_height="18dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/bg_badge"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:minWidth="18dp"
+        android:paddingHorizontal="5dp"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="?attr/colorOnPrimary"
+        android:visibility="gone" />
+</FrameLayout>

@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 
+import com.shayanalejandra.nouri.ui.notification.NotificationChannels;
 import com.stripe.android.PaymentConfiguration;
 
 /**
@@ -23,6 +24,8 @@ public class NouriApplication extends Application {
         if (!BuildConfig.STRIPE_PUBLISHABLE_KEY.isEmpty()) {
             PaymentConfiguration.init(this, BuildConfig.STRIPE_PUBLISHABLE_KEY);
         }
+        // The channels the backend's push notifications are shown in (orders, updates).
+        NotificationChannels.create(this);
     }
 
     @NonNull

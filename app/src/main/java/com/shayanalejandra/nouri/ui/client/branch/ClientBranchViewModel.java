@@ -197,7 +197,8 @@ public class ClientBranchViewModel extends ViewModel {
                     posting.getImage() == null ? null : posting.getImage().getUrl(),
                     now.restaurantName, now.branchName, logoUrl,
                     posting.getPrice(), posting.getOriginalPrice(), posting.getInventory(),
-                    posting.getExpiryDate(), inCart == null ? 0 : inCart));
+                    // No hours here (null): they're only shown on the Home tab.
+                    posting.getExpiryDate(), inCart == null ? 0 : inCart, null));
         }
         int emptyText = paused ? R.string.client_branch_paused
                 : anyHidden ? R.string.client_branch_all_hidden : R.string.client_branch_no_food;

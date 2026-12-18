@@ -22,3 +22,5 @@
 -keep enum com.shayanalejandra.nouri.data.catalogue.** { *; }
 -keep enum com.shayanalejandra.nouri.data.order.** { *; }
 -keep enum com.shayanalejandra.nouri.data.feedback.** { *; }
+# Notification types and targets, read from JSON by name too.
+-keep enum com.shayanalejandra.nouri.data.notification.** { *; }
