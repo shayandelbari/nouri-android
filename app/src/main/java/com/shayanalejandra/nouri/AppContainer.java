@@ -112,7 +112,7 @@ public class AppContainer {
         notificationRepository = new ApiNotificationRepository(notificationApi, apiCalls);
         deviceRepository = new ApiDeviceRepository(notificationApi, apiCalls,
                 FirebaseInstallations.getInstance());
-        imageRepository = new ApiImageRepository(imageApi, apiCalls, context.getContentResolver());
+        imageRepository = new ApiImageRepository(imageApi, apiCalls, context);
     }
 
     @NonNull

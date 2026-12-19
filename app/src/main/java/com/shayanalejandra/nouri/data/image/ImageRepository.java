@@ -15,8 +15,8 @@ import com.shayanalejandra.nouri.data.remote.dto.ImageUploadResponse;
 public interface ImageRepository {
 
     /**
-     * POST /api/images. {@code image} is what the photo picker returned (a content:// Uri).
-     * BAD_REQUEST means the server refused the file (not a JPG, PNG or WebP, or over 5 MB).
+     * Shrinks the image, then POST /api/images. {@code image} is what the photo picker returned
+     * (a content:// Uri). BAD_REQUEST means the file can't be used as an image.
      */
     void uploadImage(@NonNull Uri image, @NonNull ApiCallback<ImageUploadResponse> callback);
 }
