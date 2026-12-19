@@ -1,4 +1,4 @@
-package com.shayanalejandra.nouri.ui.restaurant.home;
+package com.shayanalejandra.nouri.ui.restaurant.shell;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
@@ -13,9 +13,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.NavigationUI;
 
 import com.bumptech.glide.Glide;
 import com.shayanalejandra.nouri.AppContainer;
@@ -24,43 +26,46 @@ import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantResponse;
 import com.shayanalejandra.nouri.data.restaurant.RestaurantStatus;
 import com.shayanalejandra.nouri.data.shared.Image;
-import com.shayanalejandra.nouri.databinding.FragmentRestaurantHomeBinding;
+import com.shayanalejandra.nouri.databinding.FragmentRestaurantShellBinding;
 import com.shayanalejandra.nouri.ui.common.Toaster;
 import com.shayanalejandra.nouri.ui.notification.NotificationButton;
 import com.shayanalejandra.nouri.ui.notification.NotificationTapViewModel;
 
 /**
- * The restaurant's base screen, shown after login or profile setup. For now: the restaurant's
- * name, logo and category, the bell (notifications) with its unread count, and where the admin's
- * review is at (pending, approved, rejected, suspended). Branches, postings and orders get added later.
+ * The restaurant's base screen, shown after login or profile setup: who's signed in and the bell
+ * (notifications) on top, the current tab, and the bottom menu (Orders, Postings, Branches, Account).
+ * Until the restaurant is approved, a card over the tabs says where the admin's review is at.
  *
- * It's also where notifications start for a signed-in restaurant, like ClientShellFragment for
- * clients: it registers the phone for push notifications, asks for the permission to show them
- * (Android 13+), and handles a tapped push (NotificationTapViewModel, filled by MainActivity).
- * Draws RestaurantHomeUiState and forwards what the user does to RestaurantHomeViewModel.
+ * The tabs are shown by this fragment's own NavHostFragment (nav_restaurant_tabs.xml), and
+ * NavigationUI links the menu to it, like in ClientShellFragment.
+ *
+ * It's also where notifications start for a signed-in restaurant: it registers the phone for push
+ * notifications, asks for the permission to show them (Android 13+), and handles a tapped push
+ * (NotificationTapViewModel, filled by MainActivity).
+ * Draws RestaurantShellUiState and forwards what the user does to RestaurantShellViewModel.
  */
-public class RestaurantHomeFragment extends Fragment {
+public class RestaurantShellFragment extends Fragment {
 
-    private FragmentRestaurantHomeBinding binding;
-    private RestaurantHomeViewModel viewModel;
+    private FragmentRestaurantShellBinding binding;
+    private RestaurantShellViewModel viewModel;
 
     /** Android 13+ asks the user before an app can show notifications. The answer needs no handling:
      *  without it, Android simply doesn't show them (the bell's list still has everything). */
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
-    public RestaurantHomeFragment() {
-        super(R.layout.fragment_restaurant_home);
+    public RestaurantShellFragment() {
+        super(R.layout.fragment_restaurant_shell);
     }
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         AppContainer container = ((NouriApplication) requireActivity().getApplication()).getContainer();
-        viewModel = new ViewModelProvider(this, new RestaurantHomeViewModel.Factory(
+        viewModel = new ViewModelProvider(this, new RestaurantShellViewModel.Factory(
                 container.getRestaurantRepository(), container.getNotificationRepository(),
-                container.getDeviceRepository(), container.getAuthRepository()))
-                .get(RestaurantHomeViewModel.class);
+                container.getDeviceRepository()))
+                .get(RestaurantShellViewModel.class);
 
         // Once per screen, not each time its view comes back.
         viewModel.registerDevice();
@@ -69,12 +74,20 @@ public class RestaurantHomeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        binding = FragmentRestaurantHomeBinding.bind(view);
+        binding = FragmentRestaurantShellBinding.bind(view);
 
-        // User actions → ViewModel
-        binding.signOutButton.setOnClickListener(v -> viewModel.signOut());
+        // The NavHostFragment declared in the layout is a child of this fragment.
+        NavHostFragment tabsHost = (NavHostFragment) getChildFragmentManager()
+                .findFragmentById(R.id.restaurant_nav_host);
+        if (tabsHost != null) {
+            NavigationUI.setupWithNavController(binding.bottomNav, tabsHost.getNavController());
+        }
+        // MainActivity already pads the whole screen for the system bars. Without this, the bottom
+        // menu would add the navigation bar's height a second time, under its icons.
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav, (v, insets) -> insets);
+
         binding.notificationButton.notificationIcon.setOnClickListener(v ->
-                NavHostFragment.findNavController(this).navigate(R.id.action_restaurant_home_to_notifications));
+                NavHostFragment.findNavController(this).navigate(R.id.action_restaurant_shell_to_notifications));
 
         // State → screen
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
@@ -96,9 +109,8 @@ public class RestaurantHomeFragment extends Fragment {
         viewModel.refresh();
     }
 
-    private void render(RestaurantHomeUiState state) {
+    private void render(RestaurantShellUiState state) {
         binding.progress.setVisibility(state.loading ? View.VISIBLE : View.INVISIBLE);
-        binding.signOutButton.setEnabled(!state.signedOut);
         NotificationButton.render(binding.notificationButton, state.unreadCount);
 
         binding.category.setVisibility(state.categoryName == null ? View.GONE : View.VISIBLE);
@@ -108,10 +120,6 @@ public class RestaurantHomeFragment extends Fragment {
         if (state.message != null) {
             Toaster.show(binding.getRoot(), state.message);
             viewModel.onMessageShown();
-        }
-        if (state.signedOut) {
-            viewModel.onSignedOutHandled();
-            NavHostFragment.findNavController(this).navigate(R.id.action_restaurant_home_to_login);
         }
     }
 
@@ -127,8 +135,10 @@ public class RestaurantHomeFragment extends Fragment {
                 .into(binding.logo);
 
         RestaurantStatus status = restaurant.getStatus();
-        binding.statusCard.setVisibility(status == null ? View.GONE : View.VISIBLE);
-        if (status == null) return;
+        // Approved: nothing left to say, so the tabs get the space.
+        boolean showStatus = status != null && status != RestaurantStatus.APPROVED;
+        binding.statusCard.setVisibility(showStatus ? View.VISIBLE : View.GONE);
+        if (!showStatus) return;
         binding.status.setText(statusText(status));
         binding.status.setTextColor(ContextCompat.getColor(requireContext(), statusColor(status)));
         binding.statusDetails.setText(statusDetails(status));
@@ -144,7 +154,6 @@ public class RestaurantHomeFragment extends Fragment {
     @StringRes
     private static int statusText(@NonNull RestaurantStatus status) {
         switch (status) {
-            case APPROVED: return R.string.restaurant_status_approved;
             case REJECTED: return R.string.restaurant_status_rejected;
             case SUSPENDED: return R.string.restaurant_status_suspended;
             case PENDING:
@@ -155,7 +164,6 @@ public class RestaurantHomeFragment extends Fragment {
     @StringRes
     private static int statusDetails(@NonNull RestaurantStatus status) {
         switch (status) {
-            case APPROVED: return R.string.restaurant_status_approved_details;
             case REJECTED: return R.string.restaurant_status_rejected_details;
             case SUSPENDED: return R.string.restaurant_status_suspended_details;
             case PENDING:
@@ -163,11 +171,10 @@ public class RestaurantHomeFragment extends Fragment {
         }
     }
 
-    /** Our color tokens (colors.xml): green when live, amber while waiting, red when refused. */
+    /** Our color tokens (colors.xml): amber while waiting, red when refused. */
     @ColorRes
     private static int statusColor(@NonNull RestaurantStatus status) {
         switch (status) {
-            case APPROVED: return R.color.primary;
             case REJECTED:
             case SUSPENDED: return R.color.destructive;
             case PENDING:

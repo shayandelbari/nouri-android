@@ -15,7 +15,7 @@ import com.shayanalejandra.nouri.ui.notification.NotificationInbox;
 import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
 
 /**
- * The restaurant's notifications (the bell on its home): new orders and the admin's answers, newest
+ * The restaurant's notifications (the bell on its base screen): new orders and the admin's answers, newest
  * first. The list itself is NotificationInbox, shared with clients.
  */
 public class RestaurantNotificationsFragment extends Fragment {
@@ -31,13 +31,13 @@ public class RestaurantNotificationsFragment extends Fragment {
     }
 
     /**
-     * RESTAURANT (approved, rejected, suspended): back to the home, which shows the status and the
-     * reason, like on the web. The others are only marked as read.
+     * RESTAURANT (approved, rejected, suspended): back to the shell, which shows the status and
+     * the reason until it's approved. The others are only marked as read.
      * TODO: ORDER opens the order's page, once it exists.
      */
     private void open(@NonNull NotificationListItem item) {
         if (item.targetType == NotificationTargetType.RESTAURANT) {
-            NavHostFragment.findNavController(this).popBackStack(R.id.restaurantHomeFragment, false);
+            NavHostFragment.findNavController(this).popBackStack(R.id.restaurantShellFragment, false);
         }
     }
 }

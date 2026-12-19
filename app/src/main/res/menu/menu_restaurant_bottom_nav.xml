@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The restaurant's bottom menu (RestaurantShellFragment). Each item's id is the id of the tab's
+     screen in nav_restaurant_tabs.xml: that's how NavigationUI knows which screen an item opens. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/restaurantOrdersFragment"
+        android:icon="@drawable/ic_list"
+        android:title="@string/restaurant_tab_orders" />
+    <item
+        android:id="@+id/restaurantPostingsFragment"
+        android:icon="@drawable/ic_tag"
+        android:title="@string/restaurant_tab_postings" />
+    <item
+        android:id="@+id/restaurantBranchesFragment"
+        android:icon="@drawable/ic_pin"
+        android:title="@string/restaurant_tab_branches" />
+    <item
+        android:id="@+id/restaurantAccountFragment"
+        android:icon="@drawable/ic_user"
+        android:title="@string/restaurant_tab_account" />
+</menu>

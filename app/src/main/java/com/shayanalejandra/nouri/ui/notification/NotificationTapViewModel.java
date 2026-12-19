@@ -10,7 +10,7 @@ import androidx.lifecycle.ViewModel;
  * Holds a tapped push notification until a screen can open what it points to. It belongs to
  * MainActivity (new ViewModelProvider(requireActivity())), so it survives the login screen: when
  * the app was closed, the tap arrives before the user is signed in, and the client shell (or the
- * restaurant home) handles it once it's shown. No Factory needed: it has no constructor arguments.
+ * restaurant shell) handles it once it's shown. No Factory needed: it has no constructor arguments.
  */
 public class NotificationTapViewModel extends ViewModel {
 

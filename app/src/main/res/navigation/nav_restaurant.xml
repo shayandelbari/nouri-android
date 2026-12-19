@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The restaurant's part of the app, once its profile exists. For now the home and the notifications;
-     branches, postings and orders get added here later. All of these are restaurant-only screens.
-     Same idea as nav_client.xml. -->
+<!-- The restaurant's part of the app, once its profile exists. The shell with the bottom menu, and
+     the full screens opened from it, which cover the menu. The tabs inside the shell are in
+     nav_restaurant_tabs.xml. All of these are restaurant-only screens. Same idea as nav_client.xml. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_restaurant"
-    app:startDestination="@id/restaurantHomeFragment">
+    app:startDestination="@id/restaurantShellFragment">
 
     <fragment
-        android:id="@+id/restaurantHomeFragment"
-        android:name="com.shayanalejandra.nouri.ui.restaurant.home.RestaurantHomeFragment"
-        tools:layout="@layout/fragment_restaurant_home">
-        <!-- Signed out: clear the back stack, so Back on login exits the app. -->
+        android:id="@+id/restaurantShellFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.shell.RestaurantShellFragment"
+        tools:layout="@layout/fragment_restaurant_shell">
+        <!-- Signed out: clear the back stack, so Back on login exits the app.
+             Used from the Account tab through the app's main NavController. -->
         <action
-            android:id="@+id/action_restaurant_home_to_login"
+            android:id="@+id/action_restaurant_shell_to_login"
             app:destination="@id/loginFragment"
             app:popUpTo="@id/nav_main"
             app:popUpToInclusive="true" />
         <!-- The bell. -->
         <action
-            android:id="@+id/action_restaurant_home_to_notifications"
+            android:id="@+id/action_restaurant_shell_to_notifications"
             app:destination="@id/restaurantNotificationsFragment" />
     </fragment>
 
-    <!-- The notifications (the bell). Back returns to the home. -->
+    <!-- The notifications (the bell). Back returns to the shell. -->
     <fragment
         android:id="@+id/restaurantNotificationsFragment"
         android:name="com.shayanalejandra.nouri.ui.restaurant.notifications.RestaurantNotificationsFragment"

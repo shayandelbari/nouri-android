@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tabs of the restaurant's bottom menu, shown inside RestaurantShellFragment. Not included in
+     nav_main.xml: the shell has its own NavHostFragment for this graph. The ids of the four tab
+     screens match the items in menu/menu_restaurant_bottom_nav.xml. Orders come first: a paid order
+     has to be handed over within 30 minutes. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_restaurant_tabs"
+    app:startDestination="@id/restaurantOrdersFragment">
+
+    <fragment
+        android:id="@+id/restaurantOrdersFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.shell.RestaurantPlaceholderFragment"
+        tools:layout="@layout/fragment_restaurant_placeholder">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/restaurant_tab_orders"
+            app:argType="reference" />
+        <argument
+            android:name="text"
+            android:defaultValue="@string/restaurant_orders_soon"
+            app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/restaurantPostingsFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.shell.RestaurantPlaceholderFragment"
+        tools:layout="@layout/fragment_restaurant_placeholder">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/restaurant_tab_postings"
+            app:argType="reference" />
+        <argument
+            android:name="text"
+            android:defaultValue="@string/restaurant_postings_soon"
+            app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/restaurantBranchesFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.shell.RestaurantPlaceholderFragment"
+        tools:layout="@layout/fragment_restaurant_placeholder">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/restaurant_tab_branches"
+            app:argType="reference" />
+        <argument
+            android:name="text"
+            android:defaultValue="@string/restaurant_branches_soon"
+            app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/restaurantAccountFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.account.RestaurantAccountFragment"
+        tools:layout="@layout/fragment_restaurant_account" />
+</navigation>

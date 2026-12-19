@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The restaurant's home (RestaurantHomeFragment): who's signed in, the bell, and where the
-     admin's review is at. -->
+<!-- The restaurant's base screen (RestaurantShellFragment): who's signed in and the bell, the
+     admin's review until it's approved, the current tab, and the bottom menu.
+     The tabs and how they connect are in res/navigation/nav_restaurant_tabs.xml. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -67,7 +68,7 @@
         android:visibility="invisible" />
 
     <!-- The admin's review: the status in its color, what it means, and the admin's reason.
-         GONE until the profile loaded. -->
+         GONE until the profile loaded, and once approved. -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/status_card"
         android:layout_width="match_parent"
@@ -108,13 +109,20 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- TODO: moves to the Account tab once the bottom menu exists. -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/sign_out_button"
-        style="?attr/materialButtonOutlinedStyle"
+    <!-- The shell's own NavHostFragment. defaultNavHost: Back first goes back inside the tabs
+         (e.g. from Branches to Orders), and only then leaves the app. -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/restaurant_nav_host"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_restaurant_tabs" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="24dp"
-        android:text="@string/action_sign_out" />
+        app:menu="@menu/menu_restaurant_bottom_nav" />
 </LinearLayout>

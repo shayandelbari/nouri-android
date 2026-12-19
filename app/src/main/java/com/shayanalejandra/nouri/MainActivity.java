@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * Keeps the tap for the signed-in user's base screen: the client shell (ClientShellFragment opens
-     * what it points to) or the restaurant home (RestaurantHomeFragment). If a screen covers it (a
+     * what it points to) or the restaurant shell (RestaurantShellFragment). If a screen covers it (a
      * branch page, the cart...), goes back to it so it can do it now. Before sign-in neither is in
      * the back stack: nothing to go back to, the tap is handled after login.
      */
@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
         // popBackStack does nothing (returns false) when that screen isn't in the back stack, so
         // only the signed-in role's one is affected.
         if (!navController.popBackStack(R.id.clientShellFragment, false)) {
-            navController.popBackStack(R.id.restaurantHomeFragment, false);
+            navController.popBackStack(R.id.restaurantShellFragment, false);
         }
     }
 }

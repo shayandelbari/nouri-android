@@ -1,4 +1,4 @@
-package com.shayanalejandra.nouri.ui.restaurant.home;
+package com.shayanalejandra.nouri.ui.restaurant.shell;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -7,7 +7,6 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.notification.DeviceRepository;
 import com.shayanalejandra.nouri.data.notification.NotificationRepository;
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
@@ -24,20 +23,18 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The restaurant home's logic and state:
+ * The restaurant shell's logic and state:
  * - the restaurant's profile and where the admin's review is at (GET /api/restaurants/me);
  * - how many notifications are unread, for the bell (GET /api/me/notifications/unread-count);
- * - push notifications: registers this phone, like ClientShellViewModel does for clients;
- * - signing out, like ClientAccountViewModel.
+ * - push notifications: registers this phone, like ClientShellViewModel does for clients.
  */
-public class RestaurantHomeViewModel extends ViewModel {
+public class RestaurantShellViewModel extends ViewModel {
 
     private final RestaurantRepository restaurantRepository;
     private final NotificationRepository notificationRepository;
     private final DeviceRepository deviceRepository;
-    private final AuthRepository authRepository;
-    private final MutableLiveData<RestaurantHomeUiState> state =
-            new MutableLiveData<>(RestaurantHomeUiState.idle());
+    private final MutableLiveData<RestaurantShellUiState> state =
+            new MutableLiveData<>(RestaurantShellUiState.idle());
 
     /** Requests still running; the progress bar shows while there's at least one. */
     private int pending;
@@ -46,26 +43,24 @@ public class RestaurantHomeViewModel extends ViewModel {
     /** Registered during this ViewModel's life (it outlives rotations): once is enough. */
     private boolean deviceRegistered;
 
-    public RestaurantHomeViewModel(@NonNull RestaurantRepository restaurantRepository,
+    public RestaurantShellViewModel(@NonNull RestaurantRepository restaurantRepository,
                                    @NonNull NotificationRepository notificationRepository,
-                                   @NonNull DeviceRepository deviceRepository,
-                                   @NonNull AuthRepository authRepository) {
+                                   @NonNull DeviceRepository deviceRepository) {
         this.restaurantRepository = restaurantRepository;
         this.notificationRepository = notificationRepository;
         this.deviceRepository = deviceRepository;
-        this.authRepository = authRepository;
     }
 
     @NonNull
-    public LiveData<RestaurantHomeUiState> getState() {
+    public LiveData<RestaurantShellUiState> getState() {
         return state;
     }
 
     /** The current state; never null, since the LiveData starts with idle(). */
     @NonNull
-    private RestaurantHomeUiState current() {
-        RestaurantHomeUiState current = state.getValue();
-        return current == null ? RestaurantHomeUiState.idle() : current;
+    private RestaurantShellUiState current() {
+        RestaurantShellUiState current = state.getValue();
+        return current == null ? RestaurantShellUiState.idle() : current;
     }
 
     /** Help functions: a request starts or ends (it shows or hides the progress bar). */
@@ -168,7 +163,7 @@ public class RestaurantHomeViewModel extends ViewModel {
 
     /**
      * PUT /api/me/devices/{id}: this phone gets the restaurant's push notifications from now on.
-     * Called each time the home is created; repeating it is harmless on the server.
+     * Called each time the shell is created; repeating it is harmless on the server.
      */
     public void registerDevice() {
         if (deviceRegistered) return;
@@ -180,36 +175,10 @@ public class RestaurantHomeViewModel extends ViewModel {
 
             @Override
             public void onError(@NonNull ApiError error) {
-                // Try again next time the home is created (e.g. next sign-in).
+                // Try again next time the shell is created (e.g. next sign-in).
                 deviceRegistered = false;
             }
         });
-    }
-
-    /**
-     * Stops this phone's push notifications first (the request needs the user's token, so it must
-     * come before signing out), then signs out. Same as ClientAccountViewModel.signOut().
-     */
-    public void signOut() {
-        if (current().signedOut) return;   // ignore double taps
-        started();
-        deviceRepository.removeThisDevice(new ApiCallback<NoContent>() {
-            @Override
-            public void onSuccess(@NonNull NoContent result) {
-                finishSignOut();
-            }
-
-            @Override
-            public void onError(@NonNull ApiError error) {
-                finishSignOut();
-            }
-        });
-    }
-
-    private void finishSignOut() {
-        authRepository.signOut();
-        finished();
-        state.setValue(current().withSignedOut(true));
     }
 
     /** Called by the screen after showing the toast, so rotation doesn't show it again. */
@@ -219,15 +188,8 @@ public class RestaurantHomeViewModel extends ViewModel {
         }
     }
 
-    /** Called by the screen after it went back to login, so it doesn't go twice. */
-    public void onSignedOutHandled() {
-        if (current().signedOut) {
-            state.setValue(current().withSignedOut(false));
-        }
-    }
-
     /**
-     * Tells Android how to create a RestaurantHomeViewModel, since it needs repositories
+     * Tells Android how to create a RestaurantShellViewModel, since it needs repositories
      * in its constructor and Android only knows how to call empty constructors.
      */
     public static class Factory implements ViewModelProvider.Factory {
@@ -235,26 +197,23 @@ public class RestaurantHomeViewModel extends ViewModel {
         private final RestaurantRepository restaurantRepository;
         private final NotificationRepository notificationRepository;
         private final DeviceRepository deviceRepository;
-        private final AuthRepository authRepository;
 
         public Factory(@NonNull RestaurantRepository restaurantRepository,
                        @NonNull NotificationRepository notificationRepository,
-                       @NonNull DeviceRepository deviceRepository,
-                       @NonNull AuthRepository authRepository) {
+                       @NonNull DeviceRepository deviceRepository) {
             this.restaurantRepository = restaurantRepository;
             this.notificationRepository = notificationRepository;
             this.deviceRepository = deviceRepository;
-            this.authRepository = authRepository;
         }
 
         @NonNull
         @Override
         public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
-            if (!modelClass.isAssignableFrom(RestaurantHomeViewModel.class)) {
+            if (!modelClass.isAssignableFrom(RestaurantShellViewModel.class)) {
                 throw new IllegalArgumentException("Unknown ViewModel: " + modelClass);
             }
-            return modelClass.cast(new RestaurantHomeViewModel(restaurantRepository,
-                    notificationRepository, deviceRepository, authRepository));
+            return modelClass.cast(new RestaurantShellViewModel(restaurantRepository,
+                    notificationRepository, deviceRepository));
         }
     }
 }

@@ -18,12 +18,20 @@
     <string name="restaurant_category_unavailable">This category isn\'t available anymore. Choose another one.</string>
     <string name="restaurant_profile_created">Sent for review.</string>
 
-    <!-- Home -->
+    <!-- Bottom menu -->
+    <string name="restaurant_tab_orders">Orders</string>
+    <string name="restaurant_tab_postings">Postings</string>
+    <string name="restaurant_tab_branches">Branches</string>
+    <string name="restaurant_tab_account">Account</string>
+    <!-- Until those tabs are built (RestaurantPlaceholderFragment) -->
+    <string name="restaurant_orders_soon">This page isn\'t ready yet. Use the Nouri website for your orders.</string>
+    <string name="restaurant_postings_soon">This page isn\'t ready yet. Use the Nouri website to post food.</string>
+    <string name="restaurant_branches_soon">This page isn\'t ready yet. Use the Nouri website to manage your branches.</string>
+
+    <!-- The review card, until the restaurant is approved -->
     <!-- The review's status, then what it means for the restaurant. -->
     <string name="restaurant_status_pending">Waiting for approval</string>
     <string name="restaurant_status_pending_details">An admin is reviewing your restaurant. You\'ll get a notification once it\'s done.</string>
-    <string name="restaurant_status_approved">Approved</string>
-    <string name="restaurant_status_approved_details">Your restaurant is live. Clients can see it on Nouri.</string>
     <string name="restaurant_status_rejected">Not approved</string>
     <string name="restaurant_status_rejected_details">An admin didn\'t approve your restaurant.</string>
     <string name="restaurant_status_suspended">Suspended</string>
