@@ -79,7 +79,7 @@ public class RestaurantPostingFormViewModel extends ViewModel {
     private final Set<Allergen> mayContain = EnumSet.noneOf(Allergen.class);
     private final Set<String> tagIds = new LinkedHashSet<>();
 
-    /** The photo that's already on the server, and its path there (see RestaurantProfileSetupViewModel). */
+    /** The photo that's already on the server, and its path there (see RestaurantProfileViewModel). */
     @Nullable private Uri uploadedPhoto;
     @Nullable private String uploadedPhotoPath;
 

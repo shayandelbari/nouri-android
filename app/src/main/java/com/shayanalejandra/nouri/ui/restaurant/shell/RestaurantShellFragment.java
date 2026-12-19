@@ -16,6 +16,8 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
@@ -91,6 +93,14 @@ public class RestaurantShellFragment extends Fragment {
         binding.notificationButton.notificationIcon.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_restaurant_shell_to_notifications));
 
+        binding.resubmitButton.setOnClickListener(v -> {
+            NavController nav = NavHostFragment.findNavController(this);
+            // A second, very quick tap: the first one is already opening the form.
+            NavDestination current = nav.getCurrentDestination();
+            if (current == null || current.getId() != R.id.restaurantShellFragment) return;
+            nav.navigate(R.id.action_restaurant_shell_to_profile);
+        });
+
         // State → screen
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
 
@@ -156,6 +166,8 @@ public class RestaurantShellFragment extends Fragment {
         binding.status.setText(statusText(status));
         binding.status.setTextColor(ContextCompat.getColor(requireContext(), statusColor(status)));
         binding.statusDetails.setText(statusDetails(status));
+
+        binding.resubmitButton.setVisibility(status == RestaurantStatus.REJECTED ? View.VISIBLE : View.GONE);
 
         // The admin's reason, only for the statuses that have one.
         String reason = restaurant.getStatusReason();

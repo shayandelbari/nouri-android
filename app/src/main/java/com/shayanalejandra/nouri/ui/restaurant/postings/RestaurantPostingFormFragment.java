@@ -69,7 +69,7 @@ public class RestaurantPostingFormFragment extends Fragment {
     @Nullable private List<FoodCategoryResponse> shownCategories;
     @Nullable private Uri shownPhoto;
 
-    /** The phone's photo picker, images only. See RestaurantProfileSetupFragment. */
+    /** The phone's photo picker, images only. See RestaurantProfileForm. */
     private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(),
                     uri -> viewModel.selectPhoto(uri));

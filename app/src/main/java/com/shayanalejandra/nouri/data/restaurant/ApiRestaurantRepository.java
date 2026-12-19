@@ -34,6 +34,11 @@ public class ApiRestaurantRepository implements RestaurantRepository {
     }
 
     @Override
+    public void updateProfile(@NonNull RestaurantRequest request, @NonNull ApiCallback<RestaurantResponse> callback) {
+        apiCalls.enqueue(api.updateMyRestaurant(request), callback);
+    }
+
+    @Override
     public void getApprovedRestaurants(@NonNull ApiCallback<List<RestaurantResponse>> callback) {
         apiCalls.enqueue(api.getApprovedRestaurants(), callback);
     }

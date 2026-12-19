@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Body of POST /api/restaurants/me. Matches the backend's RestaurantRequest.
+ * Body of POST and PUT /api/restaurants/me. Matches the backend's RestaurantRequest.
  * No id: the server takes it from the ID token. Gson leaves null fields out of the JSON.
  */
 public final class RestaurantRequest {

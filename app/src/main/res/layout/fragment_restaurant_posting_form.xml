@@ -163,7 +163,7 @@
                     android:textColor="?attr/colorError"
                     android:visibility="gone" />
 
-                <!-- A dropdown of the admin's categories. See fragment_restaurant_profile_setup.xml. -->
+                <!-- A dropdown of the admin's categories. See view_restaurant_profile_form.xml. -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/category_layout"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"

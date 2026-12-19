@@ -12,7 +12,7 @@ import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiError;
 import com.shayanalejandra.nouri.data.remote.NoContent;
 
-/** The restaurant Account tab's logic and state: signing out, for now. */
+/** The restaurant Account tab's logic and state: signing out. */
 public class RestaurantAccountViewModel extends ViewModel {
 
     private final AuthRepository authRepository;

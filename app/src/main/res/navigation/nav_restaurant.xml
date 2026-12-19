@@ -23,6 +23,10 @@
         <action
             android:id="@+id/action_restaurant_shell_to_notifications"
             app:destination="@id/restaurantNotificationsFragment" />
+        <!-- From the Account tab, or the "Not approved" card. -->
+        <action
+            android:id="@+id/action_restaurant_shell_to_profile"
+            app:destination="@id/restaurantProfileFragment" />
         <!-- From the Orders tab, or a tapped "New order" push. -->
         <action
             android:id="@+id/action_restaurant_shell_to_order"
@@ -49,6 +53,12 @@
             android:id="@+id/action_restaurant_notifications_to_order"
             app:destination="@id/restaurantOrderFragment" />
     </fragment>
+
+    <!-- The restaurant's profile form. Back returns to the shell. -->
+    <fragment
+        android:id="@+id/restaurantProfileFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.profile.RestaurantProfileFragment"
+        tools:layout="@layout/fragment_restaurant_profile" />
 
     <!-- One order. Open it with RestaurantOrderFragment.args(). Back returns to where it was opened from. -->
     <fragment

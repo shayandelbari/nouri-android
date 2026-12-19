@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 
 import com.shayanalejandra.nouri.AppContainer;
@@ -15,8 +17,8 @@ import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.databinding.FragmentRestaurantAccountBinding;
 
 /**
- * The restaurant Account tab (person in the bottom menu): sign out, for now.
- * TODO: editing the restaurant's profile.
+ * The restaurant Account tab (person in the bottom menu): edit the restaurant's profile, or sign out.
+ * Its name and logo are already in the shell's top bar.
  */
 public class RestaurantAccountFragment extends Fragment {
 
@@ -33,10 +35,12 @@ public class RestaurantAccountFragment extends Fragment {
                 new RestaurantAccountViewModel.Factory(container.getAuthRepository(), container.getDeviceRepository()))
                 .get(RestaurantAccountViewModel.class);
 
+        binding.editProfileButton.setOnClickListener(v -> openProfile());
         binding.signOutButton.setOnClickListener(v -> viewModel.signOut());
 
         viewModel.getState().observe(getViewLifecycleOwner(), state -> {
             binding.progress.setVisibility(state.loading ? View.VISIBLE : View.INVISIBLE);
+            binding.editProfileButton.setEnabled(!state.loading);
             binding.signOutButton.setEnabled(!state.loading);
             if (state.signedOut) {
                 viewModel.onSignedOutHandled();
@@ -46,5 +50,14 @@ public class RestaurantAccountFragment extends Fragment {
                         .navigate(R.id.action_restaurant_shell_to_login);
             }
         });
+    }
+
+    /** The form covers the bottom menu, so it's opened by the app's main NavController. */
+    private void openProfile() {
+        NavController main = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment);
+        // A second, very quick tap: the first one is already opening the form.
+        NavDestination current = main.getCurrentDestination();
+        if (current == null || current.getId() != R.id.restaurantShellFragment) return;
+        main.navigate(R.id.action_restaurant_shell_to_profile);
     }
 }

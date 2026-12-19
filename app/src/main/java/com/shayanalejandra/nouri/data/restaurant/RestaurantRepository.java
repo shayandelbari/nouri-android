@@ -24,6 +24,12 @@ public interface RestaurantRepository {
     /** GET /api/restaurants/me. NOT_FOUND means the restaurant never created its profile. */
     void getProfile(@NonNull ApiCallback<RestaurantResponse> callback);
 
+    /**
+     * PUT /api/restaurants/me: replaces the profile. For a REJECTED restaurant it's also resubmitting: it
+     * becomes PENDING again. CONFLICT: the category was deactivated.
+     */
+    void updateProfile(@NonNull RestaurantRequest request, @NonNull ApiCallback<RestaurantResponse> callback);
+
     /** GET /api/restaurants: every APPROVED restaurant. */
     void getApprovedRestaurants(@NonNull ApiCallback<List<RestaurantResponse>> callback);
 

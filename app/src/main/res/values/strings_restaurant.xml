@@ -18,6 +18,11 @@
     <string name="restaurant_category_unavailable">This category isn\'t available anymore. Choose another one.</string>
     <string name="restaurant_profile_created">Sent for review.</string>
 
+    <!-- Editing the profile (Account tab), or fixing it after it wasn't approved -->
+    <string name="restaurant_profile_rejected_hint">Fix this below, and we\'ll review your restaurant again.</string>
+    <string name="action_resubmit">Resubmit for review</string>
+    <string name="action_fix_and_resubmit">Fix and resubmit</string>
+
     <!-- Bottom menu -->
     <string name="restaurant_tab_orders">Orders</string>
     <string name="restaurant_tab_postings">Postings</string>

@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Restaurant onboarding, step 2: the restaurant profile (RestaurantProfileSetupFragment). Comes
      right after the account is created, or after login while the profile is still missing.
-     Same layout as fragment_client_profile_setup.xml, with the fields written here since no other
-     screen uses them yet. -->
+     Same layout as fragment_client_profile_setup.xml. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -30,124 +28,12 @@
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/name_layout"
+        <!-- The id gives the binding a field (binding.profileForm) for the included layout. -->
+        <include
+            android:id="@+id/profile_form"
+            layout="@layout/view_restaurant_profile_form"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:hint="@string/field_restaurant_name">
-
-            <!-- maxLength: the same limit as the web form. -->
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/name_input"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:imeOptions="actionNext"
-                android:inputType="text|textCapWords"
-                android:maxLength="100" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/phone_layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/field_restaurant_phone">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/phone_input"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autofillHints="phone"
-                android:imeOptions="actionDone"
-                android:inputType="phone" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Not typed: a dropdown of the admin's categories (RestaurantProfileSetupFragment fills
-             it). inputType="none" keeps the keyboard closed. saveEnabled="false": after a rotation
-             the ViewModel's state shows the picked one again, not Android's saved text. -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/category_layout"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="@string/field_restaurant_category">
-
-            <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                android:id="@+id/category_input"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="none"
-                android:saveEnabled="false" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/restaurant_logo_title"
-            android:textAppearance="?attr/textAppearanceTitleMedium" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/restaurant_logo_hint"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant" />
-
-        <!-- The picked logo's preview (the placeholder until one is picked), and the button that
-             opens the phone's photo picker. -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/logo"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop"
-                android:src="@drawable/bg_logo_placeholder"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Nouri.Medium" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/choose_logo_button"
-                style="?attr/materialButtonOutlinedStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="@string/action_choose_logo" />
-        </LinearLayout>
-
-        <!-- "Required" when saving without a logo. GONE otherwise. -->
-        <TextView
-            android:id="@+id/logo_error"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="?attr/colorError"
-            android:visibility="gone" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/save_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/action_save_profile_and_continue" />
-
-        <!-- INVISIBLE (not GONE) keeps its space, so the layout doesn't jump when it appears. -->
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/progress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:indeterminate="true"
-            android:visibility="invisible" />
+            android:layout_marginTop="32dp" />
     </LinearLayout>
 </ScrollView>

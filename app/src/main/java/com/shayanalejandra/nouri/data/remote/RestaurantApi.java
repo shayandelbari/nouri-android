@@ -44,6 +44,13 @@ public interface RestaurantApi {
     @GET("api/restaurants/me")
     Call<RestaurantResponse> getMyRestaurant();
 
+    /**
+     * Replaces the caller's profile. A REJECTED restaurant goes back to PENDING, so the admins review it
+     * again. 409 if the category was deactivated.
+     */
+    @PUT("api/restaurants/me")
+    Call<RestaurantResponse> updateMyRestaurant(@Body RestaurantRequest body);
+
     /** The active restaurant categories. */
     @GET("api/restaurant-categories")
     Call<List<RestaurantCategoryResponse>> getRestaurantCategories();
