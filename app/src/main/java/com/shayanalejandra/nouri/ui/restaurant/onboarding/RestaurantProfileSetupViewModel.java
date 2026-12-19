@@ -37,9 +37,6 @@ public class RestaurantProfileSetupViewModel extends ViewModel {
     private final MutableLiveData<RestaurantProfileSetupUiState> state =
             new MutableLiveData<>(RestaurantProfileSetupUiState.idle());
 
-    /** Id of the picked category, or null. The screen shows its name; the server needs the id. */
-    @Nullable private String categoryId;
-
     /**
      * The logo already uploaded, and its storage path. If creating the profile fails after the
      * upload worked, trying again reuses it instead of uploading the same file twice.
@@ -74,6 +71,9 @@ public class RestaurantProfileSetupViewModel extends ViewModel {
             @Override
             public void onSuccess(@NonNull List<RestaurantCategoryResponse> categories) {
                 state.setValue(current().withLoading(false).withCategories(categories));
+                if (categories.isEmpty()) {
+                    state.setValue(current().withMessage(UiMessage.warning(R.string.restaurant_categories_empty)));
+                }
             }
 
             @Override
@@ -95,8 +95,7 @@ public class RestaurantProfileSetupViewModel extends ViewModel {
     public void selectCategory(int position) {
         List<RestaurantCategoryResponse> categories = current().categories;
         if (position < 0 || position >= categories.size()) return;
-        categoryId = categories.get(position).getId();
-        state.setValue(current().withoutCategoryError());
+        state.setValue(current().withCategory(categories.get(position)));
     }
 
     /**
@@ -116,13 +115,13 @@ public class RestaurantProfileSetupViewModel extends ViewModel {
         // 1. Check the form locally first. The backend requires the name, the logo and the category.
         Integer nameError = name.isEmpty() ? Integer.valueOf(R.string.error_required) : null;
         Integer logoError = now.logo == null ? Integer.valueOf(R.string.error_required) : null;
-        Integer categoryError = categoryId == null ? Integer.valueOf(R.string.error_required) : null;
+        String category = now.category == null ? null : now.category.getId();
+        Integer categoryError = category == null ? Integer.valueOf(R.string.error_required) : null;
         state.setValue(now.withFieldErrors(nameError, logoError, categoryError));
         if (nameError != null || logoError != null || categoryError != null) return;
 
         // 2. Upload the logo (unless this one is already on the server), then create the profile.
         String phoneOrNull = emptyToNull(phone);
-        String category = categoryId;
         state.setValue(current().withLoading(true));
         if (now.logo.equals(uploadedLogo) && uploadedLogoPath != null) {
             createProfile(new RestaurantRequest(name, phoneOrNull, uploadedLogoPath, category));
@@ -148,7 +147,7 @@ public class RestaurantProfileSetupViewModel extends ViewModel {
 
             @Override
             public void onError(@NonNull ApiError error) {
-                // 400: the server refused the file (wrong type, or over 5 MB).
+                // 400: the file can't be used as an image.
                 int text = error == ApiError.BAD_REQUEST
                         ? R.string.restaurant_logo_rejected : ApiErrorMessages.of(error);
                 state.setValue(current().withLoading(false).withMessage(UiMessage.error(text)));
@@ -166,10 +165,34 @@ public class RestaurantProfileSetupViewModel extends ViewModel {
 
             @Override
             public void onError(@NonNull ApiError error) {
-                // 409: the profile already exists (an earlier try reached the server but the
-                // answer got lost). That's the result we wanted, like in ClientProfileViewModel.
                 if (error == ApiError.CONFLICT) {
-                    profileSent();
+                    checkConflict();
+                } else {
+                    state.setValue(current().withLoading(false)
+                            .withMessage(UiMessage.error(ApiErrorMessages.of(error))));
+                }
+            }
+        });
+    }
+
+    /**
+     * 409 has two causes: the profile already exists (an earlier try reached the server but the
+     * answer got lost), which is the result we wanted, or an admin just deactivated the category.
+     * Only asking for the profile tells them apart.
+     */
+    private void checkConflict() {
+        restaurantRepository.getProfile(new ApiCallback<RestaurantResponse>() {
+            @Override
+            public void onSuccess(@NonNull RestaurantResponse restaurant) {
+                profileSent();
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                if (error == ApiError.NOT_FOUND) {
+                    state.setValue(current().withCategory(null)
+                            .withFieldErrors(null, null, R.string.restaurant_category_unavailable));
+                    loadCategories();   // the list without it
                 } else {
                     state.setValue(current().withLoading(false)
                             .withMessage(UiMessage.error(ApiErrorMessages.of(error))));

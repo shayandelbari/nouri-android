@@ -37,12 +37,14 @@
             android:layout_marginTop="32dp"
             android:hint="@string/field_restaurant_name">
 
+            <!-- maxLength: the same limit as the web form. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/name_input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:imeOptions="actionNext"
-                android:inputType="text|textCapWords" />
+                android:inputType="text|textCapWords"
+                android:maxLength="100" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -62,7 +64,8 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Not typed: a dropdown of the admin's categories (RestaurantProfileSetupFragment fills
-             it). inputType="none" keeps the keyboard closed. -->
+             it). inputType="none" keeps the keyboard closed. saveEnabled="false": after a rotation
+             the ViewModel's state shows the picked one again, not Android's saved text. -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/category_layout"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
@@ -75,7 +78,8 @@
                 android:id="@+id/category_input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="none" />
+                android:inputType="none"
+                android:saveEnabled="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView

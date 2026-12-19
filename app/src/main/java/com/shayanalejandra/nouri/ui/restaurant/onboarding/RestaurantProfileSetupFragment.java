@@ -99,6 +99,9 @@ public class RestaurantProfileSetupFragment extends Fragment {
             binding.categoryInput.setSimpleItems(names);
         }
 
+        // false: only show the name. With true, the dropdown would filter its list by it.
+        binding.categoryInput.setText(state.category == null ? "" : state.category.getName(), false);
+
         // The picked logo, loaded from the phone by Glide like the restaurant logos elsewhere.
         if (!Objects.equals(state.logo, shownLogo)) {
             shownLogo = state.logo;

@@ -32,7 +32,7 @@ public interface RestaurantApi {
 
     /**
      * Creates the caller's restaurant profile; it starts PENDING until an admin reviews it.
-     * 201, or 409 if it already exists.
+     * 201, or 409 if it already exists or its category was deactivated.
      */
     @POST("api/restaurants/me")
     Call<RestaurantResponse> createMyRestaurant(@Body RestaurantRequest body);

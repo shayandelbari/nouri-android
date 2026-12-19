@@ -25,6 +25,9 @@ public final class RestaurantProfileSetupUiState {
     /** The admin's categories to pick from (GET /api/restaurant-categories), in the server's order. */
     @NonNull public final List<RestaurantCategoryResponse> categories;
 
+    /** The picked category, or null until one is picked. */
+    @Nullable public final RestaurantCategoryResponse category;
+
     /** The picked logo (a content:// Uri from the photo picker), to preview; null until one is picked. */
     @Nullable public final Uri logo;
 
@@ -41,11 +44,13 @@ public final class RestaurantProfileSetupUiState {
 
     private RestaurantProfileSetupUiState(boolean loading,
                                           @NonNull List<RestaurantCategoryResponse> categories,
+                                          @Nullable RestaurantCategoryResponse category,
                                           @Nullable Uri logo, @Nullable Integer nameError,
                                           @Nullable Integer logoError, @Nullable Integer categoryError,
                                           @Nullable UiMessage message, boolean saved) {
         this.loading = loading;
         this.categories = categories;
+        this.category = category;
         this.logo = logo;
         this.nameError = nameError;
         this.logoError = logoError;
@@ -55,47 +60,47 @@ public final class RestaurantProfileSetupUiState {
     }
 
     static RestaurantProfileSetupUiState idle() {
-        return new RestaurantProfileSetupUiState(false, Collections.emptyList(), null,
+        return new RestaurantProfileSetupUiState(false, Collections.emptyList(), null, null,
                 null, null, null, null, false);
     }
 
     RestaurantProfileSetupUiState withLoading(boolean loading) {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, logoError, categoryError, message, saved);
     }
 
     RestaurantProfileSetupUiState withCategories(@NonNull List<RestaurantCategoryResponse> categories) {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, logoError, categoryError, message, saved);
     }
 
     /** A new logo was picked: its error goes away. */
     RestaurantProfileSetupUiState withLogo(@NonNull Uri logo) {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, null, categoryError, message, saved);
     }
 
     /** All three field errors at once, as the form check found them (null: that field is fine). */
     RestaurantProfileSetupUiState withFieldErrors(@Nullable Integer nameError, @Nullable Integer logoError,
                                                   @Nullable Integer categoryError) {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, logoError, categoryError, message, saved);
     }
 
-    /** A category was picked: its error goes away. */
-    RestaurantProfileSetupUiState withoutCategoryError() {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+    /** A category was picked (its error goes away), or null to pick another one. */
+    RestaurantProfileSetupUiState withCategory(@Nullable RestaurantCategoryResponse category) {
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, logoError, null, message, saved);
     }
 
     /** null removes it, after the screen has shown it. */
     RestaurantProfileSetupUiState withMessage(@Nullable UiMessage message) {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, logoError, categoryError, message, saved);
     }
 
     RestaurantProfileSetupUiState withSaved(boolean saved) {
-        return new RestaurantProfileSetupUiState(loading, categories, logo,
+        return new RestaurantProfileSetupUiState(loading, categories, category, logo,
                 nameError, logoError, categoryError, message, saved);
     }
 }

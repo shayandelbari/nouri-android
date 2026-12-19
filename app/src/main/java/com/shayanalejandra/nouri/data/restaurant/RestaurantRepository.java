@@ -18,7 +18,7 @@ import java.util.List;
  */
 public interface RestaurantRepository {
 
-    /** POST /api/restaurants/me. CONFLICT means the profile already exists. */
+    /** POST /api/restaurants/me. CONFLICT: the profile already exists, or the category was deactivated. */
     void createProfile(@NonNull RestaurantRequest request, @NonNull ApiCallback<RestaurantResponse> callback);
 
     /** GET /api/restaurants/me. NOT_FOUND means the restaurant never created its profile. */
