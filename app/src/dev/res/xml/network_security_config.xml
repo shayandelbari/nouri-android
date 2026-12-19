@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Debug builds only: allow plain HTTP to the backend running on your computer.
+<!-- dev flavor only: allow plain HTTP to the backend running on your computer.
      Everything else stays HTTPS only. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />

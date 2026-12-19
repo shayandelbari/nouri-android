@@ -36,9 +36,14 @@ android {
         buildConfigField("String", "STRIPE_PUBLISHABLE_KEY", "\"$stripePublishableKey\"")
     }
 
-    buildTypes {
-        debug {
-            // Where the debug app finds the backend. Default: 10.0.2.2, the emulator's built-in
+    // Which backend the app talks to. Pick one in Android Studio: Build > Select Build Variant.
+    // A flavor is combined with a build type (debug / release), e.g. devDebug or productionDebug.
+    flavorDimensions += "backend"
+    productFlavors {
+        create("dev") {
+            dimension = "backend"
+            isDefault = true
+            // The backend running on your computer. Default: 10.0.2.2, the emulator's built-in
             // address for the computer it runs on. To use something else on YOUR machine only,
             // add a line to local.properties, e.g. for a real phone or when 10.0.2.2 times out:
             //     nouri.apiBaseUrl=http://localhost:8080/
@@ -46,9 +51,15 @@ android {
             val apiBaseUrl = localProperties.getProperty("nouri.apiBaseUrl", "http://10.0.2.2:8080/")
             buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         }
+        create("production") {
+            dimension = "backend"
+            // The deployed backend (Northflank). Ignores nouri.apiBaseUrl.
+            buildConfigField("String", "API_BASE_URL", "\"https://p01--nouri--886cdhd2sbwc.code.run/\"")
+        }
+    }
+
+    buildTypes {
         release {
-            // TODO: the deployed backend's address. .invalid is a reserved domain that never resolves.
-            buildConfigField("String", "API_BASE_URL", "\"https://api.nouri.invalid/\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
