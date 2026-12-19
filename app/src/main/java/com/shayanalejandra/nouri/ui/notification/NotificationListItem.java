@@ -10,8 +10,8 @@ import java.util.Objects;
 
 /**
  * One row of a notifications list, ready to draw. Built from a NotificationResponse with
- * {@link #from}. Shared by the client's notifications screen and the restaurant's home, which
- * both draw it with NotificationAdapter.
+ * {@link #from}. Shared by clients and restaurants (NotificationInbox), drawn with
+ * NotificationAdapter.
  */
 public final class NotificationListItem {
 

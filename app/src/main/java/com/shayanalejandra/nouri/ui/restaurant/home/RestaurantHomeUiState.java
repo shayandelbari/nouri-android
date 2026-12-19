@@ -5,13 +5,9 @@ import androidx.annotation.Nullable;
 
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantResponse;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
-import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
-
-import java.util.Collections;
-import java.util.List;
 
 /**
- * Everything the restaurant home needs to draw itself. Immutable, like ClientNotificationsUiState:
+ * Everything the restaurant home needs to draw itself. Immutable, like LoginUiState:
  * every change creates a new RestaurantHomeUiState through one of the with...() methods.
  */
 public final class RestaurantHomeUiState {
@@ -25,11 +21,8 @@ public final class RestaurantHomeUiState {
     /** The name of the restaurant's category, or null until it's known. */
     @Nullable public final String categoryName;
 
-    /** The newest notifications, newest first. */
-    @NonNull public final List<NotificationListItem> notifications;
-
-    /** True once the notifications loaded and there are none: show the "nothing yet" text. */
-    public final boolean empty;
+    /** Unread notifications, for the bell's badge. */
+    public final long unreadCount;
 
     /** A message to show once as a toast, or null. */
     @Nullable public final UiMessage message;
@@ -39,50 +32,48 @@ public final class RestaurantHomeUiState {
 
     private RestaurantHomeUiState(boolean loading, @Nullable RestaurantResponse restaurant,
                                   @Nullable String categoryName,
-                                  @NonNull List<NotificationListItem> notifications, boolean empty,
+                                  long unreadCount,
                                   @Nullable UiMessage message, boolean signedOut) {
         this.loading = loading;
         this.restaurant = restaurant;
         this.categoryName = categoryName;
-        this.notifications = notifications;
-        this.empty = empty;
+        this.unreadCount = unreadCount;
         this.message = message;
         this.signedOut = signedOut;
     }
 
     static RestaurantHomeUiState idle() {
-        return new RestaurantHomeUiState(false, null, null, Collections.emptyList(), false, null, false);
+        return new RestaurantHomeUiState(false, null, null, 0, null, false);
     }
 
     RestaurantHomeUiState withLoading(boolean loading) {
-        return new RestaurantHomeUiState(loading, restaurant, categoryName, notifications, empty,
+        return new RestaurantHomeUiState(loading, restaurant, categoryName, unreadCount,
                 message, signedOut);
     }
 
     RestaurantHomeUiState withRestaurant(@NonNull RestaurantResponse restaurant) {
-        return new RestaurantHomeUiState(loading, restaurant, categoryName, notifications, empty,
+        return new RestaurantHomeUiState(loading, restaurant, categoryName, unreadCount,
                 message, signedOut);
     }
 
     RestaurantHomeUiState withCategoryName(@Nullable String categoryName) {
-        return new RestaurantHomeUiState(loading, restaurant, categoryName, notifications, empty,
+        return new RestaurantHomeUiState(loading, restaurant, categoryName, unreadCount,
                 message, signedOut);
     }
 
-    /** The loaded rows; an empty list shows the "nothing yet" text. */
-    RestaurantHomeUiState withNotifications(@NonNull List<NotificationListItem> notifications) {
-        return new RestaurantHomeUiState(loading, restaurant, categoryName, notifications,
-                notifications.isEmpty(), message, signedOut);
+    RestaurantHomeUiState withUnreadCount(long unreadCount) {
+        return new RestaurantHomeUiState(loading, restaurant, categoryName, unreadCount,
+                message, signedOut);
     }
 
     /** null removes it, after the screen has shown it. */
     RestaurantHomeUiState withMessage(@Nullable UiMessage message) {
-        return new RestaurantHomeUiState(loading, restaurant, categoryName, notifications, empty,
+        return new RestaurantHomeUiState(loading, restaurant, categoryName, unreadCount,
                 message, signedOut);
     }
 
     RestaurantHomeUiState withSignedOut(boolean signedOut) {
-        return new RestaurantHomeUiState(loading, restaurant, categoryName, notifications, empty,
+        return new RestaurantHomeUiState(loading, restaurant, categoryName, unreadCount,
                 message, signedOut);
     }
 }

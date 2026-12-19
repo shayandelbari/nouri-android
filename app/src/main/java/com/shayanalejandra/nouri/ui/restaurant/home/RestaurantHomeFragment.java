@@ -26,13 +26,13 @@ import com.shayanalejandra.nouri.data.restaurant.RestaurantStatus;
 import com.shayanalejandra.nouri.data.shared.Image;
 import com.shayanalejandra.nouri.databinding.FragmentRestaurantHomeBinding;
 import com.shayanalejandra.nouri.ui.common.Toaster;
-import com.shayanalejandra.nouri.ui.notification.NotificationAdapter;
+import com.shayanalejandra.nouri.ui.notification.NotificationButton;
 import com.shayanalejandra.nouri.ui.notification.NotificationTapViewModel;
 
 /**
  * The restaurant's base screen, shown after login or profile setup. For now: the restaurant's
- * name, logo and category, where the admin's review is at (pending, approved, rejected, suspended),
- * and its newest notifications. Branches, postings and orders get added later.
+ * name, logo and category, the bell (notifications) with its unread count, and where the admin's
+ * review is at (pending, approved, rejected, suspended). Branches, postings and orders get added later.
  *
  * It's also where notifications start for a signed-in restaurant, like ClientShellFragment for
  * clients: it registers the phone for push notifications, asks for the permission to show them
@@ -43,10 +43,9 @@ public class RestaurantHomeFragment extends Fragment {
 
     private FragmentRestaurantHomeBinding binding;
     private RestaurantHomeViewModel viewModel;
-    private NotificationAdapter adapter;
 
     /** Android 13+ asks the user before an app can show notifications. The answer needs no handling:
-     *  without it, Android simply doesn't show them (the list here still has everything). */
+     *  without it, Android simply doesn't show them (the bell's list still has everything). */
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
@@ -74,9 +73,8 @@ public class RestaurantHomeFragment extends Fragment {
 
         // User actions → ViewModel
         binding.signOutButton.setOnClickListener(v -> viewModel.signOut());
-        binding.markAllReadButton.setOnClickListener(v -> viewModel.markAllRead());
-        adapter = new NotificationAdapter(item -> viewModel.open(item));
-        binding.notificationList.setAdapter(adapter);
+        binding.notificationButton.notificationIcon.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.action_restaurant_home_to_notifications));
 
         // State → screen
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
@@ -89,17 +87,19 @@ public class RestaurantHomeFragment extends Fragment {
             taps.onTapHandled();
             viewModel.openPush(tap.notificationId);
         });
+    }
 
-        // Shown again (e.g. back from the background): the admin may have answered since.
+    /** Also runs when the user comes back to the app: the admin may have answered since. */
+    @Override
+    public void onStart() {
+        super.onStart();
         viewModel.refresh();
     }
 
     private void render(RestaurantHomeUiState state) {
         binding.progress.setVisibility(state.loading ? View.VISIBLE : View.INVISIBLE);
         binding.signOutButton.setEnabled(!state.signedOut);
-        binding.markAllReadButton.setEnabled(!state.loading && !state.empty);
-        adapter.submitList(state.notifications);
-        binding.emptyText.setVisibility(state.empty ? View.VISIBLE : View.GONE);
+        NotificationButton.render(binding.notificationButton, state.unreadCount);
 
         binding.category.setVisibility(state.categoryName == null ? View.GONE : View.VISIBLE);
         binding.category.setText(state.categoryName);
@@ -186,9 +186,6 @@ public class RestaurantHomeFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        // The adapter holds views of this layout; let both go with it.
-        binding.notificationList.setAdapter(null);
         binding = null;
-        adapter = null;
     }
 }

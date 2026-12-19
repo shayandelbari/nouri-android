@@ -1,4 +1,4 @@
-package com.shayanalejandra.nouri.ui.client.notifications;
+package com.shayanalejandra.nouri.ui.notification;
 
 import android.view.View;
 
@@ -8,7 +8,8 @@ import com.shayanalejandra.nouri.R;
 import com.shayanalejandra.nouri.databinding.ViewNotificationButtonBinding;
 
 /**
- * The bell (view_notification_button.xml) in the Home tab's top bar: opens the notifications, with
+ * The bell (view_notification_button.xml) at the right end of a home screen's top bar, for clients and
+ * restaurants: opens the notifications, with
  * a badge counting the unread ones. Same idea as CartButton.
  */
 public final class NotificationButton {
@@ -22,6 +23,6 @@ public final class NotificationButton {
         button.notificationCount.setText(unread > 99 ? "99+" : String.valueOf(unread));
         int count = (int) Math.min(unread, Integer.MAX_VALUE);
         button.notificationIcon.setContentDescription(button.getRoot().getResources()
-                .getQuantityString(R.plurals.client_notifications_button_description, count, count));
+                .getQuantityString(R.plurals.notifications_button_description, count, count));
     }
 }

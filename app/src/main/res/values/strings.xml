@@ -31,6 +31,15 @@
     <string name="error_unknown">Something went wrong. Please try again.</string>
     <string name="error_session_expired">Your session expired. Please sign in again.</string>
 
+    <!-- The bell and the notifications screen, for clients and restaurants -->
+    <string name="action_open_notifications">Notifications</string>
+    <!-- The bell's description for screen readers, with the number of unread notifications. -->
+    <plurals name="notifications_button_description">
+        <item quantity="one">Notifications, %1$d unread</item>
+        <item quantity="other">Notifications, %1$d unread</item>
+    </plurals>
+    <string name="notifications_title">Notifications</string>
+
     <!-- Notification channels: the groups shown in the phone's settings (NotificationChannels). -->
     <string name="notification_channel_orders">Orders</string>
     <string name="notification_channel_updates">Updates</string>

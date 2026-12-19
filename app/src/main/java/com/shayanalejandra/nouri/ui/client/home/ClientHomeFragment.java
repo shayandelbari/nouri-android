@@ -19,8 +19,8 @@ import com.shayanalejandra.nouri.databinding.FragmentClientHomeBinding;
 import com.shayanalejandra.nouri.ui.client.branch.ClientBranchFragment;
 import com.shayanalejandra.nouri.ui.client.branch.PostingAdapter;
 import com.shayanalejandra.nouri.ui.client.cart.CartButton;
-import com.shayanalejandra.nouri.ui.client.notifications.NotificationButton;
 import com.shayanalejandra.nouri.ui.common.Toaster;
+import com.shayanalejandra.nouri.ui.notification.NotificationButton;
 
 /**
  * The client Home tab, the first thing a client sees: "Hi, {name}", the bell (notifications) and

@@ -189,13 +189,6 @@ Total %3$s</string>
     <string name="client_report_unavailable">This restaurant can\'t be reported right now.</string>
 
     <!-- Notifications (the bell on the Home tab) -->
-    <string name="action_open_notifications">Notifications</string>
-    <!-- The bell's description for screen readers, with the number of unread notifications. -->
-    <plurals name="client_notifications_button_description">
-        <item quantity="one">Notifications, %1$d unread</item>
-        <item quantity="other">Notifications, %1$d unread</item>
-    </plurals>
-    <string name="client_notifications_title">Notifications</string>
     <string name="client_notifications_empty">No notifications yet. Order news and new food from your favorites will show up here.</string>
 
     <!-- Profile tab -->

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The client's notifications (ClientNotificationsFragment), opened from the bell on the Home tab.
-     Covers the bottom menu: it's a screen of nav_client.xml, not a tab. Same top bar as the cart. -->
+<!-- The notifications, opened from the bell: ClientNotificationsFragment and
+     RestaurantNotificationsFragment, both wired up by NotificationInbox. Same top bar as the cart. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:text="@string/client_notifications_title"
+            android:text="@string/notifications_title"
             android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
         <com.google.android.material.button.MaterialButton
@@ -52,13 +52,13 @@
         android:indeterminate="true"
         android:visibility="invisible" />
 
-    <!-- Shown instead of the list when there are no notifications. -->
+    <!-- Shown instead of the list when there are no notifications. Each role has its own text. -->
     <TextView
         android:id="@+id/empty_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="24dp"
-        android:text="@string/client_notifications_empty"
+        tools:text="@string/client_notifications_empty"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:visibility="gone" />

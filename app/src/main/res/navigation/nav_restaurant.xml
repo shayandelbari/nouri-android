@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The restaurant's part of the app, once its profile exists. For now only the home screen;
+<!-- The restaurant's part of the app, once its profile exists. For now the home and the notifications;
      branches, postings and orders get added here later. All of these are restaurant-only screens.
      Same idea as nav_client.xml. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
@@ -18,5 +18,15 @@
             app:destination="@id/loginFragment"
             app:popUpTo="@id/nav_main"
             app:popUpToInclusive="true" />
+        <!-- The bell. -->
+        <action
+            android:id="@+id/action_restaurant_home_to_notifications"
+            app:destination="@id/restaurantNotificationsFragment" />
     </fragment>
+
+    <!-- The notifications (the bell). Back returns to the home. -->
+    <fragment
+        android:id="@+id/restaurantNotificationsFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.notifications.RestaurantNotificationsFragment"
+        tools:layout="@layout/fragment_notifications" />
 </navigation>

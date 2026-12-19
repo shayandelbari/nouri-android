@@ -13,9 +13,9 @@ import com.shayanalejandra.nouri.databinding.ItemNotificationBinding;
 import com.shayanalejandra.nouri.ui.common.Formats;
 
 /**
- * Draws a notifications list, one item_notification card per notification: the client's
- * notifications screen and the restaurant's home. Same kind of adapter as FavoriteAdapter. Unread rows have a dot; read ones are dimmed. A tap is reported
- * through {@link OnOpen}.
+ * Draws a notifications list, one item_notification card per notification, for every role (NotificationInbox).
+ * Same kind of adapter as FavoriteAdapter. Unread rows have a dot; read ones are dimmed. A tap is
+ * reported through {@link OnOpen}.
  */
 public class NotificationAdapter extends ListAdapter<NotificationListItem, NotificationAdapter.RowHolder> {
 

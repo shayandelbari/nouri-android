@@ -66,7 +66,7 @@
     <fragment
         android:id="@+id/clientNotificationsFragment"
         android:name="com.shayanalejandra.nouri.ui.client.notifications.ClientNotificationsFragment"
-        tools:layout="@layout/fragment_client_notifications">
+        tools:layout="@layout/fragment_notifications">
         <action
             android:id="@+id/action_client_notifications_to_branch"
             app:destination="@id/clientBranchFragment" />

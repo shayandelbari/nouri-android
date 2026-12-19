@@ -1,4 +1,4 @@
-package com.shayanalejandra.nouri.ui.client.notifications;
+package com.shayanalejandra.nouri.ui.notification;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -8,48 +8,47 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.shayanalejandra.nouri.data.notification.NotificationRepository;
-import com.shayanalejandra.nouri.data.notification.NotificationTargetType;
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiError;
 import com.shayanalejandra.nouri.data.remote.NoContent;
 import com.shayanalejandra.nouri.data.remote.dto.NotificationResponse;
 import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
-import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The notifications screen's logic and state: the client's inbox (GET /api/me/notifications), newest
- * first, one page at a time as the list is scrolled. Tapping a row marks it read and opens what it's
- * about; "Mark all as read" clears the bell's badge. The backend creates the notifications.
+ * The notifications screen's logic and state, the same for every role: the user's inbox
+ * (GET /api/me/notifications), newest first, one page at a time as the list is scrolled.
+ * Tapping a row marks it read and opens what it's about; "Mark all as read" clears the bell's
+ * badge. The backend creates the notifications.
  */
-public class ClientNotificationsViewModel extends ViewModel {
+public class NotificationInboxViewModel extends ViewModel {
 
     /** Rows per request (the server allows 1 to 50). */
     private static final int PAGE_SIZE = 20;
 
     private final NotificationRepository notificationRepository;
-    private final MutableLiveData<ClientNotificationsUiState> state =
-            new MutableLiveData<>(ClientNotificationsUiState.idle());
+    private final MutableLiveData<NotificationInboxUiState> state =
+            new MutableLiveData<>(NotificationInboxUiState.idle());
     /** Counts first-page loads, so the answer of an older one (still arriving) is ignored. */
     private int loadNumber;
 
-    public ClientNotificationsViewModel(@NonNull NotificationRepository notificationRepository) {
+    public NotificationInboxViewModel(@NonNull NotificationRepository notificationRepository) {
         this.notificationRepository = notificationRepository;
     }
 
     @NonNull
-    public LiveData<ClientNotificationsUiState> getState() {
+    public LiveData<NotificationInboxUiState> getState() {
         return state;
     }
 
     /** The current state; never null, since the LiveData starts with idle(). */
     @NonNull
-    private ClientNotificationsUiState current() {
-        ClientNotificationsUiState current = state.getValue();
-        return current == null ? ClientNotificationsUiState.idle() : current;
+    private NotificationInboxUiState current() {
+        NotificationInboxUiState current = state.getValue();
+        return current == null ? NotificationInboxUiState.idle() : current;
     }
 
     /** Called every time the screen is shown: the newest page, replacing what was loaded. */
@@ -59,7 +58,7 @@ public class ClientNotificationsViewModel extends ViewModel {
 
     /** Called when the list is scrolled near its end: the next older page, if there is one. */
     public void loadMore() {
-        ClientNotificationsUiState now = current();
+        NotificationInboxUiState now = current();
         if (now.loading || !now.hasMore || now.notifications.isEmpty()) return;
         loadPage(now.notifications.get(now.notifications.size() - 1).createdAt);
     }
@@ -95,17 +94,14 @@ public class ClientNotificationsViewModel extends ViewModel {
 
     /**
      * A row was tapped: shown as read right away (and on the server), then the screen opens what
-     * it's about, if the client app has a screen for it.
+     * it's about. Each role's screen decides what that is (see NotificationInbox).
      */
     public void open(@NonNull NotificationListItem item) {
         if (!item.read) {
             replaceRows(item.id);
             notificationRepository.markRead(item.id, IGNORE_ERRORS);
         }
-        boolean openable = item.targetId != null
-                && (item.targetType == NotificationTargetType.ORDER
-                || item.targetType == NotificationTargetType.BRANCH);
-        if (openable) state.setValue(current().withOpen(item));
+        if (item.targetType != null && item.targetId != null) state.setValue(current().withOpen(item));
     }
 
     /** "Mark all as read": on the server, then every row here. */
@@ -129,7 +125,7 @@ public class ClientNotificationsViewModel extends ViewModel {
 
     /** Help function: marks the row with this id as read, or every row when id is null. */
     private void replaceRows(@Nullable String id) {
-        ClientNotificationsUiState now = current();
+        NotificationInboxUiState now = current();
         List<NotificationListItem> rows = new ArrayList<>(now.notifications.size());
         for (NotificationListItem row : now.notifications) {
             rows.add(id == null || row.id.equals(id) ? row.asRead() : row);
@@ -163,7 +159,7 @@ public class ClientNotificationsViewModel extends ViewModel {
     }
 
     /**
-     * Tells Android how to create a ClientNotificationsViewModel, since it needs a repository
+     * Tells Android how to create a NotificationInboxViewModel, since it needs a repository
      * in its constructor and Android only knows how to call empty constructors.
      */
     public static class Factory implements ViewModelProvider.Factory {
@@ -177,10 +173,10 @@ public class ClientNotificationsViewModel extends ViewModel {
         @NonNull
         @Override
         public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
-            if (!modelClass.isAssignableFrom(ClientNotificationsViewModel.class)) {
+            if (!modelClass.isAssignableFrom(NotificationInboxViewModel.class)) {
                 throw new IllegalArgumentException("Unknown ViewModel: " + modelClass);
             }
-            return modelClass.cast(new ClientNotificationsViewModel(notificationRepository));
+            return modelClass.cast(new NotificationInboxViewModel(notificationRepository));
         }
     }
 }

@@ -13,30 +13,24 @@ import com.shayanalejandra.nouri.data.notification.NotificationRepository;
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiError;
 import com.shayanalejandra.nouri.data.remote.NoContent;
-import com.shayanalejandra.nouri.data.remote.dto.NotificationResponse;
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantCategoryResponse;
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantResponse;
+import com.shayanalejandra.nouri.data.remote.dto.UnreadCountResponse;
 import com.shayanalejandra.nouri.data.restaurant.RestaurantRepository;
 import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
-import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 /**
  * The restaurant home's logic and state:
  * - the restaurant's profile and where the admin's review is at (GET /api/restaurants/me);
- * - its newest notifications (GET /api/me/notifications), e.g. approved or rejected by the admin.
- *   Tapping one marks it read; there are no restaurant screens to open yet;
+ * - how many notifications are unread, for the bell (GET /api/me/notifications/unread-count);
  * - push notifications: registers this phone, like ClientShellViewModel does for clients;
  * - signing out, like ClientAccountViewModel.
  */
 public class RestaurantHomeViewModel extends ViewModel {
-
-    /** Notifications shown on the home (the server allows 1 to 50). */
-    private static final int NOTIFICATION_LIMIT = 20;
 
     private final RestaurantRepository restaurantRepository;
     private final NotificationRepository notificationRepository;
@@ -47,8 +41,6 @@ public class RestaurantHomeViewModel extends ViewModel {
 
     /** Requests still running; the progress bar shows while there's at least one. */
     private int pending;
-    /** Counts notification loads, so the answer of an older one (still arriving) is ignored. */
-    private int notificationLoad;
     /** The admin's categories, loaded once, to show the restaurant's category name. */
     @Nullable private List<RestaurantCategoryResponse> categories;
     /** Registered during this ViewModel's life (it outlives rotations): once is enough. */
@@ -90,7 +82,7 @@ public class RestaurantHomeViewModel extends ViewModel {
     /** Called every time the screen is shown: the review's status can change at any time. */
     public void refresh() {
         loadProfile();
-        loadNotifications();
+        loadUnreadCount();
     }
 
     private void loadProfile() {
@@ -140,68 +132,19 @@ public class RestaurantHomeViewModel extends ViewModel {
         return null;   // e.g. an admin turned the category off since
     }
 
-    /** The newest notifications, replacing what was loaded. */
-    private void loadNotifications() {
-        int load = ++notificationLoad;
-        started();
-        notificationRepository.getMyNotifications(null, NOTIFICATION_LIMIT,
-                new ApiCallback<List<NotificationResponse>>() {
-                    @Override
-                    public void onSuccess(@NonNull List<NotificationResponse> page) {
-                        if (load == notificationLoad) {
-                            List<NotificationListItem> rows = new ArrayList<>(page.size());
-                            for (NotificationResponse notification : page) {
-                                NotificationListItem item = NotificationListItem.from(notification);
-                                if (item != null) rows.add(item);
-                            }
-                            state.setValue(current().withNotifications(rows));
-                        }
-                        finished();
-                    }
-
-                    @Override
-                    public void onError(@NonNull ApiError error) {
-                        if (load == notificationLoad) {
-                            state.setValue(current().withMessage(UiMessage.error(ApiErrorMessages.of(error))));
-                        }
-                        finished();
-                    }
-                });
-    }
-
-    /** A row was tapped: shown as read right away, and on the server. */
-    public void open(@NonNull NotificationListItem item) {
-        if (item.read) return;
-        replaceRows(item.id);
-        notificationRepository.markRead(item.id, IGNORE_ERRORS);
-    }
-
-    /** "Mark all as read": on the server, then every row here. */
-    public void markAllRead() {
-        if (current().loading) return;
-        started();
-        notificationRepository.markAllRead(new ApiCallback<NoContent>() {
+    /** Unread notifications, for the bell's badge (back from the notifications screen too). */
+    private void loadUnreadCount() {
+        notificationRepository.getUnreadCount(new ApiCallback<UnreadCountResponse>() {
             @Override
-            public void onSuccess(@NonNull NoContent result) {
-                replaceRows(null);
-                finished();
+            public void onSuccess(@NonNull UnreadCountResponse unread) {
+                state.setValue(current().withUnreadCount(unread.getCount()));
             }
 
             @Override
             public void onError(@NonNull ApiError error) {
-                state.setValue(current().withMessage(UiMessage.error(ApiErrorMessages.of(error))));
-                finished();
+                // Not worth a toast: the badge just keeps its last number.
             }
         });
-    }
-
-    /** Help function: marks the row with this id as read, or every row when id is null. */
-    private void replaceRows(@Nullable String id) {
-        List<NotificationListItem> rows = new ArrayList<>(current().notifications.size());
-        for (NotificationListItem row : current().notifications) {
-            rows.add(id == null || row.id.equals(id) ? row.asRead() : row);
-        }
-        state.setValue(current().withNotifications(rows));
     }
 
     /**
@@ -268,17 +211,6 @@ public class RestaurantHomeViewModel extends ViewModel {
         finished();
         state.setValue(current().withSignedOut(true));
     }
-
-    /** Marking one row read is not worth a toast if it fails: it just stays unread on the server. */
-    private static final ApiCallback<NoContent> IGNORE_ERRORS = new ApiCallback<NoContent>() {
-        @Override
-        public void onSuccess(@NonNull NoContent result) {
-        }
-
-        @Override
-        public void onError(@NonNull ApiError error) {
-        }
-    };
 
     /** Called by the screen after showing the toast, so rotation doesn't show it again. */
     public void onMessageShown() {
