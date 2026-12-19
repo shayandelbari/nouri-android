@@ -1,6 +1,8 @@
 package com.shayanalejandra.nouri.ui.client.orders;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.view.View;
 
@@ -26,8 +28,26 @@ import com.shayanalejandra.nouri.ui.common.Toaster;
  * with their pickup code once paid, then the past ones, with Review and Report. An order waiting
  * for payment opens the cart, where it can be paid or cancelled.
  * Draws ClientOrdersUiState and forwards taps to ClientOrdersViewModel.
+ *
+ * Live updates: orders change on the server while the tab is open (the restaurant confirms the pickup,
+ * Stripe confirms the payment, the pickup time runs out). The app isn't told, so while the tab is on
+ * screen it asks again every 30 seconds, and right away when the app comes back. Same as the web's
+ * bell (notifications.js).
  */
 public class ClientOrdersFragment extends Fragment {
+
+    /** How often the list is reloaded while the tab is on screen. Same as POLL_MS in the web's notifications.js. */
+    private static final long REFRESH_MS = 30_000;
+
+    /** Runs the reloads on the main thread, where the ViewModel expects its calls. */
+    private final Handler refreshHandler = new Handler(Looper.getMainLooper());
+    private final Runnable refresh = new Runnable() {
+        @Override
+        public void run() {
+            viewModel.loadOrders();   // skipped by the ViewModel if a request is already running
+            refreshHandler.postDelayed(this, REFRESH_MS);
+        }
+    };
 
     private FragmentClientOrdersBinding binding;
     private ClientOrdersViewModel viewModel;
@@ -69,9 +89,25 @@ public class ClientOrdersFragment extends Fragment {
 
         // State → screen
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
+        // The list itself is loaded in onResume.
+    }
 
-        // Shown again (e.g. after switching tabs or paying): load the latest list.
-        viewModel.loadOrders();
+    /**
+     * On screen (after switching tabs, paying, or coming back to the app): load the latest list now,
+     * then every REFRESH_MS until onPause.
+     */
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshHandler.removeCallbacks(refresh);
+        refresh.run();
+    }
+
+    /** Off screen (another tab, or the app in the background): stop asking. */
+    @Override
+    public void onPause() {
+        super.onPause();
+        refreshHandler.removeCallbacks(refresh);
     }
 
     /**
