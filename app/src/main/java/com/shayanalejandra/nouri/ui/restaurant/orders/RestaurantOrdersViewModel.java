@@ -30,7 +30,8 @@ public class RestaurantOrdersViewModel extends ViewModel {
 
     /**
      * When a pickup time runs out, the backend marks the order "not picked up" within a minute
-     * (OrderScheduler), without a notification. So the list is loaded again this long after.
+     * (OrderScheduler) and sends a notification. In case that one gets lost, the list is loaded again
+     * this long after.
      */
     private static final Duration NO_SHOW_DELAY = Duration.ofSeconds(75);
 

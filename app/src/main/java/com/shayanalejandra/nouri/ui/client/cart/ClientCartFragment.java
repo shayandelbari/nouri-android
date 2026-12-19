@@ -90,6 +90,9 @@ public class ClientCartFragment extends Fragment {
 
         // Shown again: load the latest order and cart.
         viewModel.start();
+
+        // The unpaid order may have been cancelled: not paid in time, or by the restaurant.
+        container.getLiveUpdates().observe(getViewLifecycleOwner(), viewModel::start);
     }
 
     private void render(ClientCartUiState state) {

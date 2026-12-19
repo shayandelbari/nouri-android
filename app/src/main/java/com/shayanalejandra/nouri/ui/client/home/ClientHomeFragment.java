@@ -80,6 +80,10 @@ public class ClientHomeFragment extends Fragment {
 
         // Shown again (e.g. back from a branch or the Profile tab): refresh the name, food, cart and bell.
         viewModel.refresh();
+
+        // Something new happened: the bell's count, and maybe new food.
+        ((NouriApplication) requireActivity().getApplication()).getContainer()
+                .getLiveUpdates().observe(getViewLifecycleOwner(), viewModel::refresh);
     }
 
     private void render(ClientHomeUiState state) {

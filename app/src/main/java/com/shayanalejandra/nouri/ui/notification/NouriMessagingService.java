@@ -32,12 +32,14 @@ public class NouriMessagingService extends FirebaseMessagingService {
 
     @Override
     public void onMessageReceived(@NonNull RemoteMessage message) {
-        RemoteMessage.Notification content = message.getNotification();
-        if (content == null) return;   // the backend always sends a title and text
-
         // First the open screen, which reloads (LiveUpdates). It doesn't need the permission below.
         String notificationId = message.getData().get(NotificationTap.KEY_NOTIFICATION_ID);
         ((NouriApplication) getApplication()).getContainer().getLiveUpdates().onPush(notificationId);
+
+        // Nothing to show: it only says that something changed, e.g. the restaurant confirmed a pickup
+        // on the website (the backend's PushService.pushRefresh).
+        RemoteMessage.Notification content = message.getNotification();
+        if (content == null) return;
 
         // Android 13+: no permission (the user said no), no notification.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU

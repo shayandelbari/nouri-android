@@ -82,5 +82,8 @@ public final class NotificationInbox {
 
         // Shown again (e.g. back from what a notification opened): load the newest ones.
         viewModel.refresh();
+
+        // A new one arrived while the list is open.
+        container.getLiveUpdates().observe(fragment.getViewLifecycleOwner(), viewModel::refresh);
     }
 }

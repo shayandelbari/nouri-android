@@ -67,6 +67,9 @@ public class ClientOrdersViewModel extends ViewModel {
     /** Orders that were already reported (their "Report" button is hidden). */
     @NonNull private final Set<String> reportedOrderIds = new HashSet<>();
 
+    /** Something new happened while a request was running: its answer may be too old. */
+    private boolean loadAgain;
+
     public ClientOrdersViewModel(@NonNull TransactionRepository transactionRepository,
                                  @NonNull ReviewRepository reviewRepository,
                                  @NonNull ReportRepository reportRepository) {
@@ -90,12 +93,16 @@ public class ClientOrdersViewModel extends ViewModel {
     // Loading
 
     /**
-     * Called every time the tab is shown: orders change while the client is elsewhere (paid in
-     * the cart, marked PAID by Stripe's webhook, picked up, or cancelled by the server).
+     * Called every time the tab is shown, and each time something new happens (LiveUpdates): orders are
+     * paid in the cart, marked PAID by Stripe's webhook, picked up, or cancelled by the server.
      * Step 1: the orders. Step 2: which ones were reviewed. Step 3: which restaurants were reported.
      */
     public void loadOrders() {
-        if (current().loading) return;   // already on its way
+        if (current().loading) {
+            loadAgain = true;   // once this request is done
+            return;
+        }
+        loadAgain = false;
         state.setValue(current().withLoading(true));
         transactionRepository.getMyOrders(new ApiCallback<List<TransactionResponse>>() {
             @Override
@@ -158,6 +165,7 @@ public class ClientOrdersViewModel extends ViewModel {
         }
         items.sort(ORDER);
         state.setValue(current().withLoading(false).withOrders(items));
+        if (loadAgain) loadOrders();
     }
 
     @NonNull
