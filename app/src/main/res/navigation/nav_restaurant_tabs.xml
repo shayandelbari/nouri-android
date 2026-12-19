@@ -11,17 +11,8 @@
 
     <fragment
         android:id="@+id/restaurantOrdersFragment"
-        android:name="com.shayanalejandra.nouri.ui.restaurant.shell.RestaurantPlaceholderFragment"
-        tools:layout="@layout/fragment_restaurant_placeholder">
-        <argument
-            android:name="title"
-            android:defaultValue="@string/restaurant_tab_orders"
-            app:argType="reference" />
-        <argument
-            android:name="text"
-            android:defaultValue="@string/restaurant_orders_soon"
-            app:argType="reference" />
-    </fragment>
+        android:name="com.shayanalejandra.nouri.ui.restaurant.orders.RestaurantOrdersFragment"
+        tools:layout="@layout/fragment_restaurant_orders" />
 
     <fragment
         android:id="@+id/restaurantPostingsFragment"

@@ -6,6 +6,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.shayanalejandra.nouri.R;
@@ -13,6 +14,7 @@ import com.shayanalejandra.nouri.data.notification.NotificationTargetType;
 import com.shayanalejandra.nouri.databinding.FragmentNotificationsBinding;
 import com.shayanalejandra.nouri.ui.notification.NotificationInbox;
 import com.shayanalejandra.nouri.ui.notification.NotificationListItem;
+import com.shayanalejandra.nouri.ui.restaurant.orders.RestaurantOrderFragment;
 
 /**
  * The restaurant's notifications (the bell on its base screen): new orders and the admin's answers, newest
@@ -31,13 +33,18 @@ public class RestaurantNotificationsFragment extends Fragment {
     }
 
     /**
-     * RESTAURANT (approved, rejected, suspended): back to the shell, which shows the status and
-     * the reason until it's approved. The others are only marked as read.
-     * TODO: ORDER opens the order's page, once it exists.
+     * - ORDER: the order's page, on top of this screen, so Back returns here.
+     * - RESTAURANT (approved, rejected, suspended): back to the shell, which shows the status and
+     *   the reason until it's approved.
+     * The others are only marked as read.
      */
     private void open(@NonNull NotificationListItem item) {
-        if (item.targetType == NotificationTargetType.RESTAURANT) {
-            NavHostFragment.findNavController(this).popBackStack(R.id.restaurantShellFragment, false);
+        NavController navController = NavHostFragment.findNavController(this);
+        if (item.targetType == NotificationTargetType.ORDER && item.targetId != null) {
+            navController.navigate(R.id.action_restaurant_notifications_to_order,
+                    RestaurantOrderFragment.args(item.targetId));
+        } else if (item.targetType == NotificationTargetType.RESTAURANT) {
+            navController.popBackStack(R.id.restaurantShellFragment, false);
         }
     }
 }

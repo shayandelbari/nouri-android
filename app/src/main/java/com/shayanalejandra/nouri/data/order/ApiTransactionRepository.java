@@ -5,7 +5,9 @@ import androidx.annotation.NonNull;
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
 import com.shayanalejandra.nouri.data.remote.OrderApi;
+import com.shayanalejandra.nouri.data.remote.dto.CancelRequest;
 import com.shayanalejandra.nouri.data.remote.dto.PaymentResponse;
+import com.shayanalejandra.nouri.data.remote.dto.PickupRequest;
 import com.shayanalejandra.nouri.data.remote.dto.TransactionResponse;
 
 import java.util.List;
@@ -36,5 +38,27 @@ public class ApiTransactionRepository implements TransactionRepository {
     public void cancelOrder(@NonNull String transactionId,
                             @NonNull ApiCallback<TransactionResponse> callback) {
         apiCalls.enqueue(api.cancelOrder(transactionId), callback);
+    }
+
+    @Override
+    public void getRestaurantOrders(@NonNull ApiCallback<List<TransactionResponse>> callback) {
+        apiCalls.enqueue(api.getRestaurantOrders(), callback);
+    }
+
+    @Override
+    public void getOrder(@NonNull String transactionId, @NonNull ApiCallback<TransactionResponse> callback) {
+        apiCalls.enqueue(api.getOrder(transactionId), callback);
+    }
+
+    @Override
+    public void confirmPickup(@NonNull String transactionId, @NonNull String pickupCode,
+                              @NonNull ApiCallback<TransactionResponse> callback) {
+        apiCalls.enqueue(api.confirmPickup(transactionId, new PickupRequest(pickupCode)), callback);
+    }
+
+    @Override
+    public void cancelByRestaurant(@NonNull String transactionId, @NonNull String reason,
+                                   @NonNull ApiCallback<TransactionResponse> callback) {
+        apiCalls.enqueue(api.cancelByRestaurant(transactionId, new CancelRequest(reason)), callback);
     }
 }

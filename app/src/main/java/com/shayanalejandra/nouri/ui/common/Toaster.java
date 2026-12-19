@@ -52,7 +52,7 @@ public final class Toaster {
     /** Shows a message a ViewModel prepared (see UiMessage). */
     public static void show(@NonNull View anchor, @NonNull UiMessage message) {
         Context context = anchor.getContext();
-        Toaster toast = make(anchor, message.variant, context.getString(message.text));
+        Toaster toast = make(anchor, message.variant, message.textIn(context));
         if (message.title != null) toast.title(context.getString(message.title));
         toast.show();
     }

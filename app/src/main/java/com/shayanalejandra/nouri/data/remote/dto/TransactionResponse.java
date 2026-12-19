@@ -12,8 +12,8 @@ import java.util.List;
 /**
  * An order (backend: a transaction), as checkout and the /api/transactions endpoints return it.
  * Field names must match the backend's TransactionResponse JSON. The names and prices are copies
- * made at checkout, so they don't change afterwards. Fields the app doesn't show yet (refunds,
- * cancellation details) are left out; Gson skips them.
+ * made at checkout, so they don't change afterwards. Fields the app doesn't use are left
+ * out; Gson skips them.
  */
 public final class TransactionResponse {
 
@@ -39,7 +39,13 @@ public final class TransactionResponse {
     private String pickupEnd;
     /** What sets the latest pickup: the food's expiry or the branch's closing time. */
     private PickupLimit pickupLimit;
-    /** ISO-8601 time. */
+    /** Cents given back to the client; 0 until a refund went through. */
+    private long refundedAmount;
+    /** ISO-8601 times; null for what hasn't happened. */
+    private String paidAt;
+    private String pickedUpAt;
+    private String cancelledAt;
+    private String cancellationReason;
     private String createdAt;
 
     @Nullable public String getId() { return id; }
@@ -55,6 +61,11 @@ public final class TransactionResponse {
     @Nullable public String getPickupCode() { return pickupCode; }
     @Nullable public String getPickupEnd() { return pickupEnd; }
     @Nullable public PickupLimit getPickupLimit() { return pickupLimit; }
+    public long getRefundedAmount() { return refundedAmount; }
+    @Nullable public String getPaidAt() { return paidAt; }
+    @Nullable public String getPickedUpAt() { return pickedUpAt; }
+    @Nullable public String getCancelledAt() { return cancelledAt; }
+    @Nullable public String getCancellationReason() { return cancellationReason; }
     @Nullable public String getCreatedAt() { return createdAt; }
 
     /** Never null. */
@@ -66,9 +77,12 @@ public final class TransactionResponse {
     /** One line of the order (backend: TransactionItem). Only what the app shows. */
     public static final class TransactionLine {
         private String itemName;
+        /** Cents, for one. */
+        private long unitPrice;
         private int quantity;
 
         @Nullable public String getItemName() { return itemName; }
+        public long getUnitPrice() { return unitPrice; }
         public int getQuantity() { return quantity; }
     }
 }

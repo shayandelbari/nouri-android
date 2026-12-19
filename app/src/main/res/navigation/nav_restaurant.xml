@@ -23,11 +23,29 @@
         <action
             android:id="@+id/action_restaurant_shell_to_notifications"
             app:destination="@id/restaurantNotificationsFragment" />
+        <!-- From the Orders tab, or a tapped "New order" push. -->
+        <action
+            android:id="@+id/action_restaurant_shell_to_order"
+            app:destination="@id/restaurantOrderFragment" />
     </fragment>
 
     <!-- The notifications (the bell). Back returns to the shell. -->
     <fragment
         android:id="@+id/restaurantNotificationsFragment"
         android:name="com.shayanalejandra.nouri.ui.restaurant.notifications.RestaurantNotificationsFragment"
-        tools:layout="@layout/fragment_notifications" />
+        tools:layout="@layout/fragment_notifications">
+        <action
+            android:id="@+id/action_restaurant_notifications_to_order"
+            app:destination="@id/restaurantOrderFragment" />
+    </fragment>
+
+    <!-- One order. Open it with RestaurantOrderFragment.args(). Back returns to where it was opened from. -->
+    <fragment
+        android:id="@+id/restaurantOrderFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.orders.RestaurantOrderFragment"
+        tools:layout="@layout/fragment_restaurant_order">
+        <argument
+            android:name="orderId"
+            app:argType="string" />
+    </fragment>
 </navigation>

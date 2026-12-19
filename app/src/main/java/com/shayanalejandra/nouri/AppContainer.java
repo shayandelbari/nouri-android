@@ -45,6 +45,7 @@ import com.shayanalejandra.nouri.data.restaurant.BranchRepository;
 import com.shayanalejandra.nouri.data.restaurant.RestaurantRepository;
 import com.shayanalejandra.nouri.data.user.ApiUserRepository;
 import com.shayanalejandra.nouri.data.user.UserRepository;
+import com.shayanalejandra.nouri.ui.notification.LiveUpdates;
 
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
@@ -72,6 +73,7 @@ public class AppContainer {
     private final NotificationRepository notificationRepository;
     private final DeviceRepository deviceRepository;
     private final ImageRepository imageRepository;
+    private final LiveUpdates liveUpdates;
 
     /** @param context the Application, which lives as long as the app (never an Activity). */
     public AppContainer(@NonNull Context context) {
@@ -113,6 +115,7 @@ public class AppContainer {
         deviceRepository = new ApiDeviceRepository(notificationApi, apiCalls,
                 FirebaseInstallations.getInstance());
         imageRepository = new ApiImageRepository(imageApi, apiCalls, context);
+        liveUpdates = new LiveUpdates(notificationRepository);
     }
 
     @NonNull
@@ -183,5 +186,10 @@ public class AppContainer {
     @NonNull
     public ImageRepository getImageRepository() {
         return imageRepository;
+    }
+
+    @NonNull
+    public LiveUpdates getLiveUpdates() {
+        return liveUpdates;
     }
 }

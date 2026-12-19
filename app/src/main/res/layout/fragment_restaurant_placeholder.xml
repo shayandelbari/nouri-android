@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAppearance="?attr/textAppearanceHeadlineMedium"
-        tools:text="@string/restaurant_tab_orders" />
+        tools:text="@string/restaurant_tab_postings" />
 
     <TextView
         android:id="@+id/text"
@@ -21,5 +21,5 @@
         android:layout_marginTop="8dp"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant"
-        tools:text="@string/restaurant_orders_soon" />
+        tools:text="@string/restaurant_postings_soon" />
 </LinearLayout>

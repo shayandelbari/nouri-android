@@ -23,6 +23,7 @@ import com.bumptech.glide.Glide;
 import com.shayanalejandra.nouri.AppContainer;
 import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
+import com.shayanalejandra.nouri.data.notification.NotificationTargetType;
 import com.shayanalejandra.nouri.data.remote.dto.RestaurantResponse;
 import com.shayanalejandra.nouri.data.restaurant.RestaurantStatus;
 import com.shayanalejandra.nouri.data.shared.Image;
@@ -30,6 +31,7 @@ import com.shayanalejandra.nouri.databinding.FragmentRestaurantShellBinding;
 import com.shayanalejandra.nouri.ui.common.Toaster;
 import com.shayanalejandra.nouri.ui.notification.NotificationButton;
 import com.shayanalejandra.nouri.ui.notification.NotificationTapViewModel;
+import com.shayanalejandra.nouri.ui.restaurant.orders.RestaurantOrderFragment;
 
 /**
  * The restaurant's base screen, shown after login or profile setup: who's signed in and the bell
@@ -61,7 +63,7 @@ public class RestaurantShellFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        AppContainer container = ((NouriApplication) requireActivity().getApplication()).getContainer();
+        AppContainer container = container();
         viewModel = new ViewModelProvider(this, new RestaurantShellViewModel.Factory(
                 container.getRestaurantRepository(), container.getNotificationRepository(),
                 container.getDeviceRepository()))
@@ -92,14 +94,26 @@ public class RestaurantShellFragment extends Fragment {
         // State → screen
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
 
-        // A push notification was tapped (MainActivity keeps it): mark it read and reload, since
-        // it's usually the admin's answer. Also right after login, when the app was started by the tap.
+        // Something new happened: the bell's count, and maybe the admin's answer.
+        container().getLiveUpdates().observe(getViewLifecycleOwner(), viewModel::refresh);
+
+        // A push notification was tapped (MainActivity keeps it): mark it read and reload. An order
+        // also opens its page. Also when the app was started by the tap.
         NotificationTapViewModel taps = new ViewModelProvider(requireActivity()).get(NotificationTapViewModel.class);
         taps.getPendingTap().observe(getViewLifecycleOwner(), tap -> {
             if (tap == null) return;
             taps.onTapHandled();
             viewModel.openPush(tap.notificationId);
+            if (tap.targetType == NotificationTargetType.ORDER) {
+                NavHostFragment.findNavController(this).navigate(
+                        R.id.action_restaurant_shell_to_order, RestaurantOrderFragment.args(tap.targetId));
+            }
         });
+    }
+
+    @NonNull
+    private AppContainer container() {
+        return ((NouriApplication) requireActivity().getApplication()).getContainer();
     }
 
     /** Also runs when the user comes back to the app: the admin may have answered since. */

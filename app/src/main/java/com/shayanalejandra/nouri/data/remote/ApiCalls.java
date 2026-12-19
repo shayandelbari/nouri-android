@@ -3,11 +3,16 @@ package com.shayanalejandra.nouri.data.remote;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
+import com.google.gson.annotations.SerializedName;
 import com.shayanalejandra.nouri.BuildConfig;
 
 import java.io.IOException;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -36,13 +41,13 @@ public final class ApiCalls {
                 if (response.isSuccessful() && body != null) {
                     callback.onSuccess(body);
                 } else {
-                    callback.onError(ApiError.fromStatus(response.code()));
+                    callback.onError(ApiError.fromStatus(response.code()), serverMessage(response));
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) {
-                callback.onError(failureError(call, t));
+                callback.onError(failureError(call, t), null);
             }
         });
     }
@@ -58,15 +63,36 @@ public final class ApiCalls {
                 if (response.isSuccessful()) {
                     callback.onSuccess(NoContent.INSTANCE);
                 } else {
-                    callback.onError(ApiError.fromStatus(response.code()));
+                    callback.onError(ApiError.fromStatus(response.code()), serverMessage(response));
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
-                callback.onError(failureError(call, t));
+                callback.onError(failureError(call, t), null);
             }
         });
+    }
+
+    /** The format of the backend's errors ("problem details"); only the part meant for people. */
+    private static final class Problem {
+        @SerializedName("detail") String detail;
+    }
+
+    /**
+     * The backend's explanation of a refused request (4xx), e.g. {"status": 409, "detail": "Wrong pickup code"},
+     * or null. A 5xx is the server's own trouble, so its text isn't useful to the user.
+     */
+    @Nullable
+    private static String serverMessage(@NonNull Response<?> response) {
+        ResponseBody body = response.errorBody();
+        if (body == null || response.code() >= 500) return null;
+        try {
+            Problem problem = new Gson().fromJson(body.string(), Problem.class);
+            return problem == null ? null : problem.detail;
+        } catch (IOException | JsonParseException e) {
+            return null;   // not in that format, e.g. a 401 has no body
+        }
     }
 
     /** The ApiError for a call that got no usable response. Shared by both enqueue methods. */

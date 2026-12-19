@@ -1,8 +1,10 @@
 package com.shayanalejandra.nouri.data.remote;
 
+import com.shayanalejandra.nouri.data.remote.dto.CancelRequest;
 import com.shayanalejandra.nouri.data.remote.dto.CartItemRequest;
 import com.shayanalejandra.nouri.data.remote.dto.CartResponse;
 import com.shayanalejandra.nouri.data.remote.dto.PaymentResponse;
+import com.shayanalejandra.nouri.data.remote.dto.PickupRequest;
 import com.shayanalejandra.nouri.data.remote.dto.TransactionResponse;
 
 import java.util.List;
@@ -17,8 +19,8 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 /**
- * The client's cart (/api/carts/me, one cart from ONE branch) and orders (/api/transactions).
- * Client side only here. Used by data.order.
+ * The client's cart (/api/carts/me, one cart from ONE branch), and orders (/api/transactions) for
+ * both sides: the client who placed them and the restaurant that hands them over. Used by data.order.
  *
  * One of our backend's endpoint groups, described as a Java interface. Retrofit writes the
  * implementation: each method becomes an HTTP request, and the JSON response becomes the return type.
@@ -70,4 +72,20 @@ public interface OrderApi {
     /** PENDING_PAYMENT -> CANCELLED, and the stock goes back. 409 from any other status. */
     @PATCH("api/transactions/{id}/cancel")
     Call<TransactionResponse> cancelOrder(@Path("id") String transactionId);
+
+    /** Restaurant: every order from all of its branches, unpaid and finished ones included. No pickup codes. */
+    @GET("api/transactions/restaurant")
+    Call<List<TransactionResponse>> getRestaurantOrders();
+
+    /** One order, for its client (with the pickup code) or its restaurant (without). 403 for anyone else. */
+    @GET("api/transactions/{id}")
+    Call<TransactionResponse> getOrder(@Path("id") String transactionId);
+
+    /** Restaurant: PAID -> PICKED_UP. 409 if the code is wrong or the order isn't PAID. */
+    @PATCH("api/transactions/{id}/pickup")
+    Call<TransactionResponse> confirmPickup(@Path("id") String transactionId, @Body PickupRequest body);
+
+    /** Restaurant: cancels an order before pickup, with a full refund if it was paid. 409 once it's over. */
+    @PATCH("api/transactions/{id}/restaurant-cancel")
+    Call<TransactionResponse> cancelByRestaurant(@Path("id") String transactionId, @Body CancelRequest body);
 }

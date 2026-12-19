@@ -24,9 +24,70 @@
     <string name="restaurant_tab_branches">Branches</string>
     <string name="restaurant_tab_account">Account</string>
     <!-- Until those tabs are built (RestaurantPlaceholderFragment) -->
-    <string name="restaurant_orders_soon">This page isn\'t ready yet. Use the Nouri website for your orders.</string>
     <string name="restaurant_postings_soon">This page isn\'t ready yet. Use the Nouri website to post food.</string>
     <string name="restaurant_branches_soon">This page isn\'t ready yet. Use the Nouri website to manage your branches.</string>
+
+    <!-- Orders tab -->
+    <string name="restaurant_orders_waiting">Waiting</string>
+    <!-- %1$d is how many are waiting. -->
+    <string name="restaurant_orders_waiting_count">Waiting (%1$d)</string>
+    <string name="restaurant_orders_past">Past</string>
+    <string name="restaurant_orders_waiting_empty">No orders are waiting for pickup. New ones show up here by themselves.</string>
+    <string name="restaurant_orders_past_empty">No past orders yet.</string>
+    <!-- %1$s is a time, like 5:30 PM. -->
+    <string name="restaurant_order_pickup_until">Pickup until %1$s</string>
+    <plurals name="restaurant_order_minutes_left">
+        <item quantity="one">%1$d minute left</item>
+        <item quantity="other">%1$d minutes left</item>
+    </plurals>
+    <string name="restaurant_order_time_over">The pickup time is over</string>
+    <!-- Order statuses. Same words as on the web (StatusBadges.cs). -->
+    <string name="restaurant_order_status_paid">Waiting for pickup</string>
+    <string name="restaurant_order_status_picked_up">Picked up</string>
+    <string name="restaurant_order_status_cancelled">Cancelled</string>
+    <string name="restaurant_order_status_refunded">Refunded</string>
+    <string name="restaurant_order_status_no_show">Not picked up</string>
+    <string name="restaurant_order_status_pending">Not paid</string>
+
+    <!-- Order page -->
+    <string name="restaurant_order_title">Order</string>
+    <string name="restaurant_order_not_found">This order can\'t be found.</string>
+    <string name="restaurant_order_code">Client\'s pickup code</string>
+    <string name="action_confirm_pickup">Confirm pickup</string>
+    <string name="restaurant_order_code_invalid">The pickup code has 6 digits</string>
+    <string name="restaurant_order_picked_up">The order is picked up.</string>
+    <plurals name="restaurant_order_hand_over">
+        <item quantity="one">Hand over %1$d item</item>
+        <item quantity="other">Hand over %1$d items</item>
+    </plurals>
+    <plurals name="restaurant_order_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <!-- %1$d is the quantity, %2$s the food. -->
+    <string name="restaurant_order_line">%1$d × %2$s</string>
+    <string name="restaurant_order_subtotal">Subtotal</string>
+    <string name="restaurant_order_taxes">Taxes and fees</string>
+    <string name="restaurant_order_total">Total</string>
+    <string name="restaurant_order_activity">Activity</string>
+    <!-- The steps of the activity. %1$s is a date, an amount or the reason. -->
+    <string name="restaurant_order_paid_on">Paid %1$s</string>
+    <string name="restaurant_order_picked_up_on">Picked up %1$s</string>
+    <string name="restaurant_order_cancelled_on">Cancelled %1$s</string>
+    <string name="restaurant_order_reason">Reason: %1$s</string>
+    <string name="restaurant_order_refunded">Refunded %1$s</string>
+    <string name="restaurant_order_refund_in_progress">Refund in progress</string>
+    <string name="restaurant_order_waiting">Waiting for the client</string>
+    <string name="restaurant_order_no_show">Not picked up: the client didn\'t come in time. No-shows aren\'t refunded.</string>
+    <!-- Cancelling. %1$s is the total. -->
+    <string name="restaurant_order_cancel_title">Cancel this order?</string>
+    <string name="restaurant_order_cancel_message">The client gets a full refund of %1$s, and the food goes back in stock. This can\'t be undone.</string>
+    <string name="restaurant_order_cancel_reason">Reason for the client</string>
+    <string name="restaurant_order_cancel_reason_required">Enter a reason to cancel the order.</string>
+    <string name="restaurant_order_cancel_keep">Keep order</string>
+    <string name="restaurant_order_cancel_confirm">Cancel order</string>
+    <string name="restaurant_order_cancelled_title">Order cancelled</string>
+    <string name="restaurant_order_cancelled">The client is told why, and gets a full refund.</string>
 
     <!-- The review card, until the restaurant is approved -->
     <!-- The review's status, then what it means for the restaurant. -->

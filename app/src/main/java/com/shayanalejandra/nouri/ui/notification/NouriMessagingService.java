@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.shayanalejandra.nouri.MainActivity;
+import com.shayanalejandra.nouri.NouriApplication;
 import com.shayanalejandra.nouri.R;
 
 import java.util.Map;
@@ -21,8 +22,8 @@ import java.util.Map;
 /**
  * Receives the backend's push notifications (Firebase Cloud Messaging) while the app is OPEN.
  * When the app is closed or in the background, Android shows them by itself and this isn't called;
- * when it's open, Android shows nothing, so this shows the same notification. Declared in
- * AndroidManifest.xml.
+ * when it's open, Android shows nothing, so this shows the same notification, and tells
+ * the open screen to reload (LiveUpdates). Declared in AndroidManifest.xml.
  *
  * No onNewToken: the backend addresses this phone by its Firebase Installation ID
  * (DeviceRepository), which doesn't change when FCM renews its token.
@@ -33,6 +34,10 @@ public class NouriMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(@NonNull RemoteMessage message) {
         RemoteMessage.Notification content = message.getNotification();
         if (content == null) return;   // the backend always sends a title and text
+
+        // First the open screen, which reloads (LiveUpdates). It doesn't need the permission below.
+        String notificationId = message.getData().get(NotificationTap.KEY_NOTIFICATION_ID);
+        ((NouriApplication) getApplication()).getContainer().getLiveUpdates().onPush(notificationId);
 
         // Android 13+: no permission (the user said no), no notification.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
@@ -52,7 +57,6 @@ public class NouriMessagingService extends FirebaseMessagingService {
                 .setContentIntent(openApp(message.getData()));
 
         // Each entry has its own id, so a newer notification doesn't replace an older one.
-        String notificationId = message.getData().get(NotificationTap.KEY_NOTIFICATION_ID);
         int id = notificationId == null ? (int) System.currentTimeMillis() : notificationId.hashCode();
         NotificationManagerCompat.from(this).notify(id, builder.build());
     }
