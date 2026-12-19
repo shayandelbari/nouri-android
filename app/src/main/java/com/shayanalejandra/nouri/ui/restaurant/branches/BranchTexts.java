@@ -14,7 +14,6 @@ import java.time.DateTimeException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,13 +24,10 @@ final class BranchTexts {
 
     private BranchTexts() {}
 
-    /** Every restaurant on Nouri is in Montreal (same zone as the backend). */
-    private static final ZoneId RESTAURANT_ZONE = ZoneId.of("America/Montreal");
-
     /** Today at the branch, whatever the phone's time zone. */
     @NonNull
     static DayOfWeek today() {
-        return LocalDate.now(RESTAURANT_ZONE).getDayOfWeek();
+        return LocalDate.now(OpeningHours.ZONE).getDayOfWeek();
     }
 
     /** "Monday", in the phone's language. */

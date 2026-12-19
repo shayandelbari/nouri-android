@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A posting card's ⋮ menu. RestaurantPostingAdapter hides Edit once it's on sale, and names the second one. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/posting_edit"
+        android:title="@string/action_edit_draft" />
+    <item
+        android:id="@+id/posting_cancel"
+        android:title="@string/action_cancel_posting" />
+</menu>

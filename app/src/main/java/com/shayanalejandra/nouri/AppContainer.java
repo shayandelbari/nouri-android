@@ -9,7 +9,9 @@ import com.google.firebase.installations.FirebaseInstallations;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.auth.FirebaseAuthRepository;
+import com.shayanalejandra.nouri.data.catalogue.ApiFoodItemRepository;
 import com.shayanalejandra.nouri.data.catalogue.ApiPostingRepository;
+import com.shayanalejandra.nouri.data.catalogue.FoodItemRepository;
 import com.shayanalejandra.nouri.data.catalogue.PostingRepository;
 import com.shayanalejandra.nouri.data.client.ApiClientRepository;
 import com.shayanalejandra.nouri.data.client.ApiFavoriteRepository;
@@ -67,6 +69,7 @@ public class AppContainer {
     private final FavoriteRepository favoriteRepository;
     private final BranchRepository branchRepository;
     private final PostingRepository postingRepository;
+    private final FoodItemRepository foodItemRepository;
     private final CartRepository cartRepository;
     private final TransactionRepository transactionRepository;
     private final ReviewRepository reviewRepository;
@@ -108,6 +111,7 @@ public class AppContainer {
         restaurantRepository = new ApiRestaurantRepository(restaurantApi, apiCalls);
         branchRepository = new ApiBranchRepository(restaurantApi, apiCalls);
         postingRepository = new ApiPostingRepository(catalogueApi, apiCalls);
+        foodItemRepository = new ApiFoodItemRepository(catalogueApi, apiCalls);
         cartRepository = new ApiCartRepository(orderApi, apiCalls);
         transactionRepository = new ApiTransactionRepository(orderApi, apiCalls);
         reviewRepository = new ApiReviewRepository(feedbackApi, apiCalls);
@@ -152,6 +156,11 @@ public class AppContainer {
     @NonNull
     public PostingRepository getPostingRepository() {
         return postingRepository;
+    }
+
+    @NonNull
+    public FoodItemRepository getFoodItemRepository() {
+        return foodItemRepository;
     }
 
     @NonNull

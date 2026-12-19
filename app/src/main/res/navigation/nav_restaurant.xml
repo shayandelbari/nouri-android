@@ -27,6 +27,10 @@
         <action
             android:id="@+id/action_restaurant_shell_to_order"
             app:destination="@id/restaurantOrderFragment" />
+        <!-- From the Postings tab: the empty form, or a draft. -->
+        <action
+            android:id="@+id/action_restaurant_shell_to_posting_form"
+            app:destination="@id/restaurantPostingFormFragment" />
         <!-- From the Branches tab: one branch, or the empty form to add one. -->
         <action
             android:id="@+id/action_restaurant_shell_to_branch"
@@ -54,6 +58,20 @@
         <argument
             android:name="orderId"
             app:argType="string" />
+    </fragment>
+
+    <!-- A new posting at a branch (postingId is null), or a draft. Open it with RestaurantPostingFormFragment.args(). -->
+    <fragment
+        android:id="@+id/restaurantPostingFormFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.postings.RestaurantPostingFormFragment"
+        tools:layout="@layout/fragment_restaurant_posting_form">
+        <argument
+            android:name="branchId"
+            app:argType="string" />
+        <argument
+            android:name="postingId"
+            app:argType="string"
+            app:nullable="true" />
     </fragment>
 
     <!-- One branch. Open it with RestaurantBranchFragment.args(). -->

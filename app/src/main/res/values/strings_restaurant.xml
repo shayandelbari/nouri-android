@@ -23,8 +23,6 @@
     <string name="restaurant_tab_postings">Postings</string>
     <string name="restaurant_tab_branches">Branches</string>
     <string name="restaurant_tab_account">Account</string>
-    <!-- Until that tab is built (RestaurantPlaceholderFragment) -->
-    <string name="restaurant_postings_soon">This page isn\'t ready yet. Use the Nouri website to post food.</string>
 
     <!-- Orders tab -->
     <string name="restaurant_orders_waiting">Waiting</string>
@@ -87,6 +85,71 @@
     <string name="restaurant_order_cancel_confirm">Cancel order</string>
     <string name="restaurant_order_cancelled_title">Order cancelled</string>
     <string name="restaurant_order_cancelled">The client is told why, and gets a full refund.</string>
+
+    <!-- Postings tab -->
+    <string name="restaurant_postings_on_sale">On sale</string>
+    <string name="restaurant_postings_drafts">Drafts</string>
+    <!-- %1$d is how many drafts there are. -->
+    <string name="restaurant_postings_drafts_count">Drafts (%1$d)</string>
+    <string name="restaurant_postings_on_sale_empty">Nothing is on sale right now.</string>
+    <string name="restaurant_postings_drafts_empty">No drafts.</string>
+    <string name="restaurant_posting_new">New posting</string>
+    <string name="restaurant_posting_choose_branch">Post food at which branch?</string>
+    <string name="restaurant_posting_no_branch">Add a branch first, in the Branches tab.</string>
+    <string name="restaurant_posting_no_open_branch">Food can only be posted at an open branch. Reopen one in the Branches tab.</string>
+    <!-- %1$d is the discount. -->
+    <string name="restaurant_posting_percent_off">-%1$d%%</string>
+    <!-- %1$d is how many are left, %2$s a date and time. -->
+    <string name="restaurant_posting_details">%1$d left · until %2$s</string>
+    <string name="action_publish">Publish</string>
+    <string name="action_edit_draft">Edit</string>
+    <string name="action_discard_draft">Discard draft</string>
+    <string name="action_cancel_posting">Cancel posting</string>
+    <string name="restaurant_posting_keep">Keep it</string>
+    <string name="restaurant_posting_cancel_title">Cancel this posting?</string>
+    <string name="restaurant_posting_cancel_message">Clients won\'t be able to order it anymore. This can\'t be undone.</string>
+    <string name="restaurant_posting_discard_title">Discard this draft?</string>
+    <string name="restaurant_posting_discard_message">This can\'t be undone. The food stays on your menu.</string>
+    <string name="restaurant_posting_published">The food is on sale.</string>
+    <string name="restaurant_posting_cancelled">The posting is cancelled.</string>
+    <string name="restaurant_posting_discarded">The draft is discarded.</string>
+
+    <!-- Posting form -->
+    <string name="restaurant_posting_new_title">New posting</string>
+    <string name="restaurant_posting_edit_title">Edit draft</string>
+    <!-- %1$s is the branch. -->
+    <string name="restaurant_posting_at_branch">At %1$s</string>
+    <string name="restaurant_posting_food">Food</string>
+    <string name="restaurant_posting_new_food">New food</string>
+    <!-- %1$s is a price. -->
+    <string name="restaurant_posting_regular_price">Usually %1$s</string>
+    <string name="restaurant_posting_food_required">Choose a food, or add a new one.</string>
+    <string name="restaurant_posting_food_name">Name</string>
+    <string name="restaurant_posting_food_price">Regular price</string>
+    <string name="restaurant_posting_food_description">Description (optional)</string>
+    <string name="action_choose_photo">Choose photo</string>
+    <string name="action_change_photo">Change photo</string>
+    <string name="restaurant_posting_contains">Contains</string>
+    <string name="restaurant_posting_may_contain">May contain (optional)</string>
+    <string name="restaurant_posting_tags">Tags (optional)</string>
+    <string name="restaurant_posting_this">This posting</string>
+    <string name="restaurant_posting_price">Sale price</string>
+    <string name="restaurant_posting_quantity">Quantity</string>
+    <string name="restaurant_posting_max_per_order">Max per order</string>
+    <string name="restaurant_posting_optional">Optional</string>
+    <string name="restaurant_posting_expiry">On sale until</string>
+    <string name="restaurant_posting_expiry_hint">Clients have to pick it up before then.</string>
+    <string name="restaurant_posting_expiry_closed">The branch is closed at that time.</string>
+    <string name="restaurant_posting_expiry_past">Choose a time in the future.</string>
+    <string name="restaurant_posting_price_invalid">Enter a price from $0.01 to $10,000.</string>
+    <string name="restaurant_posting_price_too_high">It must be lower than the regular price.</string>
+    <string name="restaurant_posting_quantity_invalid">Enter a number from 1 to 1,000.</string>
+    <string name="restaurant_posting_check_form">Some fields need your attention.</string>
+    <string name="restaurant_posting_not_approved">You can save drafts now, and publish them once an admin approves your restaurant.</string>
+    <string name="action_save_draft">Save draft</string>
+    <string name="restaurant_posting_saved">Saved as a draft.</string>
+    <string name="restaurant_posting_not_published">Saved as a draft, but not published</string>
+    <string name="restaurant_posting_only_drafts">Only drafts can be edited.</string>
 
     <!-- Branches tab -->
     <string name="restaurant_branches_empty">No branches yet. Add the first place where clients can pick up their food.</string>

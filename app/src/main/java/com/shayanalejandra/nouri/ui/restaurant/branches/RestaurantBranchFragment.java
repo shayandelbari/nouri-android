@@ -25,7 +25,7 @@ import java.time.DayOfWeek;
 /**
  * One branch: its address, phone and opening hours, with a button to edit them.
  * Draws RestaurantBranchUiState and forwards what the user does to RestaurantBranchViewModel.
- * TODO: the branch's postings go here too, since food is posted from inside a branch.
+ * Its orders and postings aren't here: they're in their own tabs, which show the branch of each.
  */
 public class RestaurantBranchFragment extends Fragment {
 
