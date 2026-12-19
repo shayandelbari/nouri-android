@@ -27,6 +27,13 @@
         <action
             android:id="@+id/action_restaurant_shell_to_order"
             app:destination="@id/restaurantOrderFragment" />
+        <!-- From the Branches tab: one branch, or the empty form to add one. -->
+        <action
+            android:id="@+id/action_restaurant_shell_to_branch"
+            app:destination="@id/restaurantBranchFragment" />
+        <action
+            android:id="@+id/action_restaurant_shell_to_branch_form"
+            app:destination="@id/restaurantBranchFormFragment" />
     </fragment>
 
     <!-- The notifications (the bell). Back returns to the shell. -->
@@ -47,5 +54,29 @@
         <argument
             android:name="orderId"
             app:argType="string" />
+    </fragment>
+
+    <!-- One branch. Open it with RestaurantBranchFragment.args(). -->
+    <fragment
+        android:id="@+id/restaurantBranchFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.branches.RestaurantBranchFragment"
+        tools:layout="@layout/fragment_restaurant_branch">
+        <argument
+            android:name="branchId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_restaurant_branch_to_form"
+            app:destination="@id/restaurantBranchFormFragment" />
+    </fragment>
+
+    <!-- Adds a branch (branchId is null) or edits one. Open it with RestaurantBranchFormFragment.args(). -->
+    <fragment
+        android:id="@+id/restaurantBranchFormFragment"
+        android:name="com.shayanalejandra.nouri.ui.restaurant.branches.RestaurantBranchFormFragment"
+        tools:layout="@layout/fragment_restaurant_branch_form">
+        <argument
+            android:name="branchId"
+            app:argType="string"
+            app:nullable="true" />
     </fragment>
 </navigation>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A branch card's ⋮ menu. RestaurantBranchAdapter hides what doesn't fit the branch's status. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/branch_reopen"
+        android:title="@string/action_reopen_branch" />
+    <item
+        android:id="@+id/branch_pause"
+        android:title="@string/action_pause_branch" />
+    <item
+        android:id="@+id/branch_close"
+        android:title="@string/action_close_branch" />
+</menu>

@@ -12,7 +12,7 @@ import com.shayanalejandra.nouri.databinding.FragmentRestaurantPlaceholderBindin
 
 /**
  * Stands in for a tab that isn't built yet. Its title and text are the arguments that
- * nav_restaurant_tabs.xml gives it. TODO: delete it once Postings and Branches have their screens.
+ * nav_restaurant_tabs.xml gives it. TODO: delete it once Postings has its screen.
  */
 public class RestaurantPlaceholderFragment extends Fragment {
 

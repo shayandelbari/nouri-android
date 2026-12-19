@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiCalls;
 import com.shayanalejandra.nouri.data.remote.RestaurantApi;
+import com.shayanalejandra.nouri.data.remote.dto.BranchRequest;
 import com.shayanalejandra.nouri.data.remote.dto.BranchResponse;
 
 import java.util.List;
@@ -29,5 +30,37 @@ public class ApiBranchRepository implements BranchRepository {
     @Override
     public void getBranch(@NonNull String branchId, @NonNull ApiCallback<BranchResponse> callback) {
         apiCalls.enqueue(api.getBranch(branchId), callback);
+    }
+
+    @Override
+    public void getMyBranches(@NonNull ApiCallback<List<BranchResponse>> callback) {
+        apiCalls.enqueue(api.getMyBranches(), callback);
+    }
+
+    @Override
+    public void createBranch(@NonNull BranchRequest request, @NonNull ApiCallback<BranchResponse> callback) {
+        apiCalls.enqueue(api.createBranch(request), callback);
+    }
+
+    @Override
+    public void updateBranch(@NonNull String branchId, @NonNull BranchRequest request,
+                             @NonNull ApiCallback<BranchResponse> callback) {
+        apiCalls.enqueue(api.updateBranch(branchId, request), callback);
+    }
+
+    @Override
+    public void setStatus(@NonNull String branchId, @NonNull BranchStatus status,
+                          @NonNull ApiCallback<BranchResponse> callback) {
+        switch (status) {
+            case OPEN:
+                apiCalls.enqueue(api.openBranch(branchId), callback);
+                break;
+            case TEMPORARILY_CLOSED:
+                apiCalls.enqueue(api.pauseBranch(branchId), callback);
+                break;
+            case CLOSED:
+                apiCalls.enqueue(api.closeBranch(branchId), callback);
+                break;
+        }
     }
 }

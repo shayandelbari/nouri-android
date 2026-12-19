@@ -23,9 +23,8 @@
     <string name="restaurant_tab_postings">Postings</string>
     <string name="restaurant_tab_branches">Branches</string>
     <string name="restaurant_tab_account">Account</string>
-    <!-- Until those tabs are built (RestaurantPlaceholderFragment) -->
+    <!-- Until that tab is built (RestaurantPlaceholderFragment) -->
     <string name="restaurant_postings_soon">This page isn\'t ready yet. Use the Nouri website to post food.</string>
-    <string name="restaurant_branches_soon">This page isn\'t ready yet. Use the Nouri website to manage your branches.</string>
 
     <!-- Orders tab -->
     <string name="restaurant_orders_waiting">Waiting</string>
@@ -88,6 +87,50 @@
     <string name="restaurant_order_cancel_confirm">Cancel order</string>
     <string name="restaurant_order_cancelled_title">Order cancelled</string>
     <string name="restaurant_order_cancelled">The client is told why, and gets a full refund.</string>
+
+    <!-- Branches tab -->
+    <string name="restaurant_branches_empty">No branches yet. Add the first place where clients can pick up their food.</string>
+    <string name="restaurant_branch_add">Add branch</string>
+    <!-- %1$s is the hours, like 9:00 AM – 5:00 PM. -->
+    <string name="restaurant_branch_today">Today: %1$s</string>
+    <string name="restaurant_branch_today_closed">Today: closed</string>
+    <!-- For screen readers. %1$s is the branch's name. -->
+    <string name="restaurant_branch_menu_description">Actions for %1$s</string>
+    <!-- Branch statuses. Same words as on the web (StatusBadges.cs). -->
+    <string name="restaurant_branch_status_open">Open</string>
+    <string name="restaurant_branch_status_paused">Paused</string>
+    <string name="restaurant_branch_status_closed">Closed</string>
+    <string name="action_reopen_branch">Reopen</string>
+    <string name="action_pause_branch">Pause</string>
+    <string name="action_close_branch">Close</string>
+    <string name="restaurant_branch_reopened">The branch is open again.</string>
+    <string name="restaurant_branch_paused">The branch is paused.</string>
+    <string name="restaurant_branch_closed">The branch is closed. You can reopen it from here.</string>
+    <string name="restaurant_branch_close_title">Close %1$s?</string>
+    <string name="restaurant_branch_close_message">Clients won\'t see this branch anymore. You can reopen it later.</string>
+    <string name="restaurant_branch_close_confirm">Close branch</string>
+
+    <!-- Branch page and form -->
+    <string name="restaurant_branch_not_found">This branch can\'t be found.</string>
+    <string name="restaurant_branch_contact">Contact</string>
+    <string name="restaurant_branch_no_phone">No phone number</string>
+    <string name="restaurant_branch_hours">Opening hours</string>
+    <string name="restaurant_branch_day_closed">Closed</string>
+    <string name="restaurant_branch_add_title">Add a branch</string>
+    <string name="restaurant_branch_edit_title">Edit branch</string>
+    <string name="field_branch_address">Address</string>
+    <string name="restaurant_branch_address_hint">Include the street number and postal code. Only addresses in Montreal, for now. We name the branch after its neighbourhood.</string>
+    <string name="restaurant_branch_hours_hint">Tap a time to change it. A closing time before the opening time means after midnight.</string>
+    <string name="restaurant_branch_hours_separator" translatable="false">–</string>
+    <string name="restaurant_branch_hours_same">A day can\'t open and close at the same time.</string>
+    <!-- The time picker's titles. %1$s is a day, like Monday. -->
+    <string name="restaurant_branch_opens_at">%1$s: opens at</string>
+    <string name="restaurant_branch_closes_at">%1$s: closes at</string>
+    <!-- For screen readers. %1$s is a day, %2$s a time. -->
+    <string name="restaurant_branch_opens_description">%1$s, opens at %2$s</string>
+    <string name="restaurant_branch_closes_description">%1$s, closes at %2$s</string>
+    <string name="restaurant_branch_added">Branch added.</string>
+    <string name="restaurant_branch_saved">Changes saved.</string>
 
     <!-- The review card, until the restaurant is approved -->
     <!-- The review's status, then what it means for the restaurant. -->
