@@ -25,22 +25,10 @@ public final class LoginUiState {
     @Nullable public final UiMessage message;
 
     /** Where to go now that the user is signed in, or null to stay. Handled once. */
-    @Nullable public final Destination destination;
-
-    /** The screens login can send a signed-in user to. */
-    public enum Destination {
-        /** A client whose profile exists. */
-        CLIENT_HOME,
-        /** A client who hasn't created their profile yet (sign-up stopped after the account). */
-        CLIENT_PROFILE_SETUP,
-        /** A restaurant whose profile exists, in any status (pending, approved, rejected, suspended). */
-        RESTAURANT_HOME,
-        /** A restaurant that hasn't created its profile yet (sign-up stopped after the account). */
-        RESTAURANT_PROFILE_SETUP
-    }
+    @Nullable public final SignedInScreen destination;
 
     LoginUiState(boolean loading, @Nullable Integer emailError, @Nullable Integer passwordError,
-                 @Nullable UiMessage message, @Nullable Destination destination) {
+                 @Nullable UiMessage message, @Nullable SignedInScreen destination) {
         this.loading = loading;
         this.emailError = emailError;
         this.passwordError = passwordError;
@@ -64,7 +52,7 @@ public final class LoginUiState {
         return new LoginUiState(false, null, null, message, null);
     }
 
-    static LoginUiState goTo(@NonNull Destination destination) {
+    static LoginUiState goTo(@NonNull SignedInScreen destination) {
         return new LoginUiState(false, null, null, null, destination);
     }
 

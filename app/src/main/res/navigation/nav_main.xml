@@ -7,6 +7,30 @@
     android:id="@+id/nav_main"
     app:startDestination="@id/launchFragment">
 
+    <!-- Signed in: where each kind of user starts (SignedInScreen). Global actions: written outside
+         any screen, so both the launch screen and login can use them. popUpTo the whole graph clears
+         the back stack, so Back exits the app instead of returning to login. -->
+    <action
+        android:id="@+id/action_to_client_home"
+        app:destination="@id/nav_client"
+        app:popUpTo="@id/nav_main"
+        app:popUpToInclusive="true" />
+    <action
+        android:id="@+id/action_to_client_profile_setup"
+        app:destination="@id/clientProfileSetupFragment"
+        app:popUpTo="@id/nav_main"
+        app:popUpToInclusive="true" />
+    <action
+        android:id="@+id/action_to_restaurant_home"
+        app:destination="@id/nav_restaurant"
+        app:popUpTo="@id/nav_main"
+        app:popUpToInclusive="true" />
+    <action
+        android:id="@+id/action_to_restaurant_profile_setup"
+        app:destination="@id/restaurantProfileSetupFragment"
+        app:popUpTo="@id/nav_main"
+        app:popUpToInclusive="true" />
+
     <fragment
         android:id="@+id/launchFragment"
         android:name="com.shayanalejandra.nouri.ui.launch.LaunchFragment"
@@ -30,28 +54,6 @@
         <action
             android:id="@+id/action_login_to_forgot_password"
             app:destination="@id/forgotPasswordFragment" />
-        <!-- Signed in: popUpTo the whole graph clears the back stack, so Back exits the app
-             instead of returning to login. -->
-        <action
-            android:id="@+id/action_login_to_client_home"
-            app:destination="@id/nav_client"
-            app:popUpTo="@id/nav_main"
-            app:popUpToInclusive="true" />
-        <action
-            android:id="@+id/action_login_to_client_profile_setup"
-            app:destination="@id/clientProfileSetupFragment"
-            app:popUpTo="@id/nav_main"
-            app:popUpToInclusive="true" />
-        <action
-            android:id="@+id/action_login_to_restaurant_home"
-            app:destination="@id/nav_restaurant"
-            app:popUpTo="@id/nav_main"
-            app:popUpToInclusive="true" />
-        <action
-            android:id="@+id/action_login_to_restaurant_profile_setup"
-            app:destination="@id/restaurantProfileSetupFragment"
-            app:popUpTo="@id/nav_main"
-            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment

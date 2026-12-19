@@ -74,27 +74,9 @@ public class LoginFragment extends Fragment {
             viewModel.onMessageShown();
         }
         if (state.destination != null) {
-            LoginUiState.Destination destination = state.destination;
+            SignedInScreen destination = state.destination;
             viewModel.onNavigated();
-            navigateTo(destination);
-        }
-    }
-
-    /** Each destination has its action in nav_main.xml; they all clear the back stack. */
-    private void navigateTo(@NonNull LoginUiState.Destination destination) {
-        switch (destination) {
-            case CLIENT_HOME:
-                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_client_home);
-                break;
-            case CLIENT_PROFILE_SETUP:
-                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_client_profile_setup);
-                break;
-            case RESTAURANT_HOME:
-                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_restaurant_home);
-                break;
-            case RESTAURANT_PROFILE_SETUP:
-                NavHostFragment.findNavController(this).navigate(R.id.action_login_to_restaurant_profile_setup);
-                break;
+            NavHostFragment.findNavController(this).navigate(destination.action);
         }
     }
 

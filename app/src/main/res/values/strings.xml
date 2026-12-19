@@ -10,6 +10,7 @@
     <string name="action_back">Back</string>
     <string name="action_done">Done</string>
     <string name="action_send">Send</string>
+    <string name="action_try_again">Try again</string>
     <!-- Used by both clients and restaurants (onboarding, notifications, sign out). -->
     <string name="action_save_profile_and_continue">Save and continue</string>
     <string name="action_mark_all_read">Mark all as read</string>

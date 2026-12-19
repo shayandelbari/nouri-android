@@ -14,7 +14,6 @@ import com.shayanalejandra.nouri.data.remote.ApiCallback;
 import com.shayanalejandra.nouri.data.remote.ApiError;
 import com.shayanalejandra.nouri.data.remote.dto.MeResponse;
 import com.shayanalejandra.nouri.data.user.UserRepository;
-import com.shayanalejandra.nouri.data.user.UserRole;
 import com.shayanalejandra.nouri.ui.common.ApiErrorMessages;
 import com.shayanalejandra.nouri.ui.common.FormValidation;
 import com.shayanalejandra.nouri.ui.common.UiMessage;
@@ -76,18 +75,9 @@ public class LoginViewModel extends ViewModel {
         userRepository.getMe(new ApiCallback<MeResponse>() {
             @Override
             public void onSuccess(@NonNull MeResponse me) {
-                UserRole role = me.getRole();
-                // No profile yet: the backend refuses every other endpoint of the role until it
-                // exists, so finish onboarding first. Same for clients and restaurants.
-                if (role == UserRole.CLIENT) {
-                    state.setValue(LoginUiState.goTo(me.isProfileComplete()
-                            ? LoginUiState.Destination.CLIENT_HOME
-                            : LoginUiState.Destination.CLIENT_PROFILE_SETUP));
-                } else if (role == UserRole.RESTAURANT) {
-                    // The home shows where the admin's review is at, so a PENDING profile goes there too.
-                    state.setValue(LoginUiState.goTo(me.isProfileComplete()
-                            ? LoginUiState.Destination.RESTAURANT_HOME
-                            : LoginUiState.Destination.RESTAURANT_PROFILE_SETUP));
+                SignedInScreen screen = SignedInScreen.of(me);
+                if (screen != null) {
+                    state.setValue(LoginUiState.goTo(screen));
                 } else {
                     // ADMIN, or a role this app version doesn't know: no screens for it here.
                     authRepository.signOut();
