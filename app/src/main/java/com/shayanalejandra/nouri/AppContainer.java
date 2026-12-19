@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.installations.FirebaseInstallations;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.shayanalejandra.nouri.data.auth.AuthRepository;
 import com.shayanalejandra.nouri.data.auth.FirebaseAuthRepository;
 import com.shayanalejandra.nouri.data.catalogue.ApiPostingRepository;
@@ -113,7 +114,7 @@ public class AppContainer {
         reportRepository = new ApiReportRepository(feedbackApi, apiCalls);
         notificationRepository = new ApiNotificationRepository(notificationApi, apiCalls);
         deviceRepository = new ApiDeviceRepository(notificationApi, apiCalls,
-                FirebaseInstallations.getInstance());
+                FirebaseInstallations.getInstance(), FirebaseMessaging.getInstance());
         imageRepository = new ApiImageRepository(imageApi, apiCalls, context);
         liveUpdates = new LiveUpdates(notificationRepository);
     }

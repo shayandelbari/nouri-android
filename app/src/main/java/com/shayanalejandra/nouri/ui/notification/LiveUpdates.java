@@ -21,16 +21,16 @@ import java.util.Objects;
  * Tells the screen that's open when something new happened (e.g. a new order), so it can reload.
  * One instance for the app (AppContainer). It finds out in two ways:
  * 1. a push notification arrives (NouriMessagingService): right away;
- * 2. the backup, since a push can be late or lost: every minute, it asks for the newest notification
+ * 2. the backup, since a push can be late or lost: every 15 seconds, it asks for the newest notification
  *    only, and compares it with the last one it knew. That's one small read, where reloading the
  *    orders would read all of them.
- * Every push restarts the minute. Nothing runs while no screen is listening.
+ * Every push restarts the 15 seconds. Nothing runs while no screen is listening.
  * Everything here happens on the main thread.
  */
 public final class LiveUpdates {
 
     /** How often the backup checks. */
-    private static final long CHECK_MS = 60_000;
+    private static final long CHECK_MS = 15_000;
 
     private final NotificationRepository notificationRepository;
     private final Handler mainThread = new Handler(Looper.getMainLooper());

@@ -42,6 +42,12 @@
             </intent-filter>
         </service>
 
+        <!-- The backend addresses this phone by its Firebase Installation ID. FCM only accepts that id
+             from apps that turn this on; without it, every push is refused. -->
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true" />
+
         <!-- Used by Android for the pushes it shows by itself (app closed or in the background):
              the small icon, and the channel when a push names none (the backend always names one). -->
         <meta-data
